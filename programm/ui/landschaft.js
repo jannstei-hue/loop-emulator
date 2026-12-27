@@ -13,7 +13,9 @@ const Landschaft = {
   lager: new Map(), holen(w, h, o) { const k = JSON.stringify([w, h, o, this.jahr(), this.zeit()]); if (!this.lager.has(k)) { if (this.lager.size > 24) this.lager.delete(this.lager.keys().next().value); this.lager.set(k, this.bauen(w, h, o)); } return this.lager.get(k); },
   bauen(w, h, o = {}) {
     const jahr = o.jahr || this.jahr(), zeit = o.zeit || this.zeit(), z = Pixel.zufall(o.keim || 5), schnee = jahr === 'weihnacht' || jahr === 'winter', dunkel = zeit !== 'tag', c = document.createElement('canvas'), x = c.getContext('2d', { willReadFrequently: true }); c.width = w; c.height = h;
-    const [ton, stark] = this.LICHT[zeit], t = f => this.misch(f, ton, stark), roh = (i, y, f, a = 1, b = 1) => { x.fillStyle = f; x.fillRect(Math.round(i), Math.round(y), a, b); }, p = (i, y, f, a, b) => roh(i, y, farbe[f] ||= t(f), a, b), farbe = {}, B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+    // Was vor dem Weg steht, merkt sich nah mit, damit die Spielfigur dahinter vorbeigeht. Lichtschein zählt nicht
+    const N = document.createElement('canvas'), nah = N.getContext('2d'); N.width = w; N.height = h; let vorm = false;
+    const [ton, stark] = this.LICHT[zeit], t = f => this.misch(f, ton, stark), roh = (i, y, f, a = 1, b = 1) => { x.fillStyle = f; x.fillRect(Math.round(i), Math.round(y), a, b); if (vorm && x.globalAlpha === 1) nah.fillRect(Math.round(i), Math.round(y), a, b); }, p = (i, y, f, a, b) => roh(i, y, farbe[f] ||= t(f), a, b), farbe = {}, B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
     const H = this.HIMMEL[zeit], hor = Math.round(h * (o.horizont || .6)), S = { w, h, hor, x, zeit, jahr, schnee, dunkel, sterne: [], rauch: [], fenster: [], wasser: null, bahn: null, lampen: [], muehle: null, c };
     // Himmel mit Punktraster zwischen den Farben
     for (let y = 0; y < hor + 8; y++) for (let i = 0; i < w; i++) { const q = Math.min(H.length - 1.001, y / hor * (H.length - 1)), k = q | 0; x.fillStyle = H[(q - k) * 16 > B[(y & 3) * 4 + (i & 3)] ? k + 1 : k]; x.fillRect(i, y, 1, 1); }
@@ -43,11 +45,11 @@ const Landschaft = {
     for (let i = w * dorf[0] + 12 * E, k = z() * 4 | 0; i < w * dorf[1]; k++) { const b = Math.round((15 + z() * 6) * E); haus(i, boden(i) + (3 + z() * 4) * E, b, D[k % 4]); i += b + (6 + z() * 9) * E; if (z() < .6) baum(i - 4 * E, boden(i) + 5 * E, (12 + z() * 5) * E, true); }
     // Weg, Laternen, Zaun
     const weg = i => boden(i) + (12 + Math.sin(i / 50) * 2) * E; for (let i = 0; i < w; i++) { const y = weg(i), b = 5 * E; for (let k = 0; k < b; k++) p(i, y + k, k < 1 ? schnee ? '#9db7dd' : '#c9a878' : (i * 3 + Math.round(y + k) * 5) % 13 === 0 ? schnee ? '#ffffff' : '#a58560' : schnee ? '#c0d4ef' : '#dcbf90'); }
-    for (let i = w * .08; i < w; i += 46 * E) laterne(i, weg(i) + 1, 10 * E); zaun(0, w, i => Math.round(weg(i) + 9.5 * E));
+    for (let i = w * .08; i < w; i += 46 * E) laterne(i, weg(i) + 1, 10 * E); vorm = true; zaun(0, w, i => Math.round(weg(i) + 9.5 * E));
     if (jahr === 'weihnacht' && !o.ohneBaum) { const cx = Math.round(w * (o.baum || .62)), f = Math.round(weg(cx) + 8 * E), g = 30 * E; tanne(cx, f, g); licht(cx, Math.round(f - g * .45), Math.round(g * .6), '#ffd35a', .3); for (let k = 0; k < 34; k++) { const q = .14 + k / 34 * .76, r = q * g * .3, i = Math.round(cx + Math.sin(k * 2.4) * r), y = Math.round(f - g + q * g); roh(i, y, ['#ff5a5a', '#ffd84a', '#6ee89a', '#5ab4ff'][k % 4], 2, 2); S.lampen.push([i, y, 1]); } const s = Math.round(f - g); roh(cx - 1, s - 4, '#ffd84a', 2, 6); roh(cx - 3, s - 2, '#ffd84a', 6, 2); roh(cx, s - 2, '#fff8d6'); }
     // Vordergrund: große Bäume am Rand
     if (!o.ohneRand) { for (const [q, g] of o.rand || [[.02, 46], [.09, 34], [.95, 50], [1.01, 38]]) baum(w * q, h + 2 * E, g * E, true); for (let i = 0; i < w; i += 1) { const y = h - (3 + Math.sin(i / 9) * 1.4 + Math.sin(i / 23) * 2) * E; p(i, y, schnee ? '#ffffff' : G[1], 1, 1); p(i, y + 1, schnee ? '#dfebfb' : G[3], 1, h - y); } }
-    S.weg = weg;
+    S.weg = weg; S.nah = N; vorm = false;
     // Was vor See und Viadukt steht, liegt noch einmal einzeln bereit und kommt über Zug und Glitzern
     const v = x.getImageData(0, 0, w, h), V = document.createElement('canvas'); V.width = w; V.height = h; for (let i = 0; i < v.data.length; i += 4) if (v.data[i] === hinten[i] && v.data[i + 1] === hinten[i + 1] && v.data[i + 2] === hinten[i + 2]) v.data[i + 3] = 0; V.getContext('2d').putImageData(v, 0, 0); S.vorn = V;
     S.flocken = Array.from({ length: { weihnacht: 1, winter: 1, fruehling: .3, herbst: .35, sommer: zeit === 'tag' ? 0 : .25 }[jahr] * w * h / 700 | 0 }, () => [z() * w, z() * h, .5 + z() * .9, z() * 6.3, z()]); return S; },

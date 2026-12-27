@@ -1,5 +1,7 @@
 // Was ist neu, neueste Version zuerst. Der Launcher zeigt die Punkte der Version, die er lädt.
 const NEUES = [
+  { version: '2.9.7', datum: '2026-12-27', titel: 'Startseite', punkte: [
+    'Deine Figur auf der Startseite läuft jetzt hinter den Bäumen vorbei.'] },
   { version: '2.9.6', datum: '2026-12-27', titel: 'Automatische Sicherungen', punkte: [
     'Alle 5 Minuten und beim Verlassen sichert die App den genauen Moment.',
     'Nach einem Absturz oder ohne Speichern fragt sie beim nächsten Start, ob du dort weiterspielen willst.',
