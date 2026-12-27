@@ -1,5 +1,12 @@
 // Was ist neu, neueste Version zuerst. Der Launcher zeigt die Punkte der Version, die er lädt.
 const NEUES = [
+  { version: '2.15.0', datum: '2026-12-27', titel: 'Tagebuch und Friedhof', punkte: [
+    'Tagebuch im Esc-Menü: Fänge, Tode und Orden von euch allen in einer Zeitleiste, mit Bild vom Moment.',
+    'Friedhof im Esc-Menü: ein Grabstein für jedes gefallene Pokémon, verbundene liegen nebeneinander.',
+    'Nach einem Verbindungsabbruch oder Neustart findet ihr schneller wieder zusammen, ohne Doppelgänger in der Lobby.',
+    'Deine Freunde können jetzt auch einsteigen, wenn du die Lobby erst im Spiel öffnest.',
+    'Hat einer allein das Tempo erhöht, während ihr getrennt wart, gilt danach das langsamere.',
+    'Den Lobby-Code kannst du mitsamt der ganzen Nachricht einfügen.'] },
   { version: '2.14.0', datum: '2026-12-27', titel: 'Keine EP mehr am Level-Limit', punkte: [
     'Level-Limit: In Diamant, Perl und Platin bekommt ein Pokémon am Limit im Kampf keine EP mehr.',
     'Mit dem nächsten Orden schaltet die App das Limit selbst weiter.'] },

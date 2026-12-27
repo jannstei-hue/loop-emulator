@@ -3,14 +3,16 @@
 const kette = s => { const b = Buffer.from(s), l = Buffer.alloc(2); l.writeUInt16BE(b.length); return Buffer.concat([l, b]); };
 function paket(kopf, ...teile) { const k = Buffer.concat(teile), l = []; let n = k.length; do { let b = n & 127; n >>>= 7; if (n) b |= 128; l.push(b); } while (n); return Buffer.concat([Buffer.from([kopf, ...l]), k]); }
 class Mqtt {
-  constructor(url, themen, { bereit, nachricht, weg }, WS = globalThis.WebSocket) { Object.assign(this, { url, themen, bereit, nachricht, weg, WS }); this.an = false; this.zu = false; this.warte = 1000; this.verbinden(); }
+  constructor(url, themen, { bereit, nachricht, weg, lebhaft }, WS = globalThis.WebSocket) { Object.assign(this, { url, themen, bereit, nachricht, weg, lebhaft, WS }); this.an = false; this.zu = false; this.warte = 1000; this.verbinden(); }
   verbinden() {
     if (this.zu) return; this.rest = Buffer.alloc(0); let ws; try { ws = this.ws = new this.WS(this.url, 'mqtt'); } catch { return this.neu(); } ws.binaryType = 'arraybuffer';
     this.frist = setTimeout(() => this.neu(ws), 10000);
     ws.onopen = () => this.roh(paket(0x10, kette('MQTT'), Buffer.from([4, 2, 0, 30]), kette('mbx' + require('crypto').randomBytes(9).toString('hex'))));
     ws.onmessage = e => { try { this.lies(Buffer.from(e.data)); } catch { this.neu(ws); } }; ws.onerror = () => this.neu(ws); ws.onclose = () => this.neu(ws);
   }
-  neu(ws) { if (ws && ws !== this.ws) return; clearTimeout(this.frist); clearInterval(this.puls); const alt = this.ws; this.ws = null; if (alt) try { alt.close(); } catch {} if (this.an) { this.an = false; this.weg(); } if (this.zu) return; clearTimeout(this.wieder); this.wieder = setTimeout(() => this.verbinden(), this.warte); this.warte = Math.min(30000, this.warte * 2); }
+  neu(ws) { if (ws && ws !== this.ws) return; clearTimeout(this.frist); clearInterval(this.puls); const alt = this.ws; this.ws = null; if (alt) try { alt.close(); } catch {} if (this.an) { this.an = false; this.weg(); } if (this.zu) return; clearTimeout(this.wieder); this.wieder = setTimeout(() => this.verbinden(), this.warte); this.warte = Math.min(this.lebhaft?.() ? 4000 : 30000, this.warte * 2); } // Solange gar kein Treffpunkt da ist, oft versuchen
+  // Antwortet der Treffpunkt noch? Sonst sofort neu verbinden, statt auf den nächsten Puls zu warten
+  horch() { const ws = this.ws; if (!this.an) return; this.offen = true; this.roh(Buffer.from([0xC0, 0])); clearTimeout(this.lausch); this.lausch = setTimeout(() => { if (this.offen && this.ws === ws) this.neu(ws); }, 3000); }
   roh(b) { if (this.ws?.readyState === 1) this.ws.send(b); }
   lies(b) {
     this.rest = Buffer.concat([this.rest, b]); if (this.rest.length > 1 << 20) throw new Error('zu groß');

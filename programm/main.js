@@ -98,7 +98,7 @@ h('laufNeu', async (gid, n, e) => {
 h('verloreneWeg', async () => { const weg = []; for (const g of db.spiele) for (const reihe of [g.laeufe, g.online]) for (const [i, l] of (reihe || []).entries()) { if (!l?.challenge?.verloren) continue; Ruhm.eintragen(db, g, l); const ziel = path.join(D('backups'), `verloren-${l.datei}-${Date.now()}`), p = path.join(D('saves'), l.datei + '.sav');
     try { if (fs.existsSync(p)) fs.copyFileSync(p, ziel + '.sav'); fs.writeFileSync(ziel + '.json', JSON.stringify({ spiel: g.name, ...l })); } catch (e) { console.error('Verlorener Lauf nicht gesichert, er bleibt:', e.message); continue; }
     await laufWeg(g, l).catch(e => console.error('Dateien des verlorenen Laufs:', e.message)); reihe[i] = null; weg.push(l.name); } if (weg.length) sichern(); return weg; });
-async function laufWeg(g, l) { Auto.alleWeg(l); for (const [o, f] of [['saves', l.datei + '.sav'], ...(l.rand ? [['roms', l.datei + '.' + g.ext]] : []), ...(l.datei !== g.id ? [['bilder', l.datei + '-cover.png']] : []), ...[1, 2, 3, 4, 5].flatMap(s => [['states', `${l.datei}-${s}.state`], ['states', `${l.datei}-${s}.jpg`]])]) { const p = path.join(D(o), f); if (fs.existsSync(p)) await shell.trashItem(p); }
+async function laufWeg(g, l) { Auto.alleWeg(l); await buchWeg(l); for (const [o, f] of [['saves', l.datei + '.sav'], ...(l.rand ? [['roms', l.datei + '.' + g.ext]] : []), ...(l.datei !== g.id ? [['bilder', l.datei + '-cover.png']] : []), ...[1, 2, 3, 4, 5].flatMap(s => [['states', `${l.datei}-${s}.state`], ['states', `${l.datei}-${s}.jpg`]])]) { const p = path.join(D(o), f); if (fs.existsSync(p)) await shell.trashItem(p); }
   if (l.link) { const nochDa = db.spiele.some(x => alleLaeufe(x).some(y => y !== l && y.link === l.link)); if (!nochDa) delete db.links[l.link]; else if (db.links[l.link]) db.links[l.link].spieler[l.seite] = { name: '', spielName: '', faenge: [], team: [] }; } }
 h('laufLoeschen', async id => { const g = spiel(id), l = lauf(id), [reihe, i] = platz(g, String(id).split(':')[1]); await laufWeg(g, l); reihe[i] = null; sichern(); return true; });
 // Kopiert einen Spielstand auf einen freien Platz, zum Beispiel von „Alleine“ nach „Zusammen spielen“. Danach haben beide nichts mehr miteinander zu tun.
@@ -106,6 +106,7 @@ h('laufKopieren', async (id, n) => {
   const g = spiel(id), l = lauf(id), [reihe, i] = platz(g, n); if (reihe[i]) throw new Error('Dieser Platz ist schon belegt.');
   const neu = { ...structuredClone(l), gem: null, datei: crypto.randomBytes(8).toString('hex'), neu: Date.now() }, paare = [['saves', '.sav'], ['bilder', '-cover.png'], ...[1, 2, 3, 4, 5].flatMap(s => [['states', `-${s}.state`], ['states', `-${s}.jpg`]]), ...(l.rand ? [['roms', '.' + g.ext]] : [])];
   for (const [o, e] of paare) { const p = path.join(D(o), l.datei + e); if (fs.existsSync(p)) await fsp.copyFile(p, path.join(D(o), neu.datei + e)); }
+  Buch.kopieren(l, neu);
   if (l.link && db.links[l.link]) { const k = structuredClone(db.links[l.link]), fremd = eigeneSeiten(l.link).filter(s => s !== l.seite); k.id = neu.link = crypto.randomBytes(8).toString('hex'); for (const s of fremd) k.spieler[s] = leereSeite(); db.links[k.id] = k; }
   if (reihe[i]) throw new Error('Dieser Platz ist schon belegt.'); reihe[i] = neu; sichern(); return `${g.id}:${n}`;
 });
@@ -166,7 +167,7 @@ h('stateSchreiben', (id, s, b, bild) => { schreib(statePfad(id, s), Buffer.from(
 // Nach einer verlorenen Nuzlocke: derselbe Spielstand mit denselben Regeln noch einmal von vorn. Der alte bleibt als Sicherung liegen.
 h('vonVorn', async (id, challenge) => { const l = lauf(id), p = savPfad(id); Ruhm.eintragen(db, spiel(id), l); if (fs.existsSync(p)) { fs.copyFileSync(p, path.join(D('backups'), `vor-neuanfang-${l.datei}-${Date.now()}.sav`)); fs.writeFileSync(path.join(D('backups'), `vor-neuanfang-${l.datei}-${Date.now()}.json`), JSON.stringify(l.challenge)); await shell.trashItem(p).catch(() => fs.unlinkSync(p)); if (fs.existsSync(p)) fs.unlinkSync(p); }
   for (const s of [1, 2, 3, 4, 5]) for (const e of ['state', 'jpg']) { const q = path.join(D('states'), `${l.datei}-${s}.${e}`); if (fs.existsSync(q)) await shell.trashItem(q).catch(() => fs.unlinkSync(q)); }
-  Auto.alleWeg(l); l.challenge = challenge; l.zeit = 0; if (l.gem) Object.assign(l.gem, { fertig: [], fern: [], siege: [] }); const k = db.links[l.link]; for (const s of k ? [l.seite, ...Object.keys(k.fern || {})] : []) if (k.spieler[s]) Object.assign(k.spieler[s], { faenge: [], team: [] }); sichern(); });
+  await buchWeg(l); Auto.alleWeg(l); l.challenge = challenge; l.zeit = 0; if (l.gem) Object.assign(l.gem, { fertig: [], fern: [], siege: [] }); const k = db.links[l.link]; for (const s of k ? [l.seite, ...Object.keys(k.fern || {})] : []) if (k.spieler[s]) Object.assign(k.spieler[s], { faenge: [], team: [] }); sichern(); });
 h('stateLesen', (id, s) => fs.readFileSync(statePfad(id, s)));
 h('cover', (id, b) => { if (typeof b === 'string' && b.startsWith('data:image/png;base64,') && b.length < 2e6) for (const d of new Set([spiel(id).id, lauf(id).datei])) schreib(bildPfad(d, 'cover'), Buffer.from(b.slice(22), 'base64')); });
 // ---- Ruhmeshalle und Erfolge, siehe lib/ruhm.js und ui/erfolge.js
@@ -178,6 +179,9 @@ h('bildTeilen', async (b, name, wohin) => { if (typeof b !== 'string' || !b.star
   if (wohin === 'ablage') { await clipboard.write([new ClipboardItem({ 'image/png': new Blob([png], { type: 'image/png' }) })]); return true; }
   const r = await dialog.showSaveDialog(win, { title: 'Bild speichern', defaultPath: path.join(app.getPath('pictures'), String(name).replace(/[\\/:*?"<>|\x00-\x1f]/g, '').trim().slice(0, 80) + '.png'), filters: [{ name: 'Bild', extensions: ['png'] }] }); if (r.canceled) return false; await fsp.writeFile(r.filePath, png); return true; });
 const Auto = require('./lib/sicherung')(h, { ordner: D('auto'), spiel, lauf, savPfad });
+const Buch = require('./lib/tagebuch')(h, { ordner: D('tagebuch'), lauf, link: id => db.links[id], laeufe: () => db.spiele.flatMap(alleLaeufe) });
+// Das Tagebuch gehört zum Lauf und geht mit ihm in den Papierkorb
+const buchWeg = async l => { const p = Buch.dir(l); if (fs.existsSync(p)) await shell.trashItem(p).catch(() => fs.rmSync(p, { recursive: true, force: true })); };
 const PROTOKOLL = path.join(DIR, 'protokoll.txt');
 h('protokoll', l => { if (!Array.isArray(l) || !l.length) return; if (fs.existsSync(PROTOKOLL) && fs.statSync(PROTOKOLL).size > 2e6) { const t = fs.readFileSync(PROTOKOLL, 'utf8'); fs.writeFileSync(PROTOKOLL, t.slice(t.indexOf('\n', t.length - 1e6) + 1)); } fs.appendFileSync(PROTOKOLL, l.slice(0, 1000).map(z => String(z).replace(/[\r\n]+/g, ' ').slice(0, 1000)).join('\n') + '\n'); });
 h('protokollZeigen', () => { if (!fs.existsSync(PROTOKOLL)) throw new Error('Es gibt noch kein Protokoll. Spiel zuerst ein bisschen.'); shell.showItemInFolder(PROTOKOLL); });

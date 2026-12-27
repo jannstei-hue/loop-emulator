@@ -1,5 +1,5 @@
 let spiele = [];
-async function laden() { spiele = await box.liste(); zeichnen(); }
+async function laden() { spiele = await box.liste(); zeichnen(); if (Gemeinsam.st.art === 'fehlt') Gemeinsam.pruefen(); /* vielleicht ist das fehlende Spiel jetzt da */ }
 const erstes = () => document.querySelector(`#${jetzt} [data-erst]`) || document.querySelector(`#${jetzt} .modul`) || document.querySelector(`#${jetzt} .laufkarte`) || document.querySelector(`#${jetzt} button`) || $('#leiste [aria-current]');
 // Baut die sichtbare Seite und die rechte Spalte neu und behält den Fokus
 function zeichnen() { if (jetzt === 'regalseite') zeigen(); else if (Start[jetzt]) Start[jetzt](); $('#info').hidden = jetzt !== 'regalseite' || !spiele.length; Start.oben(); if (!$('dialog[open]') && (!document.activeElement || document.activeElement === document.body)) erstes()?.focus({ preventScroll: true }); }
