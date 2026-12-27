@@ -1,5 +1,8 @@
 // Was ist neu, neueste Version zuerst. Der Launcher zeigt die Punkte der Version, die er lädt.
 const NEUES = [
+  { version: '2.14.0', datum: '2026-12-27', titel: 'Keine EP mehr am Level-Limit', punkte: [
+    'Level-Limit: In Diamant, Perl und Platin bekommt ein Pokémon am Limit im Kampf keine EP mehr.',
+    'Mit dem nächsten Orden schaltet die App das Limit selbst weiter.'] },
   { version: '2.13.1', datum: '2026-12-27', titel: 'Trainerkämpfe in der Lobby', punkte: [
     '„Trainerkämpfe zusammen“ steht jetzt ganz oben in der Lobby. Voreingestellt sind Story-Kämpfe, alle Trainer kannst du dort dazunehmen.'] },
   { version: '2.13.0', datum: '2026-12-27', titel: 'Dialoge überspringen', punkte: [

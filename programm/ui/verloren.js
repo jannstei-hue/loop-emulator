@@ -2,7 +2,7 @@
 // Verlässt man ihn, löscht ihn das Hauptmenü beim nächsten Laden, siehe verloreneWeg in main.js. Eine Sicherung bleibt.
 const Verloren = { ich: '', bereit: new Set(), offen: false, // bereit: Wer von den anderen möchte schon neu anfangen?
   // Was beim Spielen entsteht und beim Neuanfang wegfällt. Alles andere in der Challenge sind Regeln und bleibt.
-  LAUFEND: ['baelle', 'ohneBaelle', 'ohneLink', 'verziehen', 'starterGesucht', 'fangBestand', 'abzeichen', 'abspann', 'geschafft', 'nichtVerloren', 'verloren'],
+  LAUFEND: ['baelle', 'ohneBaelle', 'ohneLink', 'verziehen', 'starterGesucht', 'fangBestand', 'abzeichen', 'capOrden', 'abspann', 'geschafft', 'nichtVerloren', 'verloren'],
   zusammen: () => !!g.zusammen && !!C()?.soullink,
   // Mit wem fängt man neu an? Alle aus demselben gemeinsamen Spielstand, die gerade da sind. Wer fehlt, zieht später nach.
   mit() { const G = g.lauf.gem?.id; return Online.da.filter(p => !G || !p.info.gem || p.info.gem === G); }, alleBereit() { const l = this.mit(); return l.length > 0 && l.every(p => this.bereit.has(p.id)); }, name() { return undListe(this.mit().map(p => p.name)) || partner_(); },

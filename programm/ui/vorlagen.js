@@ -14,7 +14,7 @@
       w('totArt', 'Tote Pokémon', 'Nach dem Kampf, ganz von selbst. Vorher wird gesichert. Beim Löschen verschwindet auch das Item, das sie tragen, im Friedhof kannst du sie zurückholen.', TOT, 'loeschen', { wenn: x => x.nuzlocke || x.soullink }),
       an('abBaelle', 'Tode zählen erst ab den ersten Pokébällen', 'Vorher kannst du dein Team ja nicht ersetzen. Beim Soul Link gilt es, sobald jeder von euch welche hat.', true, { wenn: x => x.nuzlocke || x.soullink }),
       an('einFang', 'Ein Fang pro Ort', 'Bei Diamant und Perl mit Nuzlocke geht das von selbst: Nur das erste wilde Pokémon eines Ortes lässt sich fangen, danach hast du dort im Kampf keine Bälle. Sonst trägst du es in einer Liste ein.'),
-      an('cap', 'Level-Limit bis zur nächsten Arena', 'Die Limits kannst du unten ändern.'),
+      an('cap', 'Level-Limit bis zur nächsten Arena', 'In Diamant, Perl und Platin gibt es am Limit im Kampf keine EP mehr, bis du den nächsten Orden hast. In anderen Spielen warnt die App nur. Die Limits kannst du unten ändern.'),
       an('keineSlots', 'Speicherslots sperren', 'Kein Zurückladen, nur normal im Spiel speichern.'),
       an('keineCheats', 'Cheats sperren', ''), an('keinTurbo', 'Turbo sperren', ''),
       { h: 'Darauf achtest du selbst' },

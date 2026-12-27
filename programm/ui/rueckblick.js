@@ -20,7 +20,7 @@
 if (typeof window !== 'undefined') window.Rueckblick = { kampf: null, klassen: undefined,
   // Einmal pro Sekunde
   takt(z) { const c = C() || g.challenge; if (!c || !z || z.art !== 'gen4') return; if (this.klassen === undefined) { this.klassen = null; box.trainerKlassen(id).then(l => this.klassen = l).catch(e => console.error(e)); }
-    const s = Rueck.spieler(z.s, z.f); if (s && z.frei && Seelen.ruhe > 1) { if (s.orden !== c.abzeichen) { c.abzeichen = s.orden; merke(); Protokoll.sag('Orden', s.orden); } if (c.abspann === undefined) { c.abspann = s.fertig; merke(); } else if (s.fertig && !c.abspann) { c.abspann = true; c.geschafft = Date.now(); merke(); this.geschafft(); } }
+    const s = Rueck.spieler(z.s, z.f); if (s && z.frei && Seelen.ruhe > 1) { if (s.orden !== c.abzeichen) { c.abzeichen = s.orden; merke(); Protokoll.sag('Orden', s.orden); } Limit.orden(s.orden, s.fertig); if (c.abspann === undefined) { c.abspann = s.fertig; merke(); } else if (s.fertig && !c.abspann) { c.abspann = true; c.geschafft = Date.now(); merke(); this.geschafft(); } }
     const k = window.Fang?.k; if (!k) { if (this.kampf && !this.kampf.ende) this.kampf.ende = performance.now(); return; }
     if (this.kampf?.k !== k) this.kampf = { k, trainer: Rueck.trainer(z.s, k.p) }; const feld = Attacken.jetzt()?.filter(m => !m.eigen), steht = feld?.filter(m => m.hp > 0), da = feld?.length ? steht.length ? steht : feld : Rueck.stehende(z.s, z.f, new Set(k.mons.map(m => m.pv))); if (da?.length || !this.kampf.da) this.kampf.da = da?.length ? da : k.mons; },
   // Wer hat das Pokémon besiegt? Genannt wird nur, wer eindeutig ist, sonst der Trainer.

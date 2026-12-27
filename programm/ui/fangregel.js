@@ -40,7 +40,7 @@ if (typeof window !== 'undefined') window.Fang = { k: null, leihe: null, ende: n
   an() { const c = C(); return !!(c?.nuzlocke && c.einFang) && this.moeglich(); },
   welt() { const L = schirm?.leser; return L?.fund?.f.a && L.s?.b.buffer === emu.Module.HEAPU8.buffer ? { s: L.s, f: L.fund.f } : null; },
   // Nach dem Laden eines Slots gilt nur noch, was jetzt im Speicher steht
-  geladen() { this.k = this.leihe = this.ende = null; Protokoll.sag('Fangregel', 'Slot geladen oder neu gestartet, alles wird neu geprüft'); hud(); },
+  geladen() { Limit.neu(); this.k = this.leihe = this.ende = null; Protokoll.sag('Fangregel', 'Slot geladen oder neu gestartet, alles wird neu geprüft'); hud(); },
   alle(w) { const p = Zugriff.party(w.s, w.f, 'gen4'), team = p && Zugriff.mitglieder(w.s, p, 'gen4') || [], l = p ? Zugriff.boxen(w.s, w.f, 'gen4', p) : null, box = (l || []).filter(q => !Zugriff.istLeer(w.s.b, q)).map(q => Team.box(w.s.b, q, 'gen4')).filter(Boolean); return { team, boxen: !!l, mons: [...team, ...box] }; },
   lernen(w) { const c = C(); c.faenge = c.faenge || []; if (c.fangBestand) return; const a = this.alle(w); if (!a.team.length) return; const tot = c.tote.filter(t => t.roh).map(t => Team.box(Uint8Array.from(atob(t.roh), x => x.charCodeAt(0)), 0, 'gen4')).filter(Boolean), neu = Fangregel.ausBestand(c.faenge, [...a.mons, ...tot], this.orte());
     c.fangBestand = true; Protokoll.sag('Fangregel', 'Bestand übernommen', { boxen: a.boxen, pokemon: a.mons.length, tote: tot.length, orte: neu.map(f => `${f.ort}: ${f.name}`) }); merke(); if (neu.length) { rand(); melde(neu.length === 1 ? `Fangregel: ${neu[0].ort} ist durch ${neu[0].name} schon verbraucht.` : `Fangregel: ${neu.length} Orte sind durch deine bisherigen Fänge schon verbraucht.`); } },
