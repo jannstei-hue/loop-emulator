@@ -1,13 +1,10 @@
 {
  "format": 1,
- "version": "2.9.6",
+ "version": "2.9.7",
  "datum": "2026-12-27",
- "commit": "753b5058c725b622042fa2d7b384a50bbc219894",
+ "commit": "b2ab30adfb6a5fc5cdf7f77dc16c8146d9c30b95",
  "neu": [
-  "Alle 5 Minuten und beim Verlassen sichert die App den genauen Moment.",
-  "Nach einem Absturz oder ohne Speichern fragt sie beim nächsten Start, ob du dort weiterspielen willst.",
-  "Die letzten 10 Sicherungen stehen im Spiel im Menü unter „Sicherungen“. Dein Spielstand im Spiel bleibt unberührt.",
-  "Bei Nuzlocke, Soul Link und beim Zusammenspielen gibt es nur die neueste und nur beim Start."
+  "Deine Figur auf der Startseite läuft jetzt hinter den Bäumen vorbei."
  ],
  "dateien": {
   "lib/bilder.js": {
@@ -51,7 +48,7 @@
    "g": 29433
   },
   "package.json": {
-   "h": "9553ea6afae8f8d274e9cf5d2a66bbfe0f6ca9e48082a083f6d6afc0f85e745b",
+   "h": "695c6dd5f76157f9eda6bf0727c1d2c78ec9393850f0e4dfc86e5cd13dc44c3f",
    "g": 181
   },
   "preload-netz.js": {
@@ -851,8 +848,8 @@
    "g": 19284
   },
   "ui/landschaft.js": {
-   "h": "1bfe5a72589fa5a6aaa9be15f247b45e527c03b342d68c0d574e303335b32796",
-   "g": 22420
+   "h": "69b03762baecd87ae053d607339316e7327f75b7c9f582ce24717354a84c7aea",
+   "g": 22777
   },
   "ui/namen.js": {
    "h": "ce2fdbfee64f9dc6354fd8778dc3b1ca332e4feed5d93b2b7cf6200987edf4b5",
@@ -867,8 +864,8 @@
    "g": 2835
   },
   "ui/neues.js": {
-   "h": "0537a766233ea932e1a77e8eae690444b57135cea1137f1533c0cd010223a06b",
-   "g": 6759
+   "h": "eeeb6fdec29900bcb1affafffbbd6f5f3e4861b2c5ebf00f46d0b1e635d7dc5c",
+   "g": 6914
   },
   "ui/online.css": {
    "h": "b7f9a4792194e273caa848fc7397d3d644602085a81e3b6657aeb23d6544748c",
@@ -935,8 +932,8 @@
    "g": 12565
   },
   "ui/start.js": {
-   "h": "ad40bfac714306b6b27566da187c3207ad38a0aa1276a0b785bceee0986d5801",
-   "g": 17555
+   "h": "d6e6fbf78c6620556ea60a96da13ebb29fb4f4a33d3a4791d5d51b8db169215e",
+   "g": 17756
   },
   "ui/stil.css": {
    "h": "b0a35ca5aa9ce79b3b6ddc4e1a31a66cc7d994b4696e3e9e53b97d392ad92272",
