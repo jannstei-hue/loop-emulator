@@ -1,5 +1,8 @@
 // Was ist neu, neueste Version zuerst. Der Launcher zeigt die Punkte der Version, die er lädt.
 const NEUES = [
+  { version: '2.16.0', datum: '2026-12-27', titel: 'Von selbst zurück in die Lobby', punkte: [
+    'Nach einem Neustart bist du von selbst wieder in eurer Lobby, ohne Code.',
+    'Unter dem Namen deines Freundes steht, wo er ist und was er macht, zum Beispiel Route 203, im Trainerkampf.'] },
   { version: '2.15.0', datum: '2026-12-27', titel: 'Tagebuch und Friedhof', punkte: [
     'Tagebuch im Esc-Menü: Fänge, Tode und Orden von euch allen in einer Zeitleiste, mit Bild vom Moment.',
     'Friedhof im Esc-Menü: ein Grabstein für jedes gefallene Pokémon, verbundene liegen nebeneinander.',

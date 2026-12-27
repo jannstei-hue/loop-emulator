@@ -12,6 +12,6 @@ module.exports = function online(h, hauptfenster, test) {
   ipcMain.on('leitung', (ev, e) => { if (!fenster || fenster.isDestroyed() || ev.sender !== fenster.webContents || !e) return; if (e.art === 'bereit') { bereit = true; for (const b of warte.splice(0)) an(b); } else netz.rtcEreignis(e); });
   const melden = (art, wert) => { const w = hauptfenster(); if (w && !w.isDestroyed()) w.webContents.send('netz', { art, wert }); };
   netz.on('status', s => melden('status', s)); netz.on('daten', d => melden('daten', d));
-  h('netzStatus', () => netz.status()); h('netzHosten', (name, code) => netz.hosten(name, code)); h('netzBeitreten', (code, name) => netz.beitreten(code, name)); h('netzTrennen', () => netz.trennen()); h('netzInfo', (info, wahl) => netz.infoSetzen({ ...info, version: VERSION }, wahl)); h('netzStart', an => netz.startSetzen(an)); h('netzSenden', (kanal, d) => netz.senden(kanal === 'schnell' ? 'schnell' : 'sicher', d));
-  return { netz, ende() { netz.trennen(); setTimeout(schliessen, 150); } };
+  h('netzStatus', () => ({ ...netz.status(), test: !!test })); h('netzHosten', (name, code) => netz.hosten(name, code)); h('netzBeitreten', (code, name, wieder) => netz.beitreten(code, name, wieder)); h('netzTrennen', () => netz.trennen()); h('netzInfo', (info, wahl) => netz.infoSetzen({ ...info, version: VERSION }, wahl)); h('netzStart', an => netz.startSetzen(an)); h('netzSenden', (kanal, d) => netz.senden(kanal === 'schnell' ? 'schnell' : 'sicher', d));
+  return { netz, ende() { netz.trennen(true); setTimeout(schliessen, 150); } };
 };

@@ -112,6 +112,7 @@ class Freund {
     if (d.t === 'sl' && Array.isArray(d.d?.faenge)) { if (user && d.n > this.anlauf) { this.leeren(d.n); this.alles(); } if (d.n === this.anlauf) { this.andere.set(von, d.d.faenge); this.abgleichen(user); } return; } if (d.t === 'tempofrage') return this.tempoHoert(von, d); if (d.t === 'tempo') { if (d.z > this.tempo.z) Object.assign(this.tempo, { z: d.z, n: d.n }); return; } if (!user) return;
     if (d.t === 'team' && Array.isArray(d.m)) return this.teamHoert(d.m);
     if (d.t === 'duell') return this.duellHoert(d);
+    if (d.t === 'lage') return this.sende({ t: 'lage', a: 'frei', o: String(d.o || '').slice(0, 40) }); // Er läuft bei dir mit, also ist er am selben Ort
     if (d.t === 'hier') { if (Array.isArray(d.p)) { const a = this.spur.at(-1); if (a && (a.k !== d.k || a.z !== d.z && !(a.o && d.o))) this.spur = []; if (!a || a.p.join() !== d.p.join() || a.d !== d.d || !this.spur.length) this.spur.push(d); if (this.spur.length > 200) this.spur.shift(); } }
     else if (d.t === 'frage') this.alles();
     else if (d.t === 'szene') { for (const k of d.f || []) if (k === this.szene.w) { this.szene.f.add(k); this.szene.w = null; this.szeneSagen(); } if (d.frei && d.frei === this.szene.w) { this.szene.f.add(d.frei); this.szene.w = null; this.szeneSagen(); } this.wartetUser = d.w || null; if (d.bitte) this.bittet = d.bitte; if (!d.w) this.bittet = null; if (d.frage) this.szeneSagen({ alles: true }); }
