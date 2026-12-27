@@ -1,0 +1,37 @@
+diff --git a/utils/src/main/java/compressors/Gen2Cmp.java b/utils/src/main/java/compressors/Gen2Cmp.java
+index 0d2a925..4b6cf5c 100644
+--- a/utils/src/main/java/compressors/Gen2Cmp.java
++++ b/utils/src/main/java/compressors/Gen2Cmp.java
+@@ -53,11 +53,7 @@ public class Gen2Cmp {
+     }
+ 
+     public static byte[] compress(byte[] uncompressed) {
+-        // The Lunar Compress DLL is orders of magnitude faster than the
+-        // in-Java implementation, so use it when possible.
+-        if (System.getProperty("os.name").startsWith("Windows")) {
+-            return lunarCompress(uncompressed);
+-        }
++        // Modulbox: always use the Java implementation, the Lunar Compress DLL is not GPL-compatible.
+ 
+         byte[] bitFlipped = flipBits(uncompressed);
+ 
+@@ -78,19 +74,4 @@ public class Gen2Cmp {
+         }
+         return bitFlipped;
+     }
+-
+-
+-    /**
+-     * Compress the file using FuSoYa's LunarCompress DLL. Does not work on non-Windows computers.
+-     */
+-    public static byte[] lunarCompress(byte[] uncompressed) {
+-        LunarCompressLibrary lunarCompress = LunarCompressLibrary.INSTANCE;
+-        byte[] compressBoard = new byte[uncompressed.length * 2];
+-        int compressedLength = lunarCompress.LunarRecompress(uncompressed, compressBoard, uncompressed.length,
+-                compressBoard.length, LunarCompressLibrary.LC_LZ3_FORMAT, LunarCompressLibrary.LC_LZ3_FORMAT2);
+-        byte[] compressed = new byte[compressedLength];
+-        System.arraycopy(compressBoard, 0, compressed, 0, compressed.length);
+-        return compressed;
+-    }
+-
+ }

@@ -1,0 +1,10 @@
+// Was ist neu, neueste Version zuerst. Der Launcher zeigt die Punkte der Version, die er lädt.
+const NEUES = [
+  { version: '2.9.0', datum: '2026-12-27', titel: 'Launcher und Routen', punkte: [
+    'Der Launcher holt neue Versionen von selbst.',
+    'Deine Spielstände liegen jetzt an einem festen Platz und bleiben bei jedem Update.',
+    'Vor jedem Update entsteht eine Sicherung, die du im Launcher zurückholen kannst.',
+    'Die Lobby sagt euch, wer noch updaten muss.',
+    'Routen-Übersicht in Diamant und Perl: Im Menü siehst du, wo noch ein Fang frei ist.'] },
+];
+if (typeof module !== 'undefined') module.exports = { NEUES };

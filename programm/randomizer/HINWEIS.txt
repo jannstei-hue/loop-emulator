@@ -1,0 +1,4 @@
+Randomizer: Universal Pokemon Randomizer FVX (GPL-3.0), https://github.com/upr-fvx/universal-pokemon-randomizer-fvx
+Stand: Commit b86a74e6bd908b79101f90dd0b8b9c73ac6b6f44
+Geaendert fuer Loop Emulator: siehe quelle/aenderungen.patch, dazu das Startprogramm quelle/Start.java.
+Java-Laufzeit im Ordner "java": OpenJDK 25.0.5.1 von conda-forge (GPL-2.0 mit Classpath Exception), Lizenzen in java/legal.

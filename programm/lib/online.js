@@ -1,0 +1,16 @@
+'use strict';
+// Verbindet lib/netz.js mit den Fenstern: unsichtbares Verbindungsfenster und Hauptfenster.
+const { ipcMain, BrowserWindow } = require('electron'), path = require('path'), { Netz } = require('./netz'), VERSION = require('../package.json').version;
+module.exports = function online(h, hauptfenster) {
+  let fenster = null, bereit = false, warte = [];
+  const an = b => { if (bereit && fenster && !fenster.isDestroyed()) fenster.webContents.send('leitung', b); else if (b.was !== 'senden') warte.push(b); };
+  function oeffnen() { if (fenster && !fenster.isDestroyed()) return; bereit = false; fenster = new BrowserWindow({ show: false, width: 200, height: 100, skipTaskbar: true, webPreferences: { preload: path.join(__dirname, '..', 'preload-netz.js'), contextIsolation: true, sandbox: true, nodeIntegration: false, backgroundThrottling: false } });
+    fenster.webContents.setWindowOpenHandler(() => ({ action: 'deny' })); fenster.webContents.on('will-navigate', e => e.preventDefault()); fenster.webContents.on('render-process-gone', () => { schliessen(); for (const id of netz.str.keys()) netz.rtcEreignis({ id, art: 'zu' }); }); fenster.loadURL('app://modulbox/ui/netz.html'); }
+  function schliessen() { const f = fenster; fenster = null; bereit = false; warte = []; if (f && !f.isDestroyed()) f.destroy(); }
+  const netz = new Netz({ start: (id, rolle) => { oeffnen(); an({ was: 'start', id, rolle }); }, signal: (id, sdp) => an({ was: 'signal', id, sdp }), senden: (id, kanal, text) => an({ was: 'senden', id, kanal, text }), stopp: id => { if (fenster) an({ was: 'stopp', id }); } });
+  ipcMain.on('leitung', (ev, e) => { if (!fenster || fenster.isDestroyed() || ev.sender !== fenster.webContents || !e) return; if (e.art === 'bereit') { bereit = true; for (const b of warte.splice(0)) an(b); } else netz.rtcEreignis(e); });
+  const melden = (art, wert) => { const w = hauptfenster(); if (w && !w.isDestroyed()) w.webContents.send('netz', { art, wert }); };
+  netz.on('status', s => melden('status', s)); netz.on('daten', d => melden('daten', d));
+  h('netzStatus', () => netz.status()); h('netzHosten', (name, code) => netz.hosten(name, code)); h('netzBeitreten', (code, name) => netz.beitreten(code, name)); h('netzTrennen', () => netz.trennen()); h('netzInfo', (info, wahl) => netz.infoSetzen({ ...info, version: VERSION }, wahl)); h('netzStart', an => netz.startSetzen(an)); h('netzSenden', (kanal, d) => netz.senden(kanal === 'schnell' ? 'schnell' : 'sicher', d));
+  return { ende() { netz.trennen(); setTimeout(schliessen, 150); } };
+};

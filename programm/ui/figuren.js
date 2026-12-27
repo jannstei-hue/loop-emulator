@@ -1,0 +1,14 @@
+// Spielfiguren und Pokémon-Bilder aus der eigenen ROM, gelesen in lib/bilder.js. Klappt das nicht, kommt null und es geht ohne Bild weiter.
+const Figuren = { lager: new Map(),
+  leinwand(b) { if (!b) return null; const c = el('canvas', { width: b.b, height: b.h }), px = new Uint8ClampedArray(b.px); c.getContext('2d').putImageData(new ImageData(px, b.b, b.h), 0, 0); return c; },
+  // Alle 16 Bilder der Spielfigur nebeneinander: oben, unten, links, rechts mit je vier Schritten. Beim ersten Mal null, bis sie geladen sind.
+  figur(id, frau) { const k = String(id).split(':')[0] + !!frau; if (!this.lager.has(k)) { this.lager.set(k, null); box.figurBild(id, !!frau).then(b => { const c = this.leinwand(b); if (!c) return; let auf = 32, ab = 0; for (let y = 0; y < 32; y++) for (let x = 0; x < b.b; x++) if (b.px[(y * b.b + x) * 4 + 3]) { auf = Math.min(auf, y); ab = y + 1; } c.kopf = auf; c.fuss = ab; c.px = b.px; c.breit = b.b; this.lager.set(k, c); dispatchEvent(new Event('figuren')); }).catch(e => console.error(e)); } return this.lager.get(k); },
+  // Von vorn, für Lobby und Anzeigen
+  portraet(id, frau) { const f = this.figur(id, frau); if (!f) return null; return f.vorn ||= (() => { const c = el('canvas', { width: 32, height: 32 }); c.getContext('2d').drawImage(f, 128, 0, 32, 32, 0, 0, 32, 32); return c.toDataURL(); })(); },
+  // Lädt ein Pokémon in die Fläche, sobald es da ist
+  mon(id, art) { const h = el('div', { className: 'monbild', hidden: true }); if (art) box.monBild(id, art).then(b => { const c = this.leinwand(b); if (c) { c.style.width = c.width * 2 + 'px'; h.append(c); h.hidden = false; } }).catch(e => console.error(e)); return h; },
+  // Kleines Bild für die Teamanzeige. Sie wird oft neu gebaut, deshalb liegt jedes Bild fertig bereit und flackert nicht. null heißt: Die ROM liefert keins.
+  mini(id, m) { if (m.ei) return el('div', { className: 'mini ei' }); const k = ['mini', String(id).split(':')[0], m.art, !!m.frau, !!m.schiller].join('|'), h = el('div', { className: 'mini' + (m.schiller ? ' schiller' : '') });
+    const rein = c => { if (!c) return h.remove(); const x = el('canvas', { width: c.width, height: c.height }); x.getContext('2d').drawImage(c, 0, 0); h.append(x); };
+    if (!this.lager.has(k)) this.lager.set(k, box.monBild(id, m.art, !!m.frau, !!m.schiller).then(b => this.leinwand(b)).catch(e => { console.error(e); return null; }).then(c => { this.lager.set(k, c); return c; }));
+    const da = this.lager.get(k); if (da instanceof Promise) da.then(rein); else if (da) rein(da); else return null; return h; } };
