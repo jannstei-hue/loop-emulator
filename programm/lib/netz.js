@@ -24,14 +24,15 @@ class Strang { // die Verbindung zu genau einem anderen PC
   raus(o, kanal = 'sicher') { if (this.weg === 'direkt') this.netz.rtc.senden(this.id, kanal, JSON.stringify({ ...o, s: this.s })); else this.funk(o); }
   sicher(o) { const m = zufall(5); if (this.offen.size >= 200) this.offen.delete(this.offen.keys().next().value); this.offen.set(m, { o, z: Date.now() }); if (this.da) this.raus({ t: 'd', m, ...o }); }
   schnell(q, d) { if (!this.da) return; if (this.weg === 'direkt') return this.raus({ t: 'd', q, d }, 'schnell'); // auf dem Umweg nur das Neueste von jedem, gesammelt
-    this.korb.set(q, d); this.uhr ||= setTimeout(() => { this.uhr = null; if (this.da && this.korb.size) this.raus({ t: 'k', l: [...this.korb] }, 'schnell'); this.korb.clear(); }, 240); }
+    // Die erste Meldung geht sofort raus, danach höchstens alle 160 ms eine
+    this.korb.set(q, d); if (this.uhr) return; const los = () => { this.uhr = null; if (!this.korb.size) return; if (this.da) this.raus({ t: 'k', l: [...this.korb] }, 'schnell'); this.korb.clear(); this.uhr = setTimeout(los, 160); }; los(); }
   direktVersuch() { this.runde++; this.angebot = null; this.angebotSeit = Date.now(); this.netz.rtc.start(this.id, 'host'); }
   umweg() { if (this.weg !== 'direkt') return; this.weg = 'umweg'; this.netz.rtc.stopp(this.id); this.angebot = null; this.angebotSeit = Date.now() - 25000; this.netz.zeigen(); }
   tick(j, host, puls) { this.raus({ t: 'puls' });
     if (this.weg === 'direkt' && j - this.zuletzt > puls * 3) this.umweg();
     if (j - this.zuletzt > puls * 6) { this.da = false; this.netz.rtc.stopp(this.id); this.weg = 'umweg'; return; }
     for (const [m, x] of this.offen) if (j - x.z > 3000) { x.z = j; this.raus({ t: 'd', m, ...x.o }); }
-    if (host && this.weg !== 'direkt') { if (this.angebot && j - this.angebotSeit < 12000) this.funk({ t: 'sdp', r: this.runde, sdp: this.angebot }); else if (j - this.angebotSeit > 30000 && this.runde < 6) this.direktVersuch(); } }
+    if (host && this.weg !== 'direkt') { if (this.angebot && j - this.angebotSeit < 12000) this.funk({ t: 'sdp', r: this.runde, sdp: this.angebot }); else if (j - this.angebotSeit > (this.runde < 6 ? 30000 : 120000)) this.direktVersuch(); /* nie aufgeben, erst oft und dann alle zwei Minuten */ } }
   schluss() { clearTimeout(this.uhr); this.netz.rtc.stopp(this.id); }
 }
 

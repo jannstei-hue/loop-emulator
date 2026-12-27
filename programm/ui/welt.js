@@ -94,11 +94,32 @@
 
   // Häuser teilen sich oft denselben Grundriss. Nur auf der großen Außenkarte zählt die Karte allein.
   const zusammen = (a, b) => a.karte === b.karte && (a.zone === b.zone || a.karte !== 0 && a.gross && b.gross);
-  // Glättet die Meldungen des Mitspielers, damit er läuft statt zu springen
-  class Spur { constructor() { this.l = []; this.weg = 0; this.takt = 100; }
-    get spaeter() { return Math.max(160, Math.min(800, this.takt * 1.8)); } // So weit zeichnen wir in der Vergangenheit, damit immer schon die nächste Meldung da ist
-    dazu(p, t) { const a = this.l.at(-1); if (a && t - a.t < 700) this.takt += (t - a.t - this.takt) * .15; if (a && (!zusammen(a.p, p) || Math.hypot(...minus(a.p.pos, p.pos)) > 96)) this.l = []; this.l.push({ p, t }); if (this.l.length > 20) this.l.shift(); }
-    bei(t) { const l = this.l; if (!l.length) return null; let i = l.length - 1; while (i > 0 && l[i].t > t) i--; const a = l[i], b = l[i + 1]; if (!b || t <= a.t) return { ...a.p, geht: false }; const f = Math.min(1, (t - a.t) / (b.t - a.t)), pos = a.p.pos.map((v, k) => v + (b.p.pos[k] - v) * f), s = Math.hypot(...minus(b.p.pos, a.p.pos)); this.weg += this.alt ? Math.min(8, Math.hypot(...minus(pos, this.alt))) : 0; this.alt = pos; return { ...(s > .5 ? b.p : a.p), pos, geht: s > .5, weg: this.weg }; } }
+  // Der eigene Weg für die Mitspieler: eine Stützstelle je Bewegung, jede mit der Zeit, zu der das Spiel sie gerechnet hat. post() macht daraus wenige Punkte mit ihrem Alter in ms.
+  // Jede Meldung enthält die letzte gute Sekunde. Geht eine verloren oder fasst der Umweg mehrere zusammen, fehlt deshalb nichts.
+  class Pfad { constructor() { this.l = []; }
+    // schritt: So lange dauert eine Bewegung im Spiel höchstens. Stand die Figur länger, kommt vorher ein Haltepunkt dazu, sonst sähe das Loslaufen wie Kriechen aus.
+    dazu(t, pos, dir, schritt = 34) { const a = this.l.at(-1); if (a && t <= a.t) return; if (a && a.dir === dir && Math.hypot(...minus(a.pos, pos)) < .01) return; if (a && t - a.t > schritt * 1.5) this.l.push({ ...a, t: t - schritt }); this.l.push({ t, pos: [...pos], dir }); while (this.l.length > 2 && this.l[1].t < t - 1200) this.l.shift(); }
+    post(t) { const l = this.l.filter((p, i) => p.t >= t - 1200 || !this.l[i + 1] || this.l[i + 1].t >= t - 1200), e = l.at(-1); if (!e) return []; if (t - e.t > 50) l.push({ ...e, t }); const aus = [l[0]];
+      for (let i = 0; i < l.length - 1;) { let j = i + 1; for (let k = j + 1; k < l.length && k - i < 80; k++) { const a = l[i], b = l[k]; if (b.dir !== l[i + 1].dir || !l.slice(i + 1, k).every(m => { const f = (m.t - a.t) / (b.t - a.t); return m.pos.every((v, c) => Math.abs(a.pos[c] + (b.pos[c] - a.pos[c]) * f - v) < .7); })) break; j = k; } aus.push(l[j]); i = j; }
+      return aus.slice(-30).map(p => [Math.min(9999, Math.round(t - p.t)), ...p.pos.map(v => Math.round(v * 16) / 16), p.dir]); } }
+  // Spielt den Weg eines Mitspielers ab. Seine Uhr läuft anders als unsere, deshalb zählt die schnellste Meldung der letzten Sekunden als pünktlich. Gezeigt wird nur so spät, wie die Meldungen schwanken.
+  // Fehlt die nächste Meldung, läuft die Figur ihr angefangenes Feld zu Ende, das tut sie im Spiel auch immer. Kleine Abweichungen danach gleicht sie weich aus, statt zu springen.
+  class Spur { constructor() { this.l = []; this.uhr = []; this.takt = 50; this.wackeln = 15; this.weg = 0; this.rest = [0, 0, 0]; }
+    get spaeter() { return Math.min(700, this.takt + this.wackeln + 8); }
+    // t: Ankunft bei uns, s: Uhr des anderen beim Absenden, v: sein Weg aus Pfad.post. Ohne s und v zählt nur die Ankunft.
+    dazu(p, t, s, v) { const eigen = Number.isFinite(s), dt = t - (this.an ?? -1e9), vor = this.zeit === undefined ? null : this.ort(this.zeit).pos; this.an = t; if (dt < 400) this.takt += (dt - this.takt) * .1; if (!eigen) s = t;
+      const d = t - s; if (this.uhr.length && Math.abs(d - this.ab) > 5000) { this.uhr = []; this.l = []; this.zeit = undefined; } this.uhr.push({ t, d }); while (this.uhr[0].t < t - 10000) this.uhr.shift(); this.ab = Math.min(...this.uhr.map(u => u.d)); this.wackeln = Math.max(d - this.ab, this.wackeln * .985);
+      let neu = eigen && v?.length ? v.map(([alt, x, y, z, dir]) => ({ t: s - alt, p: { ...p, pos: [x, y, z], dir } })) : null; const a = this.l.at(-1);
+      if (!neu) { neu = [{ t: s, p }]; if (a && s - a.t > Math.max(150, this.takt * 1.8) && Math.hypot(...minus(a.p.pos, p.pos)) > .1) neu.unshift({ t: s - this.takt, p: a.p }); } if (a && neu.at(-1).t < a.t) return;
+      this.l = this.l.filter(q => q.t < neu[0].t - .5); const b = this.l.at(-1); if (b && !zusammen(b.p, p)) this.l = []; this.l.push(...neu); let ab = 0; for (let i = 1; i < this.l.length; i++) { const w = Math.hypot(...minus(this.l[i].p.pos, this.l[i - 1].p.pos)); if (w > 96 && w / Math.max(1, this.l[i].t - this.l[i - 1].t) > 1.5) ab = i; } if (ab) this.l = this.l.slice(ab); if (this.l.length > 90) this.l = this.l.slice(-90);
+      if (vor) { const n = this.ort(this.zeit).pos, r = vor.map((v, i) => v + this.rest[i] - n[i]); this.rest = Math.hypot(...r) < 24 ? r : [0, 0, 0]; } }
+    // Wo war er zu dieser Zeit seiner Uhr?
+    ort(z) { const l = this.l; let i = l.length - 1; while (i > 0 && l[i].t > z) i--; const a = l[i], b = l[i + 1]; if (z <= a.t) return { ...a.p, geht: false };
+      if (b) { const f = (z - a.t) / (b.t - a.t), w = Math.hypot(...minus(b.p.pos, a.p.pos)); return { ...(w > .1 ? b.p : a.p), pos: a.p.pos.map((v, k) => v + (b.p.pos[k] - v) * f), geht: w > .1 }; }
+      const c = l[i - 1]; if (c && a.t > c.t) { const r = minus(a.p.pos, c.p.pos), k = Math.abs(r[0]) > Math.abs(r[2]) ? 0 : 2, tempo = r[k] / (a.t - c.t); if (Math.abs(r[k]) > .1 && Math.abs(r[2 - k]) < .1) { const m = ((a.p.pos[k] - 8) % 16 + 16) % 16, bis = m < .1 || m > 15.9 ? 0 : tempo > 0 ? 16 - m : m, w = Math.min(bis, Math.abs(tempo) * (z - a.t)); if (bis) { const pos = [...a.p.pos]; pos[k] += Math.sign(tempo) * w; return { ...a.p, pos, geht: w < bis }; } } }
+      return { ...a.p, geht: false }; }
+    bei(t) { if (!this.l.length) return null; const soll = t - this.ab - this.spaeter, dt = Math.max(0, t - (this.war ?? t)); this.war = t; if (this.zeit === undefined || Math.abs(soll - this.zeit) > 1500) this.zeit = soll; else { this.zeit += dt; this.zeit += Math.max(-dt * .25, Math.min(dt * .5, (soll - this.zeit) * .1)); }
+      const o = this.ort(this.zeit), k = Math.exp(-dt / 70); this.rest = this.rest.map(v => Math.abs(v) < .02 ? 0 : v * k); const pos = o.pos.map((v, i) => v + this.rest[i]); if (o.geht) this.ging = t; const geht = o.geht || t - (this.ging ?? -1e9) < 60; if (this.alt) this.weg += Math.min(8, Math.hypot(...minus(pos, this.alt))); this.alt = pos; return { ...o, pos, geht, weg: this.weg }; } }
 
   // Eigene kleine Spielfigur, komplett im Code gezeichnet
   const FARBEN = [['#2f6fe0', '#1d4aa3'], ['#e04438', '#9c241c'], ['#2fa65a', '#1c6f3a'], ['#e8a21c', '#a86f0c'], ['#9b4fd6', '#66309a'], ['#e86aa6', '#a83d73']], fig = {};
@@ -133,5 +154,5 @@
       schild(fx, fy - (e ? (fuss - e.kopf) * h + 3 * g : 28 * g) - px * .5 / s, er.name); }
     else { const w = Math.atan2(b.y - 96, b.x - 128), pf = ['→', '↘', '↓', '↙', '←', '↖', '↑', '↗'][(Math.round(w / (Math.PI / 4)) + 8) % 8]; schild(128 + 170 * Math.cos(w), 96 + 130 * Math.sin(w), pf + ' ' + er.name); }
     x.restore(); return drin ? 'da' : 'rand'; }
-  Object.assign(G, { Welt: { kampf, WELTEN, weltVon, Leser, Speicher, Basis, basen, lebend, aufBild, Spur, zusammen, FARBEN, figur, zeichne } });
+  Object.assign(G, { Welt: { kampf, WELTEN, weltVon, Leser, Speicher, Basis, basen, lebend, aufBild, Pfad, Spur, zusammen, FARBEN, figur, zeichne } });
 })(typeof window === 'undefined' ? module.exports : window);

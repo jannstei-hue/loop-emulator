@@ -4,7 +4,7 @@
 // Die Freunde benutzen dasselbe lib/netz.js wie ein echter Mitspieler, samt Lobby, Code und Verschlüsselung. Nur Treffpunkt und direkte Verbindung gibt es ausschließlich in diesem Programm,
 // deshalb kommt niemand von außen hinein und der Testmodus erreicht auch keine echte Lobby.
 const fs = require('fs'), fsp = fs.promises, path = require('path'), crypto = require('crypto'), { spawn } = require('child_process');
-const { Netz } = require('./netz'), { SoulLink } = require('../ui/soullink'), { Vorlagen } = require('../ui/vorlagen'), { DuellKern } = require('../ui/duellkern'), { Team } = require('../ui/team');
+const { Netz } = require('./netz'), { SoulLink } = require('../ui/soullink'), { Vorlagen } = require('../ui/vorlagen'), { DuellKern } = require('../ui/duellkern'), { Team } = require('../ui/team'), { Welt } = require('../ui/welt');
 const MARKE = 'testmodus.json', kennung = n => crypto.randomBytes(n).toString('hex'), ordner = dir => dir + '-Testmodus';
 // Nur ein Ordner mit dieser Datei ist ein Teststand. Ohne sie gibt es weder simulierte Freunde noch die Testknöpfe.
 const stand = dir => { if (!dir.endsWith('-Testmodus')) return null; try { return JSON.parse(fs.readFileSync(path.join(dir, MARKE), 'utf8')); } catch { return null; } };
@@ -134,12 +134,13 @@ class Freund {
   // Ohne Soul Link gibt es keine Liste der Fänge, dann zählt, wie viele Pokémon du im Team hast
   teamHoert(m) { if (!this.umfeld.ohne() || !this.mit) return; const l = m.filter(x => !x.e); let neu = false; while (this.team.length < Math.min(6, l.length)) { this.team.push(this.mon(l[this.team.length].l)); neu = true; } if (neu) this.teamSagen(); }
   dazu(f, von) { const m = this.mon(Math.max(2, Math.min(100, f.lv || 5)), f.ortId === 'starter'); this.faenge.push({ ...this.eintrag(f.ort, f.nr || 0, !!f.geschenk, m, m.lv, f.n), von: von || undefined }); if (this.team.length < 6) this.team.push(m); this.toteWeg(); }
-  // Seine Figur, zehnmal pro Sekunde wie im echten Spiel. Ein Feld ist 16 Einheiten groß.
+  // Seine Figur, mit Uhr und Weg wie im echten Spiel, siehe Pfad in ui/welt.js. Neu gerechnet wird bei jeder Meldung von dir und sonst zehnmal pro Sekunde. Ein Feld ist 16 Einheiten groß.
   laufen() { const ich = this.spur.at(-1); if (!this.da || !ich) return; if (this.modus === 'kampf') return this.sende({ t: 'hier', w: null }, 'schnell'); const seite = [[16, 0], [-16, 0], [0, 16]][this.nr]; let p = [ich.p[0] + seite[0], ich.p[1], ich.p[2] + seite[1]], d = ich.d;
-    if (this.modus === 'steht') { this.halt ||= { ...ich, p }; return this.sende({ ...this.halt, g: +this.frau }, 'schnell'); } this.halt = null;
+    if (this.modus === 'steht') { this.halt ||= { ...ich, p }; this.wegOrt = null; return this.sende({ ...this.halt, g: +this.frau, s: undefined, v: undefined }, 'schnell'); } this.halt = null;
     if (this.modus === 'folgen') { let rest = 16 * (this.nr + 1); for (let i = this.spur.length - 1; i > 0; i--) { const a = this.spur[i].p, b = this.spur[i - 1].p, w = Math.hypot(a[0] - b[0], a[2] - b[2]); if (w >= rest) { const f = rest / w; p = a.map((v, k) => v + (b[k] - v) * f); d = this.spur[i].d; break; } rest -= w; } }
     else if (this.modus === 'kreis') { this.winkel = (this.winkel + 5) % 256; const r = 32, s = Math.floor(this.winkel / 64), w = this.winkel % 64, [x, z, dir] = [[w - r, -r, 3], [r, w - r, 1], [r - w, r, 2], [-r, r - w, 0]][s]; p = [ich.p[0] + x, ich.p[1], ich.p[2] + z]; d = dir; }
-    this.sende({ ...ich, ...(this.modus === 'fern' ? { z: ich.z === 1 ? 2 : 1, k: 1, o: 0 } : {}), p: p.map(v => Math.round(v * 16) / 16), d, g: +this.frau }, 'schnell'); }
+    const t = performance.now(), wo = [ich.k, ich.o ? 0 : ich.z, this.modus].join(); if (this.wegOrt !== wo) { this.wegOrt = wo; this.weg = new Welt.Pfad(); } this.weg.dazu(t, p, d, 105);
+    this.sende({ ...ich, ...(this.modus === 'fern' ? { z: ich.z === 1 ? 2 : 1, k: 1, o: 0 } : {}), p: p.map(v => Math.round(v * 16) / 16), d, g: +this.frau, s: Math.round(t), v: this.weg.post(t) }, 'schnell'); }
   zeigen() { return { nr: this.nr, name: this.name, zustand: this.tot ? 'tot' : this.netz.st.zustand, modus: this.modus, mit: this.mit, team: this.team, faenge: this.faenge.map(f => ({ id: f.id, ort: SoulLink.ortText(f), name: f.name, status: f.status, starter: f.ortId === 'starter' })), szene: this.szene.w, aus: this.szene.aus, tempo: this.tempo.n, antwort: this.antwort, fragt: this.anfrage?.n || 0, verloren: this.verloren, wartetUser: this.wartetUser, bittet: this.bittet || null, kampf: this.kampf && { art: this.kampf.art, dran: this.kampf.dran, waehlt: !!this.waehlt } }; }
   async tun(was, w) { const S = this.szene, brauchtDa = () => { if (!this.da) throw new Error(`${this.name} ist gerade nicht in der Lobby.`); };
     if (was === 'rein') return this.rein(); if (was === 'raus') return this.raus(); if (was === 'abbruch') { this.tot = !!w; return; } if (was === 'mit') { this.mit = !!w; return; } brauchtDa();

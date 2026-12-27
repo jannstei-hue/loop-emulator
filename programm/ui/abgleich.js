@@ -20,5 +20,14 @@
     // Steht die eigene Figur vor dem Freund, muss sie ihn verdecken: ihre Punkte auf dem Bild, null wenn sie sich nicht sicher finden lässt
     davor(bild, f, b, dir) { const [X, Y] = this.ecke(b, f); let best = null; for (let nr = 0; nr < 4; nr++) { const l = punkte(f, dir * 4 + nr, b.g * this.s); for (let y = -1; y < 2; y++) for (let x = -1; x < 2; x++) { const r = passt(bild, l, X + x, Y + y); if (r && (!best || r.w > best.w)) best = { w: r.w, l, x: X + x, y: Y + y }; } } return best?.w > .55 ? best : null; }
   }
-  Object.assign(G, { Abgleich });
+  // Das Bild hinkt dem Speicher ein paar Bilder hinterher. Beim Laufen rutscht der Boden durchs Bild: Aus zwei Bildern liest man ab, wie weit, und vergleicht das mit den Bewegungen der Kamera davor.
+  // Beim Loslaufen und Stehenbleiben zeigt sich, zu welchem Bild die Bewegung gehört.
+  class Versatz { constructor(alt) { this.wert = [0, 1, 2, 3].includes(+alt) && alt !== null && alt !== '' ? +alt : 1; this.fertig = false; this.pause(); this.fehler = [0, 0, 0, 0]; this.zahl = 0; }
+    pause() { this.n = 0; this.vor = null; }
+    // bild: 256x192 in RGBA zum Bild n, kam: Leser-Werte der Bilder n-7 bis n. Zwischen zwei Aufrufen dürfen bis zu vier Bilder liegen, langsame Rechner zeigen nicht jedes. Liefert true, sobald es sicher ist
+    dazu(n, bild, kam) { const luecke = this.vor ? n - this.n : 0; if (this.vor && !luecke) return false; const W = G.Welt, F = [], breit = 256; for (const [x0, x1] of [[16, 96], [160, 240]]) for (let y = 104; y < 176; y += 3) for (let x = x0; x < x1; x += 3) F.push(y * breit + x); const grau = i => bild[i * 4] + bild[i * 4 + 1] * 2 + bild[i * 4 + 2], g = new Int16Array(256 * 192); for (let i = 90 * 256; i < 190 * 256; i++) g[i] = grau(i);
+      const vor = this.vor, folgt = vor && luecke > 0 && luecke < 5; this.vor = g; this.n = n; if (!folgt) return false; const P = kam[7].pos, wo = kam.map(k => W.aufBild(k.kam, P)); if (wo.some(w => !w)) return false; const soll = L => [wo[7 - L].x - wo[7 - L - luecke].x, wo[7 - L].y - wo[7 - L - luecke].y], S = [0, 1, 2, 3].map(soll); if (S.every(s => Math.hypot(s[0] - S[0][0], s[1] - S[0][1]) < .4)) return false;
+      const achse = S.some(s => Math.abs(s[0]) > .4) ? 1 : 256; let best = 1e18, zweit = 1e18, um = 0; for (let v = -10; v <= 10; v++) { let e = 0; for (const i of F) e += Math.abs(g[i] - vor[i - v * achse]); if (e < best) { zweit = best; best = e; um = v; } else if (e < zweit) zweit = e; } if (zweit < best * 1.15 + F.length * 2) return false; // einfarbiger Boden sagt nichts
+      this.zahl++; S.forEach((s, L) => { const e = Math.abs((achse === 1 ? s[0] : s[1]) - um); if (e >= 1) this.fehler[L] += e; }); /* unter einem Bildpunkt ist es nur Rundung */ if (this.zahl < 12) return false; const l = this.fehler.map((e, L) => [e, L]).sort((a, b) => a[0] - b[0]); if (l[0][0] * 1.6 + 3 < l[1][0]) { this.wert = l[0][1]; return this.fertig = true; } if (this.zahl > 400) this.fertig = true; return false; } }
+  Object.assign(G, { Abgleich, Versatz });
 })(typeof window === 'undefined' ? module.exports : window);
