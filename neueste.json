@@ -1,12 +1,13 @@
 {
  "format": 1,
- "version": "2.9.5",
+ "version": "2.9.6",
  "datum": "2026-12-27",
- "commit": "314b4ab1378100464af86029ccf5e3a8a24fe89c",
+ "commit": "753b5058c725b622042fa2d7b384a50bbc219894",
  "neu": [
-  "Ruhmeshalle: Beendete Läufe bleiben mit Team, Orden, Toten und Spielzeit erhalten, auch die verlorenen.",
-  "19 Erfolge zum Freischalten, zum Beispiel für den ersten Orden ohne Toten.",
-  "Den Rückblick kannst du als Bild speichern oder kopieren und deinen Freunden schicken."
+  "Alle 5 Minuten und beim Verlassen sichert die App den genauen Moment.",
+  "Nach einem Absturz oder ohne Speichern fragt sie beim nächsten Start, ob du dort weiterspielen willst.",
+  "Die letzten 10 Sicherungen stehen im Spiel im Menü unter „Sicherungen“. Dein Spielstand im Spiel bleibt unberührt.",
+  "Bei Nuzlocke, Soul Link und beim Zusammenspielen gibt es nur die neueste und nur beim Start."
  ],
  "dateien": {
   "lib/bilder.js": {
@@ -41,12 +42,16 @@
    "h": "4245c95c6cba2076d75f2b623644ad2cf6480cfdd1f727419549d326e8f52b1e",
    "g": 4320
   },
+  "lib/sicherung.js": {
+   "h": "1c30116f8b39daebae3ecfd928212492b8f84327508f6f1b5b5af32618a84b68",
+   "g": 4413
+  },
   "main.js": {
-   "h": "96c703979b7e739ad6a7ad7018eb12e1d2fa1e51e909ae89e4ed0a64a5c85e8b",
-   "g": 29310
+   "h": "a8138a33147a9d7d15469ef999aa0be09a3aa02afd91ab0340121a70b8619620",
+   "g": 29433
   },
   "package.json": {
-   "h": "36f7673a378416444985816d7731df5d6ef13c60a40fc0bcef12c4096aa474d7",
+   "h": "9553ea6afae8f8d274e9cf5d2a66bbfe0f6ca9e48082a083f6d6afc0f85e745b",
    "g": 181
   },
   "preload-netz.js": {
@@ -54,8 +59,8 @@
    "g": 262
   },
   "preload.js": {
-   "h": "962c60434056a962809367086ec7ffc03ef35f19d03ba3d731d3c2c651ed06a7",
-   "g": 1291
+   "h": "46cbc6c0b3595782e94c44d86f91c1ba81a3b7e3b3b7a9158cb8ee307aba65dc",
+   "g": 1358
   },
   "randomizer/HINWEIS.txt": {
    "h": "172e6191d0deccafd4d05d0c8891f0c25fb7ba4329c46d9e8309ff8855a57bb8",
@@ -862,8 +867,8 @@
    "g": 2835
   },
   "ui/neues.js": {
-   "h": "ed0f676675c1ac16630ca687554151ce37ea4109a9d179c375be525f76e27bb6",
-   "g": 6252
+   "h": "0537a766233ea932e1a77e8eae690444b57135cea1137f1533c0cd010223a06b",
+   "g": 6759
   },
   "ui/online.css": {
    "h": "b7f9a4792194e273caa848fc7397d3d644602085a81e3b6657aeb23d6544748c",
@@ -909,17 +914,21 @@
    "h": "e2e520d4c6eaf55bc6b9c69e6d53cac1995f8dff37c39f340fbd112c23a8308d",
    "g": 18684
   },
+  "ui/sicherung.js": {
+   "h": "703df7c2b3decb3307c8119d59f0fe197676b191977748cf2cf35732f511fec8",
+   "g": 7939
+  },
   "ui/soullink.js": {
    "h": "d3817fbb917c9b1846834b038c5c6d1cd967a57bf8a9c2daccd02fab2607cb20",
    "g": 4995
   },
   "ui/spielen.html": {
-   "h": "e20199f229ab8e6cccdbc40c90a32a778671e2d2add69eb751875936863c2469",
-   "g": 1535
+   "h": "f3f2a7e4cd4e1f6c219fa870b6d0c6461c88fbd26ccee4a9b8486da6f161410b",
+   "g": 1571
   },
   "ui/spielen.js": {
-   "h": "99bfc50baa2faf052da720781c6d7129a406da6d6b579344e445dc2d068f5d14",
-   "g": 33607
+   "h": "99037dff71c868504fc113690761f74c460d5c93b821207a0be4a0c9cf0c8eaa",
+   "g": 34022
   },
   "ui/start.css": {
    "h": "995b90eef6a9a5100193f566fbdd766a25c0e416ee1cf6bde32f3aa32e18bbaf",
@@ -930,8 +939,8 @@
    "g": 17555
   },
   "ui/stil.css": {
-   "h": "958d3737762d787108dae6c37cf37db43e697714882db8b238a88eafc58d644a",
-   "g": 17900
+   "h": "b0a35ca5aa9ce79b3b6ddc4e1a31a66cc7d994b4696e3e9e53b97d392ad92272",
+   "g": 18066
   },
   "ui/story.js": {
    "h": "e807721e02736d8343d990ff7dd62d4cc8fe276fef6c736d51abb68e3464b0dc",
@@ -954,8 +963,8 @@
    "g": 2660
   },
   "ui/verloren.js": {
-   "h": "3e169ea7302db9595f4745d22865a742a4738886e34895024c1365dd232a571c",
-   "g": 5171
+   "h": "9ae343449dc59e9f6463064b04b7b46351d4ba0c869b51ddfa06352245e557c3",
+   "g": 5217
   },
   "ui/version.js": {
    "h": "11fa0b907dbff5029a2b8179738b43f3e9eae030bf6c288841865dedc79a255a",
