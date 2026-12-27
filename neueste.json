@@ -1,14 +1,11 @@
 {
  "format": 1,
- "version": "2.10.0",
+ "version": "2.10.1",
  "datum": "2026-12-27",
- "commit": "1b2c987d694e57ab1e31a2b32a50746ad62c1a70",
+ "commit": "854d36804463291806da0262c3963473a540b569",
  "neu": [
-  "In eine Lobby passen jetzt bis zu vier Spieler. Alle brauchen dieselbe Version, alte Spielstände zu zweit laufen weiter.",
-  "Soul Link verbindet immer von selbst. Verpasst einer seinen Fang, ist der Ort für alle zu und die Pokémon von dort müssen weg.",
-  "Im Spielmenü steht jedes verbundene Pokémon in der Farbe des Spielers.",
-  "Beim Zusammenspielen wird ein neues Tempo angefragt und gilt erst, wenn alle annehmen: V oder R3 fragt an und nimmt an, F oder RT lehnt ab.",
-  "Neue Menümusik: ein längeres 8-Bit-Stück mit mehreren Teilen."
+  "Dein Freund sieht neben dir jetzt aus wie eine echte Spielfigur: Er steht auf derselben Höhe, hat den Schatten aus dem Spiel und seine Schuhe behalten ihre Farbe.",
+  "Das Kampfmenü verdeckt die Textleiste und die Lebenspunkte des Gegners nicht mehr."
  ],
  "dateien": {
   "lib/bilder.js": {
@@ -56,7 +53,7 @@
    "g": 31831
   },
   "package.json": {
-   "h": "69870fcb113bac277e6e8ab8064169825d0b503a65f701be87c435cf9b755289",
+   "h": "89e925ad123f8a347572177a8d9aee2028549fd14bb5618dd75e7c61eae7c305",
    "g": 182
   },
   "preload-netz.js": {
@@ -764,8 +761,8 @@
    "g": 15689
   },
   "ui/figuren.js": {
-   "h": "8d087c52d89674a375a3a7d2d7d30b4512cbceb9d72df91f303fc55f22ad20e4",
-   "g": 4816
+   "h": "29dcf96eb7ac6291145717c9d7cc5e06add896411dc59656f8271faf14705185",
+   "g": 5439
   },
   "ui/freund.js": {
    "h": "cfaefcbf8aa4bf72d5859ccc71c329cf6ab5412799cc8ee49c3aea485bea6288",
@@ -876,16 +873,16 @@
    "g": 2835
   },
   "ui/neues.js": {
-   "h": "f0d342da04f520c5e8f823184b19a62bd5fa57f15b708d99a5c5a01552548c04",
-   "g": 7576
+   "h": "2c45d200d5e59b7cc662fac287b7be790513aacadf5069eac213a19e7edad352",
+   "g": 7936
   },
   "ui/online.css": {
    "h": "bd0be74430ecc857e88446d8c46d2ec5ffaa6794afde64bacac4770359088976",
    "g": 5645
   },
   "ui/online.js": {
-   "h": "ca6e49997a1368120909257f4bae534efcdec4431eb7d11e2f9216e188a576e3",
-   "g": 29873
+   "h": "8f8984b24982d9c44e40878fc778ca4bf019467c5026cedf798aac107c48a61e",
+   "g": 30189
   },
   "ui/pixel.js": {
    "h": "73680441365be55936d57430160f44e0f2cd73ac5bb3cea7f5dc931997523cb8",
@@ -916,8 +913,8 @@
    "g": 9590
   },
   "ui/schirm.js": {
-   "h": "8e3d5cc087c91b40b46733f7ad5471d0cd8787e29453f80da4358781f9ad28ed",
-   "g": 23700
+   "h": "8d6b554d22fcbbf59e5321435c73603602f3975bdefc6c20e613ea553f77e400",
+   "g": 23914
   },
   "ui/seelen.js": {
    "h": "96e2a8aafcad302e95fc5dfd93474b4114264775710af0f57b7842eb82dce81a",
@@ -1008,8 +1005,8 @@
    "g": 20338
   },
   "ui/welt.js": {
-   "h": "de629884e4761287c38d8b671f27ff0bc6876da916bec17182656159f1fea134",
-   "g": 21207
+   "h": "62f255d6e9688a94e0801894c66cfc6549d05bd3e5c54b7055bf0fc1c67febd2",
+   "g": 22474
   },
   "ui/zugriff.js": {
    "h": "4b953a93f2479f2200bfdbdd28228e56564a6409396fffba2029fa63252b0bba",
