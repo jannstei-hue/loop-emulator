@@ -1,13 +1,12 @@
 {
  "format": 1,
- "version": "2.9.4",
+ "version": "2.9.5",
  "datum": "2026-12-27",
- "commit": "2e3446267ec70ff6a1f0bffe86bd45085c3d203b",
+ "commit": "314b4ab1378100464af86029ccf5e3a8a24fe89c",
  "neu": [
-  "Neues Hauptmenü mit einer Pixel-Landschaft, die sich mit der Tageszeit ändert. Die Jahreszeit stellst du unter Einstellungen, Grafik ein.",
-  "Die Startseite zeigt, was du zuletzt gespielt hast. Weiterspielen geht mit einem Klick.",
-  "„Spiele“ heißt jetzt „ROMs“, dazu gibt es eigene Seiten für Spielstände, Neues und Hilfe.",
-  "Dein Freund trägt jetzt Grün statt Rot, damit du ihn vom Rivalen im Spiel unterscheiden kannst."
+  "Ruhmeshalle: Beendete Läufe bleiben mit Team, Orden, Toten und Spielzeit erhalten, auch die verlorenen.",
+  "19 Erfolge zum Freischalten, zum Beispiel für den ersten Orden ohne Toten.",
+  "Den Rückblick kannst du als Bild speichern oder kopieren und deinen Freunden schicken."
  ],
  "dateien": {
   "lib/bilder.js": {
@@ -38,12 +37,16 @@
    "h": "30c4df2ef7cf9dfd4546f9552b831eccb7d6ac77f623432e9f649b44b3b3ad10",
    "g": 3374
   },
+  "lib/ruhm.js": {
+   "h": "4245c95c6cba2076d75f2b623644ad2cf6480cfdd1f727419549d326e8f52b1e",
+   "g": 4320
+  },
   "main.js": {
-   "h": "877bab441749e01ec370e051c55d477d4dd32ee7c898ecbd93f72ac9b927ba32",
-   "g": 27820
+   "h": "96c703979b7e739ad6a7ad7018eb12e1d2fa1e51e909ae89e4ed0a64a5c85e8b",
+   "g": 29310
   },
   "package.json": {
-   "h": "670a32181484ed9370173aa3d79604515d9b01a983b49ce92b57123e03d02c2d",
+   "h": "36f7673a378416444985816d7731df5d6ef13c60a40fc0bcef12c4096aa474d7",
    "g": 181
   },
   "preload-netz.js": {
@@ -51,8 +54,8 @@
    "g": 262
   },
   "preload.js": {
-   "h": "c0f7d4d694777c9062a4b95690b9bc72f88ee6978dfabcb2b0f830286edc6152",
-   "g": 1230
+   "h": "962c60434056a962809367086ec7ffc03ef35f19d03ba3d731d3c2c651ed06a7",
+   "g": 1291
   },
   "randomizer/HINWEIS.txt": {
    "h": "172e6191d0deccafd4d05d0c8891f0c25fb7ba4329c46d9e8309ff8855a57bb8",
@@ -742,6 +745,10 @@
    "h": "be7a4fab4702df2b2c3862d242bfcce6cb7ef9af92201602a8e97e59a818fccd",
    "g": 19732
   },
+  "ui/erfolge.js": {
+   "h": "36a7ce4637f755e70550d8c2e4c2be345d4f561e682d19e5a407ed24e78b21bf",
+   "g": 4818
+  },
   "ui/fangregel.js": {
    "h": "12d420eaedf08929e75a7471b40962897b27b547ff3bfb3359ab25a89386b8e7",
    "g": 13196
@@ -823,12 +830,12 @@
    "g": 7060
   },
   "ui/index.html": {
-   "h": "b0711650bb80f71dba5680d9d64399c9145c7fe75c273fa52d54fcf7696ad1b1",
-   "g": 2142
+   "h": "61660e3a31e7ad7402ca0c92956ccfbe206ddd4ee300c74fb2b3e90d99b7bf35",
+   "g": 2336
   },
   "ui/index.js": {
-   "h": "10dcc804878256994564a7d3d975fed3d62f019bd74a2e73624031aef7f1b634",
-   "g": 11727
+   "h": "2749ac8932466ae0e8b0c090ea1a64ed1aed0ab153357f825fdcc1608df0e286",
+   "g": 11796
   },
   "ui/klang.js": {
    "h": "f0c586a86a5cef088f0d04f8c431724978237115d4caa779fc6ffcc75dddaf97",
@@ -855,8 +862,8 @@
    "g": 2835
   },
   "ui/neues.js": {
-   "h": "4978d4dbf2c4c406569886699a4a98053dd6abc912bbe6ff05c334a5945f6f81",
-   "g": 5872
+   "h": "ed0f676675c1ac16630ca687554151ce37ea4109a9d179c375be525f76e27bb6",
+   "g": 6252
   },
   "ui/online.css": {
    "h": "b7f9a4792194e273caa848fc7397d3d644602085a81e3b6657aeb23d6544748c",
@@ -883,8 +890,16 @@
    "g": 5707
   },
   "ui/rueckblick.js": {
-   "h": "21e7f192daf97e2d07d626c78b8c82ead92817fce9b6859f197a12abe95f5997",
-   "g": 7626
+   "h": "06c3819b9eeaba2ee490c9eee0cbc228c9c8c6d99770e441fedabb5c0b5f7cf8",
+   "g": 7946
+  },
+  "ui/ruhm.css": {
+   "h": "51dbbd2f4394bd863c8c1d2ae38890f3f43d6bb940ee0e6702129162e58edb36",
+   "g": 2189
+  },
+  "ui/ruhm.js": {
+   "h": "04a5975fae40380f7b0cd1ca0f47f70b4ff458f441a80d580e86cf75dfc62749",
+   "g": 9618
   },
   "ui/schirm.js": {
    "h": "8e3d5cc087c91b40b46733f7ad5471d0cd8787e29453f80da4358781f9ad28ed",
@@ -899,20 +914,20 @@
    "g": 4995
   },
   "ui/spielen.html": {
-   "h": "46de4a5801ebfab7db8f887891140f76cfc56a5b72aa5ef9bff9e82ace25cb15",
-   "g": 1329
+   "h": "e20199f229ab8e6cccdbc40c90a32a778671e2d2add69eb751875936863c2469",
+   "g": 1535
   },
   "ui/spielen.js": {
-   "h": "4988aee6699978e020e0bf8766a072a1d4f9523e4a49fea9c599db6c1fd59952",
-   "g": 33520
+   "h": "99bfc50baa2faf052da720781c6d7129a406da6d6b579344e445dc2d068f5d14",
+   "g": 33607
   },
   "ui/start.css": {
    "h": "995b90eef6a9a5100193f566fbdd766a25c0e416ee1cf6bde32f3aa32e18bbaf",
    "g": 12565
   },
   "ui/start.js": {
-   "h": "6fef3e9cea4b01e9aa23165d79f28cdd72db6ce48c763de666cb0da705f4cafe",
-   "g": 17461
+   "h": "ad40bfac714306b6b27566da187c3207ad38a0aa1276a0b785bceee0986d5801",
+   "g": 17555
   },
   "ui/stil.css": {
    "h": "958d3737762d787108dae6c37cf37db43e697714882db8b238a88eafc58d644a",
@@ -930,13 +945,17 @@
    "h": "45e5453d962dc853d6ad1a0a113bc34abb19772897b521e7182c4f424de34990",
    "g": 6190
   },
+  "ui/teilen.js": {
+   "h": "a1265abb3fcbe10d24ea27f79261828de99771dc7aedb6825f8e9aebac5e7f3a",
+   "g": 6583
+  },
   "ui/ton.js": {
    "h": "1d4f7adb27182e6a149039f920d963308ca2f55b079257cc25756cde9181190f",
    "g": 2660
   },
   "ui/verloren.js": {
-   "h": "9ad2f13e3426dd8e8203db088977f5975ebb6fd2a1d24a8593605395ab3da02b",
-   "g": 5085
+   "h": "3e169ea7302db9595f4745d22865a742a4738886e34895024c1365dd232a571c",
+   "g": 5171
   },
   "ui/version.js": {
    "h": "11fa0b907dbff5029a2b8179738b43f3e9eae030bf6c288841865dedc79a255a",
