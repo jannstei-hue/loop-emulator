@@ -1,5 +1,7 @@
 // Was ist neu, neueste Version zuerst. Der Launcher zeigt die Punkte der Version, die er lädt.
 const NEUES = [
+  { version: '2.13.1', datum: '2026-12-27', titel: 'Trainerkämpfe in der Lobby', punkte: [
+    '„Trainerkämpfe zusammen“ steht jetzt ganz oben in der Lobby. Voreingestellt sind Story-Kämpfe, alle Trainer kannst du dort dazunehmen.'] },
   { version: '2.13.0', datum: '2026-12-27', titel: 'Dialoge überspringen', punkte: [
     'Ein Druck auf T oder den linken Stick lässt in Diamant, Perl und Platin den ganzen Dialog durchlaufen. Bei Fragen und Kämpfen hält es an.',
     'Dein Freund läuft jetzt flüssig mit, auch bei höherem Tempo und wackliger Verbindung.',
