@@ -1,0 +1,21 @@
+@font-face{font-family:Titel;src:url(g/j25.woff2) format("woff2")}@font-face{font-family:Pixel;src:url(g/j15.woff2) format("woff2")}
+@font-face{font-family:Text;src:url(g/b500.woff2) format("woff2");font-weight:500}@font-face{font-family:Text;src:url(g/b700.woff2) format("woff2");font-weight:700}
+:root{--tinte:#14121f;--tinte2:#292638;--hell:#c3c8d8;--blau:#0a5cff;--gelb:#ffd21f;--rot:#ff8a94;--ecke:polygon(0 8px,4px 8px,4px 4px,8px 4px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 4px) calc(100% - 8px),calc(100% - 4px) calc(100% - 4px),calc(100% - 8px) calc(100% - 4px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 8px),0 calc(100% - 8px));
+--treppe:polygon(0 0,100% 0,100% 10%,calc(100% - 3vw) 10%,calc(100% - 3vw) 20%,calc(100% - 6vw) 20%,calc(100% - 6vw) 30%,calc(100% - 9vw) 30%,calc(100% - 9vw) 40%,calc(100% - 12vw) 40%,calc(100% - 12vw) 50%,calc(100% - 15vw) 50%,calc(100% - 15vw) 60%,calc(100% - 18vw) 60%,calc(100% - 18vw) 70%,calc(100% - 21vw) 70%,calc(100% - 21vw) 80%,calc(100% - 24vw) 80%,calc(100% - 24vw) 90%,calc(100% - 27vw) 90%,calc(100% - 27vw) 100%,0 100%)}
+*{box-sizing:border-box;scrollbar-color:var(--hell) transparent;scrollbar-width:thin}html,body{margin:0;height:100%}[hidden]{display:none!important}
+body{color:#fff;background:#8793ab;font:500 18px/1.4 Text,"Segoe UI",sans-serif;user-select:none;overflow:hidden}
+.flaeche{position:fixed;inset:0 auto 0 0;width:112vw;background:var(--tinte);clip-path:var(--treppe)}.flaeche.blau{width:114vw;background:var(--blau)}
+main{position:fixed;inset:0;display:grid;grid-template-rows:auto 1fr auto;padding:34px 44px 24px;gap:22px}
+h1,h2{margin:0;font-weight:400;line-height:1}h1{font-family:Titel;font-size:60px}h2{font:400 36px/1.1 Pixel}h2:focus{outline:none}p{margin:0;max-width:56ch}
+#mitte{align-self:center;display:grid;gap:14px;justify-items:start;min-height:0;max-height:100%;max-width:640px;overflow:auto;padding:4px}
+#text{color:var(--hell)}#fehler{color:var(--rot);font-weight:700}#text:empty,#fehler:empty,#neu:empty,#wahl:empty{display:none}
+#neu{margin:0;padding-left:22px;display:grid;gap:4px;max-height:210px;overflow:auto}
+#balken{width:min(460px,100%);height:20px;border:3px solid #fff;padding:3px}#balken i{display:block;height:100%;width:0;background:var(--gelb)}
+#knoepfe{display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}
+button{font:700 18px/1.3 Text;border:0;background:var(--tinte2);color:#fff;padding:12px 20px;cursor:pointer;clip-path:var(--ecke)}button:hover{background:#3b3750}
+button.haupt{font:400 34px/1 Pixel;background:var(--gelb);color:var(--tinte);padding:14px 30px}button.haupt:hover{background:#ffe064}button.haupt.lang{font-size:26px}
+button:focus{outline:none}button:focus-visible{background:#fff;color:var(--tinte)}
+#wahl{display:grid;gap:8px;width:100%}#wahl label{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;padding:12px 16px;background:var(--tinte2);cursor:pointer;border-left:8px solid transparent}#wahl label:has(:checked){border-color:var(--gelb)}#wahl label:has(:focus-visible){background:#3b3750}
+#wahl input{grid-row:1/3;accent-color:var(--gelb);width:20px;height:20px;margin:4px 0;align-self:center}#wahl small{color:var(--hell);font-size:15px;overflow-wrap:anywhere}
+footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:15px;max-width:80vw}footer span{margin-right:8px;color:var(--hell);font-weight:700}footer button{font-size:15px;padding:8px 14px}
+button:disabled{opacity:.45;cursor:default}

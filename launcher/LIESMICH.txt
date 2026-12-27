@@ -1,0 +1,14 @@
+LAUNCHER UND NEUE VERSIONEN
+
+launcher/   Der Launcher. Liegt in der ZIP unter resources/app, das Programm darin unter programm/.
+            Er aktualisiert sich nicht selbst, eine Aenderung daran braucht eine neue ZIP.
+werkzeuge/  packen.mjs (Ordner fuer die ZIP) und veroeffentlichen.mjs (Update auf GitHub)
+tests/      launcher.test.js, gepackt.test.js
+
+NEUE VERSION VEROEFFENTLICHEN (Repository jannstei-hue/loop-emulator, oeffentlich, nie Spiele oder Spielstaende hinein):
+1. In quellcode/gemeinsam die Version in package.json erhoehen und oben in ui/neues.js beschreiben.
+2. Programmordner bauen: resources/app/programm aus der letzten ZIP kopieren, quellcode/gemeinsam darueber.
+3. Tests laufen lassen.
+4. Repository klonen, dann: node veroeffentlichen.mjs <programmordner> <klon>
+5. git push. Beide Commits zusammen, neueste.json verweist auf den ersten. Nie den Verlauf umschreiben.
+Der Launcher laedt danach nur geaenderte Dateien. GitHub zeigt neueste.json bis zu 5 Minuten verzoegert.
