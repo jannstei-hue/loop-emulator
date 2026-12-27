@@ -14,7 +14,7 @@ const schluessel = code => new Promise((ja, nein) => crypto.scrypt(code, 'modulb
 function zu(k, o) { const iv = crypto.randomBytes(12), c = crypto.createCipheriv('aes-256-gcm', k, iv), t = Buffer.concat([c.update(JSON.stringify(o)), c.final()]); return Buffer.concat([iv, c.getAuthTag(), t]); }
 function auf(k, b) { try { const d = crypto.createDecipheriv('aes-256-gcm', k, b.subarray(0, 12)); d.setAuthTag(b.subarray(12, 28)); return JSON.parse(Buffer.concat([d.update(b.subarray(28)), d.final()])); } catch { return null; } }
 const text = (v, n) => String(v ?? '').replace(/[\x00-\x1f\x7f\u200b-\u200f\u2028-\u202f\u2066-\u2069]/g, '').trim().slice(0, n);
-const infoSauber = i => { i = i && typeof i === 'object' ? i : {}; return { spiel: text(i.spiel, 60), welt: text(i.welt, 24), stand: text(i.stand, 60), art: text(i.art, 40), farbe: Math.min(5, Math.max(0, i.farbe | 0)), frau: [1, 2].includes(i.frau) ? i.frau : 0, gem: /^[0-9a-f]{16}$/.test(i.gem) ? i.gem : '', lage: ['bereit', 'spielt'].includes(i.lage) ? i.lage : 'waehlt', version: /^\d{1,4}\.\d{1,4}\.\d{1,4}$/.test(i.version) ? i.version : '' }; };
+const infoSauber = i => { i = i && typeof i === 'object' ? i : {}; return { spiel: text(i.spiel, 60), welt: text(i.welt, 24), stand: text(i.stand, 60), art: text(i.art, 40), farbe: Math.min(5, Math.max(0, i.farbe | 0)), frau: [1, 2].includes(i.frau) ? i.frau : 0, gem: /^[0-9a-f]{16}$/.test(i.gem) ? i.gem : '', kaempfe: [0, 1, 2].includes(i.kaempfe) ? i.kaempfe : -1, lage: ['bereit', 'spielt'].includes(i.lage) ? i.lage : 'waehlt', version: /^\d{1,4}\.\d{1,4}\.\d{1,4}$/.test(i.version) ? i.version : '' }; };
 const zufall = n => crypto.randomBytes(n).toString('hex');
 
 class Strang { // die Verbindung zu genau einem anderen PC

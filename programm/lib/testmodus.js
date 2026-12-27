@@ -4,7 +4,7 @@
 // Die Freunde benutzen dasselbe lib/netz.js wie ein echter Mitspieler, samt Lobby, Code und Verschlüsselung. Nur Treffpunkt und direkte Verbindung gibt es ausschließlich in diesem Programm,
 // deshalb kommt niemand von außen hinein und der Testmodus erreicht auch keine echte Lobby.
 const fs = require('fs'), fsp = fs.promises, path = require('path'), crypto = require('crypto'), { spawn } = require('child_process');
-const { Netz } = require('./netz'), { SoulLink } = require('../ui/soullink'), { Vorlagen } = require('../ui/vorlagen');
+const { Netz } = require('./netz'), { SoulLink } = require('../ui/soullink'), { Vorlagen } = require('../ui/vorlagen'), { DuellKern } = require('../ui/duellkern'), { Team } = require('../ui/team');
 const MARKE = 'testmodus.json', kennung = n => crypto.randomBytes(n).toString('hex'), ordner = dir => dir + '-Testmodus';
 // Nur ein Ordner mit dieser Datei ist ein Teststand. Ohne sie gibt es weder simulierte Freunde noch die Testknöpfe.
 const stand = dir => { if (!dir.endsWith('-Testmodus')) return null; try { return JSON.parse(fs.readFileSync(path.join(dir, MARKE), 'utf8')); } catch { return null; } };
@@ -52,18 +52,24 @@ function leitung(tot = () => false) { const L = { netz: null, offen: new Set(), 
     senden(id, _, text) { const p = partner(id), ich = L.netz.ich; if (L.offen.has(id) && p && !tot() && !p.tot()) spaeter(() => { if (p.offen.has(ich)) p.netz.rtcEreignis({ id: ich, art: 'daten', text }); }); }, stopp(id) { if (L.offen.delete(id)) partner(id)?.zu(L.netz.ich); } }; return L; }
 const appLeitung = leitung(), appWS = treffpunkt(() => false);
 
+// ---- Trainerkämpfe zusammen: Der simulierte Freund kämpft mit Kopien deiner Pokémon, die ihm gehören, und mit einem eigenen Beutel
+// Der hintere Teil ist mit dem Persönlichkeitswert verschlüsselt. Geändert werden nur Stellen, die weder Geschlecht noch die Reihenfolge der Blöcke beeinflussen.
+function kopie(b, nr, wer) { const o = Uint8Array.from(b), kette = s => { for (let i = 136; i < 236; i += 2) { s = (Math.imul(s, 0x41C64E6D) + 0x6073) >>> 0; o[i] ^= s >>> 16 & 255; o[i + 1] ^= s >>> 24; } }; kette(DuellKern.pvVon(o)); o[1] ^= nr + 1; kette(DuellKern.pvVon(o)); return DuellKern.gehoert(o, wer); }
+const trainer = f => { const name = Array(16).fill(255); [...f.name].slice(0, 7).forEach((c, i) => { const n = Team.ZEICHEN4.indexOf(c) + 0x121; name[i * 2] = n & 255; name[i * 2 + 1] = n >> 8; }); return { id: [f.nr + 1, 0x7E, 0x57, 0x01], name, frau: +f.frau }; };
+const beutel = () => { const b = new Uint8Array(DuellKern.BEUTEL); [[17, 5], [28, 2]].forEach(([nr, n], i) => { b[(327 + i) * 4] = nr; b[(327 + i) * 4 + 2] = n; }); return b; }; // 5 Tränke und 2 Beleber in der Medizintasche
+
 // ---- Die simulierten Freunde
 const NAMEN = ['Max', 'Lena', 'Tom'], ARTEN = [[390, 'Panflam'], [393, 'Plinfa'], [387, 'Chelast'], [396, 'Staralili'], [399, 'Bidiza'], [403, 'Sheinux'], [406, 'Knospi'], [418, 'Bamelin'], [422, 'Schalellos'], [427, 'Haspiror'], [443, 'Kaumalat'], [447, 'Riolu'], [453, 'Glibunkel'], [25, 'Pikachu'], [66, 'Machollo'], [74, 'Kleinstein'], [63, 'Abra'], [129, 'Karpador']];
 class Freund {
   constructor(nr, umfeld) { Object.assign(this, { nr, umfeld, name: NAMEN[nr], frau: nr === 1, link: kennung(8), tot: false, drin: false, spur: [], modus: 'folgen', mit: true, winkel: 0, antwort: 'ja', anfrage: null }); this.leeren(0);
     const L = this.L = leitung(() => this.tot); this.netz = L.netz = new Netz(L.rtc, { WS: treffpunkt(() => this.tot), server: ['test'] }); this.netz.on('daten', e => this.hoert(e.von, e.d)); this.netz.on('status', () => this.angleichen()); }
-  leeren(anlauf) { Object.assign(this, { anlauf, faenge: [], andere: new Map(), tempo: { n: 1, z: 0 }, szene: { w: null, f: new Set(), aus: false }, verloren: '', wartetUser: null }); this.team = [this.mon(8 + this.nr)]; this.faenge.push(this.eintrag('Starter', 0, false, this.team[0], 5)); }
+  leeren(anlauf) { Object.assign(this, { anlauf, faenge: [], andere: new Map(), tempo: { n: 1, z: 0 }, szene: { w: null, f: new Set(), aus: false }, verloren: '', wartetUser: null, kampf: null }); this.team = [this.mon(8 + this.nr)]; this.faenge.push(this.eintrag('Starter', 0, false, this.team[0], 5)); }
   mon(lv) { const [art, name] = ARTEN[crypto.randomInt(ARTEN.length)], max = 12 + lv * 2; return { key: kennung(4) + '-1', art, name, lv, hp: max, max }; }
   eintrag(ort, nr, geschenk, m, lv, n) { return { id: kennung(5), ortId: SoulLink.kennung(ort, nr, n, geschenk), ort, nr: nr || undefined, n: n > 1 ? n : undefined, geschenk: geschenk || undefined, key: m?.key || '', name: m?.name || '', art: m?.art || 0, lv: m ? lv : 0, status: m ? 'lebt' : 'verpasst', zeit: Date.now() }; }
   get chef() { return this.netz.status().spieler.find(p => p.host); } get da() { return this.netz.st.zustand === 'verbunden'; }
   sende(d, kanal = 'sicher') { if (this.da) this.netz.senden(kanal, d); }
   async rein() { this.tot = false; if (this.netz.st.zustand !== 'aus') return; const code = this.umfeld.netz.st.code; if (!code) throw new Error('Es ist gerade keine Lobby offen.'); this.andere.clear(); await this.netz.beitreten(code, this.name); }
-  raus() { this.netz.trennen(); this.tot = false; }
+  raus() { this.netz.trennen(); this.tot = false; clearInterval(this.waehlt); this.waehlt = this.kampf = null; }
   // Wie ein Gast: Er spielt immer das mit, was du als Host gewählt hast
   angleichen() { const c = this.chef, i = c?.info; if (!this.da || !i) { this.info = ''; return; } if (this.gem && i.gem && this.gem !== i.gem) { this.link = kennung(8); this.leeren(0); } this.gem = i.gem || this.gem;
     const neu = { ...i, frau: this.frau ? 2 : 1, version: this.umfeld.version, lage: !i.gem ? 'waehlt' : this.netz.los || i.lage === 'spielt' ? 'spielt' : 'bereit' }, k = JSON.stringify(neu); if (k !== this.info) { this.info = k; spaeter(() => { this.netz.infoSetzen(neu); this.alles(); }); } }
@@ -81,10 +87,18 @@ class Freund {
   verlorenSagen(w) { this.verloren = w; this.sende({ t: 'verloren', w, n: this.anlauf, g: this.gem, wer: this.werVerlor || '', r: { orden: 1, faenge: this.faenge.filter(f => f.status !== 'verpasst').length, tote: this.faenge.filter(f => f.status === 'tot').map(f => ({ name: f.name, lv: f.lv, art: f.art, text: 'gefangen: ' + f.ort })) } }); }
   hoert(von, d) { const user = this.chef?.id === von;
     if (d.t === 'sl' && Array.isArray(d.d?.faenge)) { if (user && d.n > this.anlauf) { this.leeren(d.n); this.alles(); } if (d.n === this.anlauf) { this.andere.set(von, d.d.faenge); this.abgleichen(user); } return; } if (d.t === 'tempofrage') return this.tempoHoert(von, d); if (d.t === 'tempo') { if (d.z > this.tempo.z) Object.assign(this.tempo, { z: d.z, n: d.n }); return; } if (!user) return;
+    if (d.t === 'duell') return this.duellHoert(d);
     if (d.t === 'hier') { if (Array.isArray(d.p)) { const a = this.spur.at(-1); if (a && (a.k !== d.k || a.z !== d.z && !(a.o && d.o))) this.spur = []; if (!a || a.p.join() !== d.p.join() || a.d !== d.d || !this.spur.length) this.spur.push(d); if (this.spur.length > 200) this.spur.shift(); } }
     else if (d.t === 'frage') this.alles();
     else if (d.t === 'szene') { for (const k of d.f || []) if (k === this.szene.w) { this.szene.f.add(k); this.szene.w = null; this.szeneSagen(); } if (d.frei && d.frei === this.szene.w) { this.szene.f.add(d.frei); this.szene.w = null; this.szeneSagen(); } this.wartetUser = d.w || null; if (d.bitte) this.bittet = d.bitte; if (!d.w) this.bittet = null; if (d.frage) this.szeneSagen({ alles: true }); }
     else if (d.t === 'verloren') { if (d.n > this.anlauf) { this.leeren(d.n); this.alles(); } else if (d.n === this.anlauf && d.w !== 'da') { if (!this.verloren) { this.werVerlor = d.wer || this.chef.name; this.verlorenSagen('tot'); } if (d.w === 'neu' && this.mit && this.verloren !== 'neu') setTimeout(() => { if (this.verloren === 'tot') this.verlorenSagen('neu'); }, 1500); } } }
+  duell(d) { this.sende({ t: 'duell', g: this.gem, ...d }); }
+  duellHoert(d) { const k = this.kampf; if (d.a === 'da') { if (k?.da.nr !== d.nr) this.kampf = { da: d, art: 'wartet', nr: crypto.randomInt(1e9), dran: 'alle' }; } else if (!k) return; else if (d.a === 'los' && d.nr === k.nr) { k.art = 'kampf'; this.duell({ a: 'ueberlassen', nr: k.nr, an: true }); } else if (d.a === 'bild') k.dran = d.d; else if (['ende', 'allein', 'fertig'].includes(d.a)) { clearInterval(this.waehlt); this.waehlt = null; this.kampf = null; } }
+  // Kommt zum selben Gegner, der Kampf läuft dann auf deiner Seite
+  duellMit() { const k = this.kampf, d = k.da, wer = trainer(this); this.duell({ a: 'da', nr: k.nr, k: d.k, art: d.art, e: d.e, b: DuellKern.hex(beutel()), mons: d.mons.map(h => DuellKern.hex(kopie(DuellKern.ausHex(h), this.nr, wer))) }); }
+  // Umgekehrt: Der Kampf läuft bei ihm. Deine Seite schaut zu und überspringt danach den eigenen
+  duellBeiIhm(erg) { const d = this.kampf.da; this.duell({ a: 'los', nr: d.nr }); this.kampf.art = 'beiihm'; setTimeout(() => this.duell({ a: 'ende', nr: d.nr, erg, geld: erg === 1 ? 500 : -500, mons: d.mons, b: d.b }), 3000); }
+  duellTaste() { const nr = this.kampf?.nr; this.duell({ a: 'taste', nr, i: 8, v: 1 }); setTimeout(() => this.duell({ a: 'taste', nr, i: 8, v: 0 }), 120); }
   // Was beim echten Freund die App tut: Stirbt ein verbundenes Pokémon oder hat jemand den Ort verpasst, stirbt auch seins. Neue Fänge von dir bekommen ihr Gegenstück.
   abgleichen(user) { let neu = false; const l = [...this.andere.values()], link = { spieler: { A: { faenge: this.faenge }, ...Object.fromEntries(l.map((f, i) => ['BCD'[i], { faenge: f }])) } };
     for (const p of SoulLink.mitgerissen(link, 'A')) { SoulLink.tod(link, 'A', p.A.id); this.team = this.team.filter(m => m.key !== p.A.key); neu = true; }
@@ -97,7 +111,7 @@ class Freund {
     if (this.modus === 'folgen') { let rest = 16 * (this.nr + 1); for (let i = this.spur.length - 1; i > 0; i--) { const a = this.spur[i].p, b = this.spur[i - 1].p, w = Math.hypot(a[0] - b[0], a[2] - b[2]); if (w >= rest) { const f = rest / w; p = a.map((v, k) => v + (b[k] - v) * f); d = this.spur[i].d; break; } rest -= w; } }
     else if (this.modus === 'kreis') { this.winkel = (this.winkel + 5) % 256; const r = 32, s = Math.floor(this.winkel / 64), w = this.winkel % 64, [x, z, dir] = [[w - r, -r, 3], [r, w - r, 1], [r - w, r, 2], [-r, r - w, 0]][s]; p = [ich.p[0] + x, ich.p[1], ich.p[2] + z]; d = dir; }
     this.sende({ ...ich, ...(this.modus === 'fern' ? { z: ich.z === 1 ? 2 : 1, k: 1, o: 0 } : {}), p: p.map(v => Math.round(v * 16) / 16), d, g: +this.frau }, 'schnell'); }
-  zeigen() { return { nr: this.nr, name: this.name, zustand: this.tot ? 'tot' : this.netz.st.zustand, modus: this.modus, mit: this.mit, team: this.team, faenge: this.faenge.map(f => ({ id: f.id, ort: SoulLink.ortText(f), name: f.name, status: f.status, starter: f.ortId === 'starter' })), szene: this.szene.w, aus: this.szene.aus, tempo: this.tempo.n, antwort: this.antwort, fragt: this.anfrage?.n || 0, verloren: this.verloren, wartetUser: this.wartetUser, bittet: this.bittet || null }; }
+  zeigen() { return { nr: this.nr, name: this.name, zustand: this.tot ? 'tot' : this.netz.st.zustand, modus: this.modus, mit: this.mit, team: this.team, faenge: this.faenge.map(f => ({ id: f.id, ort: SoulLink.ortText(f), name: f.name, status: f.status, starter: f.ortId === 'starter' })), szene: this.szene.w, aus: this.szene.aus, tempo: this.tempo.n, antwort: this.antwort, fragt: this.anfrage?.n || 0, verloren: this.verloren, wartetUser: this.wartetUser, bittet: this.bittet || null, kampf: this.kampf && { art: this.kampf.art, dran: this.kampf.dran, waehlt: !!this.waehlt } }; }
   async tun(was, w) { const S = this.szene, brauchtDa = () => { if (!this.da) throw new Error(`${this.name} ist gerade nicht in der Lobby.`); };
     if (was === 'rein') return this.rein(); if (was === 'raus') return this.raus(); if (was === 'abbruch') { this.tot = !!w; return; } if (was === 'mit') { this.mit = !!w; return; } brauchtDa();
     if (was === 'modus') this.modus = w;
@@ -107,6 +121,8 @@ class Freund {
     else if (was === 'verloren') { for (const f of this.faenge) if (this.team.some(m => m.key === f.key) && f.status === 'lebt') f.status = 'tot'; for (const m of this.team) m.hp = 0; this.werVerlor = ''; this.teamSagen(); this.sl(); this.verlorenSagen('tot'); } else if (was === 'neu') { if (!this.verloren) throw new Error('Das geht erst, wenn der Lauf verloren ist.'); this.verlorenSagen('neu'); }
     else if (was === 'szeneMit') { if (!this.wartetUser) throw new Error('Du wartest gerade bei keiner Szene.'); S.w = this.wartetUser; this.szeneSagen({ neu: true }); } else if (was === 'szeneWartet') { S.w = `${this.spur.at(-1)?.z || 1}.${1000 + crypto.randomInt(900)}`; this.szeneSagen({ neu: true }); } else if (was === 'szeneWeg') { S.w = null; this.szeneSagen(); }
     else if (was === 'bitte') { if (!S.w) throw new Error(`${this.name} muss dafür zuerst bei einer Szene warten.`); this.szeneSagen({ bitte: S.w }); } else if (was === 'frei' || was === 'nein') { const k = this.wartetUser; if (!k) throw new Error('Du wartest gerade bei keiner Szene.'); this.bittet = null; this.szeneSagen({ [was]: k }); } else if (was === 'storyAus') { S.aus = !!w; this.szeneSagen(); }
+    else if (was.startsWith('duell')) { const k = this.kampf; if (!k) throw new Error('Du stehst gerade vor keinem Trainerkampf.'); if (was === 'duellMit') this.duellMit(); else if (was === 'duellSieg' || was === 'duellVerloren') this.duellBeiIhm(was === 'duellSieg' ? 1 : 2); else if (was === 'duellTaste') this.duellTaste(); else if (was === 'duellAllein') { this.duell({ a: 'allein' }); this.kampf = null; }
+      else if (was === 'duellWaehlt') { clearInterval(this.waehlt); this.waehlt = w ? setInterval(() => { if (this.kampf?.dran === 'gast') this.duellTaste(); }, 700) : null; this.duell({ a: 'ueberlassen', nr: k.nr, an: !w }); } }
     else if (was === 'tempo') this.tempoFragen(); else if (was === 'antwort') this.antwort = w; else throw new Error('Unbekannter Test.'); }
 }
 

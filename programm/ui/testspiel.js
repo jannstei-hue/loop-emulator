@@ -1,7 +1,7 @@
 // Das Spielfenster im Testmodus: führt aus, was im Testmenü für die eigene Seite gedrückt wird, und meldet ihm den Stand. Im normalen Programm passiert hier nichts.
 // Wo es geht, wird nur der Speicher des Spiels verändert. Alles Weitere erkennt die App dann genauso wie beim echten Spielen.
-const Testspiel = {
-  async start() { const i = await box.testInfo(); if (!i.an) return; if (Online.name !== i.name) Online.lager.set('name', i.name); document.body.append(el('button', { id: 'testmarke', tabIndex: -1, textContent: 'Testmodus', onclick: () => box.testFenster() }));
+const Testspiel = { an: false,
+  async start() { const i = await box.testInfo(); if (!i.an) return; this.an = true; if (Online.name !== i.name) Online.lager.set('name', i.name); document.body.append(el('button', { id: 'testmarke', tabIndex: -1, textContent: 'Testmodus', onclick: () => box.testFenster() }));
     addEventListener('keydown', e => { if (e.ctrlKey && e.shiftKey && e.code === 'KeyT') { e.preventDefault(); box.testFenster(); } }, true); box.beimTest(tu(e => this.tun(e.was, e.wert))); setInterval(() => this.melden().catch(e => console.error(e)), 500); },
   melden() { const da = laeuft && g, eigene = da && link && C()?.soullink ? link.spieler[ich()].faenge : [], O = da && Seelen.orte || []; return box.testMeldet({ laeuft: !!da, frei: !!da && Seelen.ruhe > 0, team: da ? teamJetzt.filter(m => !m.ei).map(m => ({ key: m.key, name: m.name, hp: m.hp, max: m.max })) : [], verloren: !!C?.()?.verloren, szene: Story.jetzt?.k || '', soullink: !!da && !!C()?.soullink,
     orte: O.map((ort, nr) => ({ ort, nr })).filter(o => o.nr && o.ort && O.indexOf(o.ort) === o.nr).map(o => ({ ...o, weg: eigene.some(f => f.ortId === SoulLink.kennung(o.ort, o.nr)) })) }); },

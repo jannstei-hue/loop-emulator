@@ -1,5 +1,9 @@
 // Was ist neu, neueste Version zuerst. Der Launcher zeigt die Punkte der Version, die er lädt.
 const NEUES = [
+  { version: '2.11.0', datum: '2026-12-27', titel: 'Trainerkämpfe zusammen', punkte: [
+    'Zu zweit tretet ihr in Diamant und Perl gemeinsam im Doppelkampf an, jeder mit eigenem Team und eigenem Beutel. Der Gegner hat dafür doppelt so viele Pokémon.',
+    'In der Lobby stellst du ein: aus, Story-Kämpfe oder alle Trainer.',
+    'Allein ausprobieren kannst du es im Testmodus: Strg+Umschalt+T im Hauptmenü.'] },
   { version: '2.10.2', datum: '2026-12-27', titel: 'Schatten deines Freundes', punkte: [
     'Der Schatten deines Freundes hat jetzt dieselbe Farbe wie der im Spiel.'] },
   { version: '2.10.1', datum: '2026-12-27', titel: 'Freunde wie echte Spielfiguren', punkte: [

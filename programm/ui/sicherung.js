@@ -3,7 +3,7 @@
 const Sicherung = { ALLE: 300, KURZ: 60, seit: 0, gespielt: 0, wechsel: -1e9, laedt: false, schreibt: null, wahl: null, zuletzt: 0, stand: null, absturz: false, // stand: Von wann ist das, womit es losgeht?
   // GB, SNES und andere schreiben ständig in ihren Speicher, dort heißt eine Änderung nicht, dass gespeichert wurde
   gespeichert() { if (['nds', 'gba'].includes(g.sys)) this.wechsel = this.gespielt; },
-  geht() { return laeuft && !this.laedt && !this.schreibt && !C()?.verloren && !Seelen.laeuft && !(Fang.leihe && !Fang.k) && // Nach einem Kampf mit gesperrten Bällen erst, wenn sie wieder im Beutel sind
+  geht() { return laeuft && !Duell.sperrt() && !this.laedt && !this.schreibt && !C()?.verloren && !Seelen.laeuft && !(Fang.leihe && !Fang.k) && // Nach einem Kampf mit gesperrten Bällen erst, wenn sie wieder im Beutel sind
     this.gespielt - this.wechsel >= this.KURZ && (!Seelen.moeglich() || !!Seelen.p || this.gespielt > 600); }, // Der Titelbildschirm soll keine gute Sicherung verdrängen
   takt() { if (!laeuft || emu.paused || this.laedt) return; this.gespielt++; if (++this.seit >= this.ALLE && this.geht()) this.anlegen().catch(e => { console.error(e); Protokoll.sag('Sicherung', 'Fehler:', e.message); melde('Die automatische Sicherung hat nicht geklappt: ' + e.message, true); }); },
   async anlegen() { this.seit = 0; await speichern(); if (!this.geht()) return false; this.schreibt = this.schreiben(); try { return await this.schreibt; } finally { this.schreibt = null; } },
