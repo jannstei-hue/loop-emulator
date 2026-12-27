@@ -1,12 +1,10 @@
 {
  "format": 1,
- "version": "2.9.1",
+ "version": "2.9.2",
  "datum": "2026-12-27",
- "commit": "cef5815f7119c8da217336f25d80f7613391a249",
+ "commit": "0088300aac0d7bec6dab6544f1fee785c50d29e8",
  "neu": [
-  "Attacken-Hilfe in Diamant, Perl und Platin: Im Kampf steht an jeder Attacke, wie gut sie gegen den Gegner wirkt.",
-  "Sie rechnet mit den Typen aus dem laufenden Spiel, passt also auch beim Randomizer.",
-  "Ausschalten kannst du sie unter Einstellungen, Grafik."
+  "Menümusik und Menütöne sind von Anfang an viel leiser."
  ],
  "dateien": {
   "lib/bilder.js": {
@@ -42,7 +40,7 @@
    "g": 26803
   },
   "package.json": {
-   "h": "c90c435586899780a9d2f11df047189b40f7801429b3267c37aed277c7af4f9f",
+   "h": "bf373bc0f5b074279ef1421811b27c97aeb2167ae6eb8fc28c631e280566be79",
    "g": 181
   },
   "preload-netz.js": {
@@ -738,8 +736,8 @@
    "g": 10077
   },
   "ui/eingabe.js": {
-   "h": "abab28518e907344e36dee399335e2aed165b4a550b8b5094df724111380e111",
-   "g": 18946
+   "h": "5753e4af5c6e92d066eeb4b4d6ef0dac3afd646a7023e04e3f559dce0e0430c7",
+   "g": 19183
   },
   "ui/fangregel.js": {
    "h": "12d420eaedf08929e75a7471b40962897b27b547ff3bfb3359ab25a89386b8e7",
@@ -810,8 +808,8 @@
    "g": 2835
   },
   "ui/neues.js": {
-   "h": "f962c8eed633587634489b6e703e23943d2591156dfb2f2fa6ada57e8582000b",
-   "g": 995
+   "h": "151e85c5090557fa52362457a7ae4d703064a5e40ae03facf36e665b627b8ca7",
+   "g": 1136
   },
   "ui/online.css": {
    "h": "bc325f798c0dfbf910e1594c3f5c9db55a4f07c007389cf92bdbfe75f5399890",
