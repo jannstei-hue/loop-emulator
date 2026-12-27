@@ -8,7 +8,8 @@ tests/      launcher.test.js, gepackt.test.js
 NEUE VERSION VEROEFFENTLICHEN (Repository jannstei-hue/loop-emulator, oeffentlich, nie Spiele oder Spielstaende hinein):
 1. In quellcode/gemeinsam die Version in package.json erhoehen und oben in ui/neues.js beschreiben.
 2. Programmordner bauen: resources/app/programm aus der letzten ZIP kopieren, quellcode/gemeinsam darueber.
-3. Tests laufen lassen.
+3. Tests laufen lassen und jeden Exit-Code einzeln ansehen (nicht durch eine Pipe), erst danach veroeffentlichen.
+   Liegt in quellcode/gemeinsam noch Unfertiges anderer, nur die fertigen Aenderungen auf die letzte Version setzen.
 4. Repository klonen, dann: node veroeffentlichen.mjs <programmordner> <klon>
 5. git push. Beide Commits zusammen, neueste.json verweist auf den ersten. Nie den Verlauf umschreiben.
 Der Launcher laedt danach nur geaenderte Dateien. GitHub zeigt neueste.json bis zu 5 Minuten verzoegert.

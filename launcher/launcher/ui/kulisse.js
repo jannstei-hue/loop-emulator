@@ -1,0 +1,3 @@
+// Landschaft und Schriftzug hinter dem Launcher, dieselben Dateien wie im Programm (ui/pixel.js und ui/landschaft.js)
+const EINST = {}, el = (t, p = {}, ...k) => { const e = Object.assign(document.createElement(t), p); e.append(...k); return e; };
+document.fonts.load('25px Titel').then(() => { const S = ['weihnacht', 'winter'].includes(Landschaft.jahr()), h = document.querySelector('h1'); Landschaft.haengen(document.querySelector('#kulisse'), (b, h) => Math.max(2, Math.round(Math.min(b / 400, h / 225))), () => ({ keim: 5, mond: .84 })); h.setAttribute('aria-label', 'Loop Emulator'); h.replaceChildren(Pixel.gross('Loop', 'gold', S, 2), Pixel.gross('Emulator', 'eis', S, 2)); }).catch(e => console.error(e));
