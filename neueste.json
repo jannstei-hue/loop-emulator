@@ -1,10 +1,12 @@
 {
  "format": 1,
- "version": "2.9.2",
+ "version": "2.9.3",
  "datum": "2026-12-27",
- "commit": "0088300aac0d7bec6dab6544f1fee785c50d29e8",
+ "commit": "bc1516c0993a64abe45f9168b94a0b8b5c2de56f",
  "neu": [
-  "Menümusik und Menütöne sind von Anfang an viel leiser."
+  "Lauf-Rückblick: Spielzeit, Orden, Fänge und Tode. In Diamant und Perl steht dort auch, wer wen besiegt hat.",
+  "Beim Zusammenspielen siehst du rechts oben das Team deines Freundes mit Lebenspunkten.",
+  "Verlorene Nuzlocken werden gelöscht, sobald du sie verlässt. Eine Sicherung bleibt unter Daten/backups."
  ],
  "dateien": {
   "lib/bilder.js": {
@@ -24,8 +26,8 @@
    "g": 2566
   },
   "lib/orte.js": {
-   "h": "a25bc59839d2fa4c708af4f075c166bdc3fbabf3bdf128b0a456156a2640fa9e",
-   "g": 2848
+   "h": "aa3f25a264a76f531324945531af64ee17728f31f2830eea645fff181ea527b8",
+   "g": 3558
   },
   "lib/patch.js": {
    "h": "e2596b1130ac72d2cbd89d4f60c2ad60a9756f083d94750fefee643530184de1",
@@ -36,11 +38,11 @@
    "g": 3374
   },
   "main.js": {
-   "h": "4621836d1b1a226d061f233b19cf2b1995866d4ca8ccee9734bd9a636a67f846",
-   "g": 26803
+   "h": "7bbf61be9bcbab5918993cdd40234f6e206b6cc1c6ca93a51d23230098b4602f",
+   "g": 27773
   },
   "package.json": {
-   "h": "bf373bc0f5b074279ef1421811b27c97aeb2167ae6eb8fc28c631e280566be79",
+   "h": "6d5650e4d77888185c83b3ba1b99dab7f2489191f29a99a083ee17a3ed75b843",
    "g": 181
   },
   "preload-netz.js": {
@@ -48,8 +50,8 @@
    "g": 262
   },
   "preload.js": {
-   "h": "59f6e7f4eae03f7b0c29737517abee680162da88a94ab1f217f9da38fa343cf0",
-   "g": 1196
+   "h": "c0f7d4d694777c9062a4b95690b9bc72f88ee6978dfabcb2b0f830286edc6152",
+   "g": 1230
   },
   "randomizer/HINWEIS.txt": {
    "h": "172e6191d0deccafd4d05d0c8891f0c25fb7ba4329c46d9e8309ff8855a57bb8",
@@ -736,8 +738,8 @@
    "g": 10077
   },
   "ui/eingabe.js": {
-   "h": "5753e4af5c6e92d066eeb4b4d6ef0dac3afd646a7023e04e3f559dce0e0430c7",
-   "g": 19183
+   "h": "c171d72d45bfadfcec734db59920e63c1097a6f1cbf12edad90e42b7d67f08ab",
+   "g": 19340
   },
   "ui/fangregel.js": {
    "h": "12d420eaedf08929e75a7471b40962897b27b547ff3bfb3359ab25a89386b8e7",
@@ -746,6 +748,10 @@
   "ui/figuren.js": {
    "h": "57904107650152db6bc737ec9ca171cb2ed7c414633f7121ce5d686ebd1ee69a",
    "g": 2579
+  },
+  "ui/freund.js": {
+   "h": "b18d7cd97185a4579e08ead8eaceed4d7dcd408f32e9e6411c9029738ec28a73",
+   "g": 2544
   },
   "ui/g/b500.woff2": {
    "h": "d267ddb72fa7de81ccd1e42b3994e527b5ad50c99e5e04a00361229fd9ab6a5d",
@@ -784,16 +790,16 @@
    "g": 1691
   },
   "ui/index.js": {
-   "h": "f5717be64a35e4bcfff9bcdd4770bef1edb19c5ed0abc772e12e188c1517b2a2",
-   "g": 11954
+   "h": "6561f685d92559d1ad427436ccf6087eee296e2fa070c6a208079aa6b4ebcf0e",
+   "g": 12243
   },
   "ui/klang.js": {
    "h": "f0c586a86a5cef088f0d04f8c431724978237115d4caa779fc6ffcc75dddaf97",
    "g": 2460
   },
   "ui/laeufe.js": {
-   "h": "6a0ed42419fca78deb43c2bf2e149dbe9805241df8e1fac7a1991d3e38d6c2d1",
-   "g": 20459
+   "h": "cdab4c25010e0eb32fa547d093bb5013c227db5b589b99fb9ca3926ab079e63e",
+   "g": 19284
   },
   "ui/namen.js": {
    "h": "ce2fdbfee64f9dc6354fd8778dc3b1ca332e4feed5d93b2b7cf6200987edf4b5",
@@ -808,16 +814,16 @@
    "g": 2835
   },
   "ui/neues.js": {
-   "h": "151e85c5090557fa52362457a7ae4d703064a5e40ae03facf36e665b627b8ca7",
-   "g": 1136
+   "h": "2cbcc6de11bd26da6bb578319834ad9bd703610c3c24f9b71e925dc02e576545",
+   "g": 1559
   },
   "ui/online.css": {
    "h": "bc325f798c0dfbf910e1594c3f5c9db55a4f07c007389cf92bdbfe75f5399890",
    "g": 4862
   },
   "ui/online.js": {
-   "h": "d83881109e0af83a7d36c0565a74593cc8afd3c8b80c70063f1a40950577a4eb",
-   "g": 27755
+   "h": "654c0a116d60fffa11bcc3da81195e572c7c122311b0a7c8369f3442000c20fc",
+   "g": 27878
   },
   "ui/profile.js": {
    "h": "df8cd11570932aee221678db7dfbc58659aa8693200f79df8657d62aef050f20",
@@ -830,6 +836,10 @@
   "ui/routen.js": {
    "h": "535a1e233181fb642d2193c4cb99ee87ea6d33ef635b3b2f90b6491e1d1319ce",
    "g": 5707
+  },
+  "ui/rueckblick.js": {
+   "h": "21e7f192daf97e2d07d626c78b8c82ead92817fce9b6859f197a12abe95f5997",
+   "g": 7626
   },
   "ui/schirm.js": {
    "h": "8e3d5cc087c91b40b46733f7ad5471d0cd8787e29453f80da4358781f9ad28ed",
@@ -844,16 +854,16 @@
    "g": 4995
   },
   "ui/spielen.html": {
-   "h": "683abe79fb970c48cd16c7394067547565570ce94750e1c46b5bccd47986e008",
-   "g": 1259
+   "h": "46de4a5801ebfab7db8f887891140f76cfc56a5b72aa5ef9bff9e82ace25cb15",
+   "g": 1329
   },
   "ui/spielen.js": {
-   "h": "6c044edfccf7a2f74cd28d20613cdcf7c24d30037bb67aa39160ccee9661d2d5",
-   "g": 32913
+   "h": "4988aee6699978e020e0bf8766a072a1d4f9523e4a49fea9c599db6c1fd59952",
+   "g": 33520
   },
   "ui/stil.css": {
-   "h": "8381d388f73fc4dc443383635846e1b0062860037c0dbd51a4723bfafb908840",
-   "g": 18883
+   "h": "25a348077592f011602594e4e4d7b057e8728861ca1a79d89d695a22ef080030",
+   "g": 20854
   },
   "ui/story.js": {
    "h": "9b88fb4d408f21db51ba53c17b06d82814e4a86589931147d14aee54426fe463",
@@ -872,8 +882,8 @@
    "g": 2660
   },
   "ui/verloren.js": {
-   "h": "8fde8e7a9b7fab0137de6ba757ec983eb5f334ba0e7e5610f7ce8208c7556ba9",
-   "g": 4088
+   "h": "9ad2f13e3426dd8e8203db088977f5975ebb6fd2a1d24a8593605395ab3da02b",
+   "g": 5085
   },
   "ui/version.js": {
    "h": "11fa0b907dbff5029a2b8179738b43f3e9eae030bf6c288841865dedc79a255a",
