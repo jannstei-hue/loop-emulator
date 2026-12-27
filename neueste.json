@@ -1,11 +1,10 @@
 {
  "format": 1,
- "version": "2.10.1",
+ "version": "2.10.2",
  "datum": "2026-12-27",
- "commit": "854d36804463291806da0262c3963473a540b569",
+ "commit": "86eab3fdcc5e471276cd7d9937fec6c639d0bbef",
  "neu": [
-  "Dein Freund sieht neben dir jetzt aus wie eine echte Spielfigur: Er steht auf derselben Höhe, hat den Schatten aus dem Spiel und seine Schuhe behalten ihre Farbe.",
-  "Das Kampfmenü verdeckt die Textleiste und die Lebenspunkte des Gegners nicht mehr."
+  "Der Schatten deines Freundes hat jetzt dieselbe Farbe wie der im Spiel."
  ],
  "dateien": {
   "lib/bilder.js": {
@@ -53,7 +52,7 @@
    "g": 31831
   },
   "package.json": {
-   "h": "89e925ad123f8a347572177a8d9aee2028549fd14bb5618dd75e7c61eae7c305",
+   "h": "f5ea0a4284dbc61d3d5b9ebcbcbf5939540925804abfe3d17c5d8e994d6b8150",
    "g": 182
   },
   "preload-netz.js": {
@@ -873,8 +872,8 @@
    "g": 2835
   },
   "ui/neues.js": {
-   "h": "2c45d200d5e59b7cc662fac287b7be790513aacadf5069eac213a19e7edad352",
-   "g": 7936
+   "h": "bbf4dffd88278c91e36c6cba537fc0fb572b26d74930328d27bd619ecd4fb82b",
+   "g": 8107
   },
   "ui/online.css": {
    "h": "bd0be74430ecc857e88446d8c46d2ec5ffaa6794afde64bacac4770359088976",
@@ -1005,7 +1004,7 @@
    "g": 20338
   },
   "ui/welt.js": {
-   "h": "62f255d6e9688a94e0801894c66cfc6549d05bd3e5c54b7055bf0fc1c67febd2",
+   "h": "0b5a896fb33701af5b46d25f2fcdddb5740df5ecb74167067c6a1dc45143d249",
    "g": 22474
   },
   "ui/zugriff.js": {
