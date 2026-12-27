@@ -90,6 +90,10 @@ h('laufNeu', async (gid, n, e) => {
   if (e.link) db.links[e.link].spieler[e.seite] = { name: String(e.spieler || '').slice(0, 30), spielName: g.name, faenge: [], team: [] };
   reihe[i] = l; sichern(); return `${g.id}:${n}`;
 });
+// Verlorene Läufe verschwinden, sobald man sie verlassen hat. Vorher kommt der Spielstand samt allen Angaben zum Lauf nach backups.
+h('verloreneWeg', async () => { const weg = []; for (const g of db.spiele) for (const reihe of [g.laeufe, g.online]) for (const [i, l] of (reihe || []).entries()) { if (!l?.challenge?.verloren) continue; const ziel = path.join(D('backups'), `verloren-${l.datei}-${Date.now()}`), p = path.join(D('saves'), l.datei + '.sav');
+    try { if (fs.existsSync(p)) fs.copyFileSync(p, ziel + '.sav'); fs.writeFileSync(ziel + '.json', JSON.stringify({ spiel: g.name, ...l })); } catch (e) { console.error('Verlorener Lauf nicht gesichert, er bleibt:', e.message); continue; }
+    await laufWeg(g, l).catch(e => console.error('Dateien des verlorenen Laufs:', e.message)); reihe[i] = null; weg.push(l.name); } if (weg.length) sichern(); return weg; });
 async function laufWeg(g, l) { for (const [o, f] of [['saves', l.datei + '.sav'], ...(l.rand ? [['roms', l.datei + '.' + g.ext]] : []), ...(l.datei !== g.id ? [['bilder', l.datei + '-cover.png']] : []), ...[1, 2, 3, 4, 5].flatMap(s => [['states', `${l.datei}-${s}.state`], ['states', `${l.datei}-${s}.jpg`]])]) { const p = path.join(D(o), f); if (fs.existsSync(p)) await shell.trashItem(p); }
   if (l.link) { const nochDa = db.spiele.some(x => alleLaeufe(x).some(y => y !== l && y.link === l.link)); if (!nochDa) delete db.links[l.link]; else if (db.links[l.link]) db.links[l.link].spieler[l.seite] = { name: '', spielName: '', faenge: [], team: [] }; } }
 h('laufLoeschen', async id => { const g = spiel(id), l = lauf(id), [reihe, i] = platz(g, String(id).split(':')[1]); await laufWeg(g, l); reihe[i] = null; sichern(); return true; });
@@ -106,6 +110,7 @@ const gemOk = v => typeof v === 'string' && /^[0-9a-f]{16}$/.test(v);
 h('gemAnlegen', (id, gem) => { const g = spiel(id), l = lauf(id); if (!g.online.includes(l)) throw new Error('Das geht nur bei Spielständen für „Zusammen spielen“.'); if (gem === undefined ? !l.gem : gemOk(gem) && l.gem?.id !== gem) { l.gem = { id: gem || crypto.randomBytes(8).toString('hex'), fertig: [], fern: [] }; sichern(); } return l.gem; });
 h('figurBild', (id, frau) => { const g = spiel(id); return Bilder.figur(romPfad(g), g.profil, frau); });
 h('ortsNamen', id => { const g = spiel(id); return Orte.orte(romPfad(g), g.profil); });
+h('trainerKlassen', id => { const g = spiel(id); return Orte.klassen(romPfad(g), g.profil); });
 h('monBild', (id, art, frau, schiller) => { const g = spiel(id); return Bilder.mon(romPfad(g), g.profil, art, frau, schiller); });
 h('wachstum', id => { const g = spiel(id), l = lauf(id); return Bilder.wachstum(laufRom(g, l), g.profil); });
 // ---- Soul Link: Jede Seite gehört genau einem Durchlauf oder einem Mitspieler von außen

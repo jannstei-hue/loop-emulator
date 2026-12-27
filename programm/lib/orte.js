@@ -15,4 +15,8 @@ function orte(pfad, profil) { const L = LAGE[profil], k = pfad + '|' + profil; i
   try { rom = new Rom(pfad); const b = rom.teil(L.archiv, L.teil); l = b.length > 16 ? (L.gen === 4 ? texte4 : texte5)(b) : null; } catch (e) { console.error('Ortsnamen aus der ROM:', e.message); } finally { try { rom?.zu(); } catch {} }
   const sauber = t => t.length < 40 && !/[\x00-\x1f?\ue000-\uffff]/.test(t); if (l && !(l.length >= 100 && l.length < 400 && l.filter(t => t && sauber(t)).length > l.length * .8)) l = null;
   l = l && l.map(t => sauber(t) ? t.trim() : ''); merk.set(k, l); return l; }
-module.exports = { orte, texte4, texte5, LAGE };
+// Namen der Trainerklassen, zum Beispiel „Rowdy“, für den Rückblick. Nur für Diamant und Perl, dort ist die Stelle bekannt.
+const klassenMerk = new Map();
+function klassen(pfad, profil) { if (profil !== 'diamantperl') return null; if (klassenMerk.has(pfad)) return klassenMerk.get(pfad); let rom, l = null; try { rom = new Rom(pfad); const b = rom.teil(LAGE[profil].archiv, 560); l = b.length > 16 ? texte4(b) : null; } catch (e) { console.error('Trainerklassen aus der ROM:', e.message); } finally { try { rom?.zu(); } catch {} }
+  l = l && l.length >= 60 && l.length < 200 ? l.map(t => t.length < 30 && !/[\x00-\x1f?_]/.test(t) ? t.trim() : '') : null; klassenMerk.set(pfad, l); return l; }
+module.exports = { orte, klassen, texte4, texte5, LAGE };
