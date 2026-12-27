@@ -1,10 +1,11 @@
 {
  "format": 1,
- "version": "2.13.1",
+ "version": "2.14.0",
  "datum": "2026-12-27",
- "commit": "c17fd008d7dfae701173efcaf3ec27ce6597bc4e",
+ "commit": "ad91687ca489c7968c9d25cd6c43552b04f92df0",
  "neu": [
-  "„Trainerkämpfe zusammen“ steht jetzt ganz oben in der Lobby. Voreingestellt sind Story-Kämpfe, alle Trainer kannst du dort dazunehmen."
+  "Level-Limit: In Diamant, Perl und Platin bekommt ein Pokémon am Limit im Kampf keine EP mehr.",
+  "Mit dem nächsten Orden schaltet die App das Limit selbst weiter."
  ],
  "dateien": {
   "lib/bilder.js": {
@@ -56,7 +57,7 @@
    "g": 32641
   },
   "package.json": {
-   "h": "61e442bb134b800ae9710ad1b74f95bd2ba9b80e71a932a8d8ce76b490cf52cf",
+   "h": "a1f79298deb064489000d13dbbdf47463ff33187e34c89d32b7708a79545fffc",
    "g": 182
   },
   "preload-netz.js": {
@@ -752,8 +753,8 @@
    "g": 10077
   },
   "ui/duell.js": {
-   "h": "5dffd6f4600331642810fcc1b34409844842e70e2926610b1ab40cc5bd63ce53",
-   "g": 24005
+   "h": "312b4c85307597fd71fd6d30fdddabca57f44e47fb2e242ca14005e35b31ea9b",
+   "g": 24091
   },
   "ui/duellkern.js": {
    "h": "5b7397d93241ab9b23b72b1a6ff0c871044b6142adbc000c1d6e1a1b0ffdbd93",
@@ -768,8 +769,8 @@
    "g": 4818
   },
   "ui/fangregel.js": {
-   "h": "d46dc102c4e189629157d0603bfded504d264700eb128e4b37e4c97e8e2d22d8",
-   "g": 15689
+   "h": "704e0599a3bd13e3354785da5c1c2be9c862ee3ff7294212d978570ac78c1f5d",
+   "g": 15702
   },
   "ui/fernton.js": {
    "h": "c072bc09bff95773fbe3a9744ea9134c72ff42209711f517aae6c178a7508a03",
@@ -875,6 +876,10 @@
    "h": "69b03762baecd87ae053d607339316e7327f75b7c9f582ce24717354a84c7aea",
    "g": 22777
   },
+  "ui/limit.js": {
+   "h": "63073ff159d5e3cf7f740c979717d868de299b5095f751d3adb1d44809ae578e",
+   "g": 8977
+  },
   "ui/musik.js": {
    "h": "935945d37cdb724fe54d1108f2552daf1a20aaed39a03814723264d94d665b19",
    "g": 9267
@@ -892,8 +897,8 @@
    "g": 2968
   },
   "ui/neues.js": {
-   "h": "b6d4d5aa1aa146030f793b20a41309ea72ce437f50206a54dba73b9cec5d094f",
-   "g": 10568
+   "h": "596b17b7c1208c2c876f224dfd4f6502535f32863e679e2c9da3b54a78165bdc",
+   "g": 10839
   },
   "ui/online.css": {
    "h": "bb314a2e97bebda105bfb51d3074cfb388906b48c5974a69e1650e0d3183017c",
@@ -928,8 +933,8 @@
    "g": 6028
   },
   "ui/rueckblick.js": {
-   "h": "94f435c5777c06d123227d4d6888e928e946979ec5ae795fce7f62f6c13729e4",
-   "g": 8276
+   "h": "a48b2251e32f7ed09e45f12e95f350585df0a98f5b1eadbb1b379a3a47037e55",
+   "g": 8308
   },
   "ui/ruhm.css": {
    "h": "51dbbd2f4394bd863c8c1d2ae38890f3f43d6bb940ee0e6702129162e58edb36",
@@ -956,12 +961,12 @@
    "g": 6897
   },
   "ui/spielen.html": {
-   "h": "7491d861e74a6690a54a740b0376c31647055551ec65967d8b12a37e1314ccd2",
-   "g": 1862
+   "h": "2b6c6a0ea32cc0cf3401bca9c121c9f4e916ee393ecbeb207ea0104dde1aa2c4",
+   "g": 1894
   },
   "ui/spielen.js": {
-   "h": "c18b4da6b2c44aa6a28fcbd98ad10c41bec80a6ff8aaf5dd31a10f62be04290c",
-   "g": 36373
+   "h": "2f2946d1cf26a5d02a8bffa41d495d1727bc826f2281924653396d0a227a16b1",
+   "g": 36875
   },
   "ui/start.css": {
    "h": "995b90eef6a9a5100193f566fbdd766a25c0e416ee1cf6bde32f3aa32e18bbaf",
@@ -1024,16 +1029,16 @@
    "g": 7019
   },
   "ui/verloren.js": {
-   "h": "09dc583fbb11d0f9d1ed6b521d9652a448ca221b6a4cc3d896863c95d10f8661",
-   "g": 7450
+   "h": "5ca11969dff7424d439b7f2db5a6335b24fcda13e5d0ea0cb33567510174441f",
+   "g": 7462
   },
   "ui/version.js": {
    "h": "11fa0b907dbff5029a2b8179738b43f3e9eae030bf6c288841865dedc79a255a",
    "g": 1781
   },
   "ui/vorlagen.js": {
-   "h": "85ffeefaae01965537b7cd89ea98d53cf4b92043fb05b68807b71b098fb27011",
-   "g": 20338
+   "h": "64bf9e30b6739c1d92cfc8ebb615dd783c9f9d385990862d44185b39339c3733",
+   "g": 20478
   },
   "ui/welt.js": {
    "h": "23995c683e101fff5ec122291761d3105dc7c3b53e645c3bb7e28d0458d6f75b",
