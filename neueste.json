@@ -1,10 +1,14 @@
 {
  "format": 1,
- "version": "2.9.7",
+ "version": "2.10.0",
  "datum": "2026-12-27",
- "commit": "b2ab30adfb6a5fc5cdf7f77dc16c8146d9c30b95",
+ "commit": "1b2c987d694e57ab1e31a2b32a50746ad62c1a70",
  "neu": [
-  "Deine Figur auf der Startseite läuft jetzt hinter den Bäumen vorbei."
+  "In eine Lobby passen jetzt bis zu vier Spieler. Alle brauchen dieselbe Version, alte Spielstände zu zweit laufen weiter.",
+  "Soul Link verbindet immer von selbst. Verpasst einer seinen Fang, ist der Ort für alle zu und die Pokémon von dort müssen weg.",
+  "Im Spielmenü steht jedes verbundene Pokémon in der Farbe des Spielers.",
+  "Beim Zusammenspielen wird ein neues Tempo angefragt und gilt erst, wenn alle annehmen: V oder R3 fragt an und nimmt an, F oder RT lehnt ab.",
+  "Neue Menümusik: ein längeres 8-Bit-Stück mit mehreren Teilen."
  ],
  "dateien": {
   "lib/bilder.js": {
@@ -16,12 +20,12 @@
    "g": 3157
   },
   "lib/netz.js": {
-   "h": "e7462903c52f011fe5897529daf3917e6a492d07507f6676de0c4f790411d6e5",
-   "g": 15583
+   "h": "bb3b653673f1ca43203cc5b97aad9787dd898a2fe2779b76d4154edcbae7b046",
+   "g": 15564
   },
   "lib/online.js": {
-   "h": "4bf01de2665db07055709f695c3ea24199828e6fb60bfed7144063edcba1bdf4",
-   "g": 2566
+   "h": "ca71e40eb27936bda19f17a65452c8fa9fd38cddcab40c738428b28ddb78232f",
+   "g": 2800
   },
   "lib/orte.js": {
    "h": "aa3f25a264a76f531324945531af64ee17728f31f2830eea645fff181ea527b8",
@@ -40,24 +44,28 @@
    "g": 4320
   },
   "lib/sicherung.js": {
-   "h": "1c30116f8b39daebae3ecfd928212492b8f84327508f6f1b5b5af32618a84b68",
-   "g": 4413
+   "h": "7edae706ba3353816d049d95cca2d8c12c35db56d84a5c77292f49c0fbc7b09e",
+   "g": 4449
+  },
+  "lib/testmodus.js": {
+   "h": "9ad7ef7f0e7a3046b994fd1bd1135963b2ec0fb026eaa6a3c2561d7478615d4b",
+   "g": 23106
   },
   "main.js": {
-   "h": "a8138a33147a9d7d15469ef999aa0be09a3aa02afd91ab0340121a70b8619620",
-   "g": 29433
+   "h": "fad21800a95ab047847e0c20abb452bebf8eaefbf08fc32e0d4a957f01f2d2c0",
+   "g": 31831
   },
   "package.json": {
-   "h": "695c6dd5f76157f9eda6bf0727c1d2c78ec9393850f0e4dfc86e5cd13dc44c3f",
-   "g": 181
+   "h": "69870fcb113bac277e6e8ab8064169825d0b503a65f701be87c435cf9b755289",
+   "g": 182
   },
   "preload-netz.js": {
    "h": "f6e25d2afafb04b2ce20e1230fffc68a3ea0f528b9a3cd47c38f713917ef2c74",
    "g": 262
   },
   "preload.js": {
-   "h": "46cbc6c0b3595782e94c44d86f91c1ba81a3b7e3b3b7a9158cb8ee307aba65dc",
-   "g": 1358
+   "h": "f43b62e6c2e6bea1998cdbc3121c868f3e82222957011fddcf6d2e8d496baf7c",
+   "g": 1508
   },
   "randomizer/HINWEIS.txt": {
    "h": "172e6191d0deccafd4d05d0c8891f0c25fb7ba4329c46d9e8309ff8855a57bb8",
@@ -744,24 +752,24 @@
    "g": 10077
   },
   "ui/eingabe.js": {
-   "h": "be7a4fab4702df2b2c3862d242bfcce6cb7ef9af92201602a8e97e59a818fccd",
-   "g": 19732
+   "h": "b0becb696eae877657d640b9ec7f617abf12b5603fa174570de4c56475f2af69",
+   "g": 20678
   },
   "ui/erfolge.js": {
    "h": "36a7ce4637f755e70550d8c2e4c2be345d4f561e682d19e5a407ed24e78b21bf",
    "g": 4818
   },
   "ui/fangregel.js": {
-   "h": "12d420eaedf08929e75a7471b40962897b27b547ff3bfb3359ab25a89386b8e7",
-   "g": 13196
+   "h": "d46dc102c4e189629157d0603bfded504d264700eb128e4b37e4c97e8e2d22d8",
+   "g": 15689
   },
   "ui/figuren.js": {
    "h": "8d087c52d89674a375a3a7d2d7d30b4512cbceb9d72df91f303fc55f22ad20e4",
    "g": 4816
   },
   "ui/freund.js": {
-   "h": "b18d7cd97185a4579e08ead8eaceed4d7dcd408f32e9e6411c9029738ec28a73",
-   "g": 2544
+   "h": "cfaefcbf8aa4bf72d5859ccc71c329cf6ab5412799cc8ee49c3aea485bea6288",
+   "g": 2965
   },
   "ui/g/b500.woff2": {
    "h": "d267ddb72fa7de81ccd1e42b3994e527b5ad50c99e5e04a00361229fd9ab6a5d",
@@ -816,12 +824,12 @@
    "g": 5943
   },
   "ui/gemein.js": {
-   "h": "86f42ddaa2c6e98f95f09296cc80751f531187de2958d296cc960e7ef26db29c",
-   "g": 3977
+   "h": "4c0d0429103c6a53db217078c78b756a80789bc8143b0d98e72731ab9560f217",
+   "g": 4132
   },
   "ui/gemeinsam.js": {
-   "h": "c4af7a0540444325d670fc3910780ee7e882de03e00621a0929d5619208b003a",
-   "g": 9609
+   "h": "d421ea505e79981b8891245cb3ec4a3b7e41e9d2ecd9ab7370f005ec2e53a118",
+   "g": 9867
   },
   "ui/icon.ico": {
    "h": "3a667e8cd3e128aff0039437dc7d3dd6ffd9b3525a1a85b5cbc0e395ffe16d7f",
@@ -832,24 +840,28 @@
    "g": 7060
   },
   "ui/index.html": {
-   "h": "61660e3a31e7ad7402ca0c92956ccfbe206ddd4ee300c74fb2b3e90d99b7bf35",
-   "g": 2336
+   "h": "34c63d08c4115bfd2d90cb69377d4e410e7d9d812e0e5a859826873c29f0bfb9",
+   "g": 2404
   },
   "ui/index.js": {
-   "h": "2749ac8932466ae0e8b0c090ea1a64ed1aed0ab153357f825fdcc1608df0e286",
-   "g": 11796
+   "h": "cd84f15fca9e59837860d2282b6d2d0e920fd8c850cb306f68b8438b4110c0bf",
+   "g": 11804
   },
   "ui/klang.js": {
-   "h": "f0c586a86a5cef088f0d04f8c431724978237115d4caa779fc6ffcc75dddaf97",
-   "g": 2460
+   "h": "2be4ec23fc71288a133fe3bb3efb527c6143bf1ade48dad50af8cb86f35bac28",
+   "g": 2313
   },
   "ui/laeufe.js": {
-   "h": "cdab4c25010e0eb32fa547d093bb5013c227db5b589b99fb9ca3926ab079e63e",
-   "g": 19284
+   "h": "a673822324985e988f48ef2305003d284bb0759046b7cf59797332935ba7eb9d",
+   "g": 19358
   },
   "ui/landschaft.js": {
    "h": "69b03762baecd87ae053d607339316e7327f75b7c9f582ce24717354a84c7aea",
    "g": 22777
+  },
+  "ui/musik.js": {
+   "h": "935945d37cdb724fe54d1108f2552daf1a20aaed39a03814723264d94d665b19",
+   "g": 9267
   },
   "ui/namen.js": {
    "h": "ce2fdbfee64f9dc6354fd8778dc3b1ca332e4feed5d93b2b7cf6200987edf4b5",
@@ -864,16 +876,16 @@
    "g": 2835
   },
   "ui/neues.js": {
-   "h": "eeeb6fdec29900bcb1affafffbbd6f5f3e4861b2c5ebf00f46d0b1e635d7dc5c",
-   "g": 6914
+   "h": "f0d342da04f520c5e8f823184b19a62bd5fa57f15b708d99a5c5a01552548c04",
+   "g": 7576
   },
   "ui/online.css": {
-   "h": "b7f9a4792194e273caa848fc7397d3d644602085a81e3b6657aeb23d6544748c",
-   "g": 4918
+   "h": "bd0be74430ecc857e88446d8c46d2ec5ffaa6794afde64bacac4770359088976",
+   "g": 5645
   },
   "ui/online.js": {
-   "h": "5a5d02b9ee2f1830341d700b321448e6e7def9427612b44bc75b1107200984be",
-   "g": 27720
+   "h": "ca6e49997a1368120909257f4bae534efcdec4431eb7d11e2f9216e188a576e3",
+   "g": 29873
   },
   "ui/pixel.js": {
    "h": "73680441365be55936d57430160f44e0f2cd73ac5bb3cea7f5dc931997523cb8",
@@ -888,60 +900,60 @@
    "g": 1269
   },
   "ui/routen.js": {
-   "h": "535a1e233181fb642d2193c4cb99ee87ea6d33ef635b3b2f90b6491e1d1319ce",
-   "g": 5707
+   "h": "cad9520729aae76aea6f3d3d22be0cc80134aace45be394cb37aa91ca02f0b1e",
+   "g": 6028
   },
   "ui/rueckblick.js": {
-   "h": "06c3819b9eeaba2ee490c9eee0cbc228c9c8c6d99770e441fedabb5c0b5f7cf8",
-   "g": 7946
+   "h": "94f435c5777c06d123227d4d6888e928e946979ec5ae795fce7f62f6c13729e4",
+   "g": 8276
   },
   "ui/ruhm.css": {
    "h": "51dbbd2f4394bd863c8c1d2ae38890f3f43d6bb940ee0e6702129162e58edb36",
    "g": 2189
   },
   "ui/ruhm.js": {
-   "h": "04a5975fae40380f7b0cd1ca0f47f70b4ff458f441a80d580e86cf75dfc62749",
-   "g": 9618
+   "h": "145c07d66fb1d4f4d15b46b0c78c6b595af01a9c79f1cf5d09da4978df54682b",
+   "g": 9590
   },
   "ui/schirm.js": {
    "h": "8e3d5cc087c91b40b46733f7ad5471d0cd8787e29453f80da4358781f9ad28ed",
    "g": 23700
   },
   "ui/seelen.js": {
-   "h": "e2e520d4c6eaf55bc6b9c69e6d53cac1995f8dff37c39f340fbd112c23a8308d",
-   "g": 18684
+   "h": "96e2a8aafcad302e95fc5dfd93474b4114264775710af0f57b7842eb82dce81a",
+   "g": 23961
   },
   "ui/sicherung.js": {
-   "h": "703df7c2b3decb3307c8119d59f0fe197676b191977748cf2cf35732f511fec8",
-   "g": 7939
+   "h": "dcecad720fac216b6c387a2f06ec669eba05ddace51579a1443af72e8c1ce1b5",
+   "g": 8092
   },
   "ui/soullink.js": {
-   "h": "d3817fbb917c9b1846834b038c5c6d1cd967a57bf8a9c2daccd02fab2607cb20",
-   "g": 4995
+   "h": "4f52f11536b8272c40a928c3a8b840d5080b7f7ad0d8e1f9ded9b2f84835c638",
+   "g": 6897
   },
   "ui/spielen.html": {
-   "h": "f3f2a7e4cd4e1f6c219fa870b6d0c6461c88fbd26ccee4a9b8486da6f161410b",
-   "g": 1571
+   "h": "0fe59bcb6d3eb09ae207b4fb84154dcb63e00245632589e654235ad1e7e4b29f",
+   "g": 1644
   },
   "ui/spielen.js": {
-   "h": "99037dff71c868504fc113690761f74c460d5c93b821207a0be4a0c9cf0c8eaa",
-   "g": 34022
+   "h": "178c1790fbe073eaee4e76531c7b8d030694ffdfe55d450253f8e41d7a2df497",
+   "g": 35571
   },
   "ui/start.css": {
    "h": "995b90eef6a9a5100193f566fbdd766a25c0e416ee1cf6bde32f3aa32e18bbaf",
    "g": 12565
   },
   "ui/start.js": {
-   "h": "d6e6fbf78c6620556ea60a96da13ebb29fb4f4a33d3a4791d5d51b8db169215e",
-   "g": 17756
+   "h": "42a666c1b3f2b0d1a9c8704ad55598dc891a11d7526f94c002fa7f48dd91755e",
+   "g": 17797
   },
   "ui/stil.css": {
-   "h": "b0a35ca5aa9ce79b3b6ddc4e1a31a66cc7d994b4696e3e9e53b97d392ad92272",
-   "g": 18066
+   "h": "b765b4b49afc58173afd31f43b2f79837466c0ed4d209cf99541aa2bd40a9b5e",
+   "g": 18907
   },
   "ui/story.js": {
-   "h": "e807721e02736d8343d990ff7dd62d4cc8fe276fef6c736d51abb68e3464b0dc",
-   "g": 11964
+   "h": "25e49d89da81a357bfdc0f2103f7ecef926c5305d42d16e0db4f9ca15a2f6dd9",
+   "g": 14893
   },
   "ui/strecker.js": {
    "h": "9593f75771b7c3312f8becf326efc9f81d7605fd491161e4efc16d97b43e81be",
@@ -955,21 +967,45 @@
    "h": "a1265abb3fcbe10d24ea27f79261828de99771dc7aedb6825f8e9aebac5e7f3a",
    "g": 6583
   },
+  "ui/tempofrage.js": {
+   "h": "3155979577c01a9ac789effc28db5754a1952072070a741cc857a1560a14b171",
+   "g": 6094
+  },
+  "ui/testmenue.css": {
+   "h": "6f866de84617584526586b4dce0a798a9d3b003b865302ca0b449e60a6d1a552",
+   "g": 1162
+  },
+  "ui/testmenue.html": {
+   "h": "be7ad4b09e4a592fe2f9f785032438eaac3a24135a7f43cc9dc4edafebec8080",
+   "g": 293
+  },
+  "ui/testmenue.js": {
+   "h": "560c28f65e0b9df901f8b7712aada7cf01e646d849f82faf61bcde227c86da38",
+   "g": 8034
+  },
+  "ui/testmodus.js": {
+   "h": "8506be5aa3f4d52729d3a54eb94b6023458e28fbecb89ca762cb827ea6cc7b14",
+   "g": 3010
+  },
+  "ui/testspiel.js": {
+   "h": "5da818dd19a75c013729f7f9f6b91668f33459957889c3bb646b4ef428976283",
+   "g": 7899
+  },
   "ui/ton.js": {
    "h": "1d4f7adb27182e6a149039f920d963308ca2f55b079257cc25756cde9181190f",
    "g": 2660
   },
   "ui/verloren.js": {
-   "h": "9ae343449dc59e9f6463064b04b7b46351d4ba0c869b51ddfa06352245e557c3",
-   "g": 5217
+   "h": "09dc583fbb11d0f9d1ed6b521d9652a448ca221b6a4cc3d896863c95d10f8661",
+   "g": 7450
   },
   "ui/version.js": {
    "h": "11fa0b907dbff5029a2b8179738b43f3e9eae030bf6c288841865dedc79a255a",
    "g": 1781
   },
   "ui/vorlagen.js": {
-   "h": "af8ad802f34f017429113013905dcd6b01208d0c569560e33f70c40029db282d",
-   "g": 20301
+   "h": "85ffeefaae01965537b7cd89ea98d53cf4b92043fb05b68807b71b098fb27011",
+   "g": 20338
   },
   "ui/welt.js": {
    "h": "de629884e4761287c38d8b671f27ff0bc6876da916bec17182656159f1fea134",
