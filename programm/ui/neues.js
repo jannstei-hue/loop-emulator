@@ -1,5 +1,9 @@
 // Was ist neu, neueste Version zuerst. Der Launcher zeigt die Punkte der Version, die er lädt.
 const NEUES = [
+  { version: '2.12.2', datum: '2026-12-27', titel: 'Trainerkämpfe zusammen', punkte: [
+    'Wer zuerst bei einem Trainer ist, wartet jetzt sichtbar auf den anderen. „Allein kämpfen“ geht jederzeit.',
+    'Eingestellt sind jetzt alle Trainer. Wolltest du nur Story-Kämpfe, stell es in der Lobby einmal neu ein.',
+    'Kämpft ihr doch allein, sagt dir die App meistens, warum.'] },
   { version: '2.12.1', datum: '2026-12-27', titel: 'Ton im gemeinsamen Trainerkampf', punkte: [
     'Im gemeinsamen Trainerkampf hört ihr jetzt beide Musik und Geräusche, jeder in seiner eigenen Lautstärke.'] },
   { version: '2.12.0', datum: '2026-12-27', titel: 'Pokédex mit Fangrechner', punkte: [

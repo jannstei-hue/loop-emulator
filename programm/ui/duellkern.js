@@ -24,6 +24,9 @@
       if (![1, 3, 1 | ZWEI_TRAINER, MIT_PARTNER].includes(flags) || new Set(t).size !== 4 || !t.every(q => s.zeiger(q) && s.u32(q) === 6) || !n1 || n1 >= NUMMERN || !!n2 !== (flags === MIT_PARTNER) || zwei && (!n3 || n3 >= NUMMERN) || s.u32(u + U.ergebnis) > 6) continue;
       if (!Z.mitglieder(s, t[0], 'gen4') || !Z.mitglieder(s, t[1], 'gen4') || zwei && !Z.mitglieder(s, t[3], 'gen4')) continue; const nr = zwei ? [n1, n3] : [n1], S = STORY.get(n1) || STORY.get(nr.at(-1)); return { auf: p, schritt, u, t, ziel: s.u32(e), nr, story: !!S, art: S?.art || 'trainer', key: S?.key || 't' + [...nr].sort((a, b) => a - b).join('.') }; } return null; }
 
+  // Fürs Protokoll, falls ein Trainerkampf läuft, den finde nicht erkennt: Was steht in der Aufgabenliste?
+  function befund(s, a) { const l = []; let p = s.u32(a + 0x10); for (let i = 0; i < 8 && s.zeiger(p); i++, p = s.u32(p)) { const e = s.u32(p + 0x0C), u = s.zeiger(e) ? s.u32(e + 0x10) : 0; l.push(s.zeiger(u) ? { schritt: s.u32(p + 8), art: s.u32(u), ergebnis: s.u32(u + U.ergebnis), nr: [0, 1, 2, 3].map(i => s.u32(u + U.nummer + i * 4)), teams: [0, 1, 2, 3].map(i => { const q = s.u32(u + U.team + i * 4); return s.zeiger(q) ? [s.u32(q), s.u32(q + 4), Z.mitglieder(s, q, 'gen4') ? 'gut' : 'unlesbar'].join('/') : '-'; }) } : { schritt: s.u32(p + 8) }); } return l; }
+
   // ---- Fremde Pokémon gehorchen ab einem gewissen Level nicht und bekommen mehr Erfahrung. Für den Kampf gehören sie deshalb dem Host, danach wieder ihrem Trainer.
   const ORD = ['ABCD','ABDC','ACBD','ACDB','ADBC','ADCB','BACD','BADC','BCAD','BCDA','BDAC','BDCA','CABD','CADB','CBAD','CBDA','CDAB','CDBA','DABC','DACB','DBAC','DBCA','DCAB','DCBA'];
   function schluessel(b) { const o = b.slice(); let k = b[6] | b[7] << 8; for (let i = 8; i < 136; i += 2) { k = (Math.imul(k, 0x41C64E6D) + 0x6073) >>> 0; o[i] ^= k >>> 16 & 255; o[i + 1] ^= k >>> 24; } return o; }
@@ -89,5 +92,5 @@
     for (const [j, i] of [[0, 0], [1, 2]]) { const m = platz(i); if (stand[j] && stand[j] !== WAHL_FERTIG && m?.hp) return wem(m); }
     if (!stand[0] || !stand[1]) return 'alle';
     const tot = new Set(aktiv.filter(m => m.eigen && !m.hp).map(wem).filter(w => reserve.some(pv => wem({ pv }) === w))); return tot.size === 1 ? [...tot][0] : 'alle'; } // Nur wer gerade eins verloren hat, wählt das nächste
-  G.DuellKern = { finde, roh, hex, ausHex, pvVon, lesen, besitzer, gehoert, spieler, auswahl, beutel, beutelGut, beutelFuer, nachruecken, gegner, gegnerGut, GEGEN, vereint, mischen, gemischt, trennen, geld, ergebnis, eintragen, ueberspringen, dran, setzen, U, K, L, MAX, NUMMERN, BEUTEL, SIEG, WAHL_FERTIG, WAHL_ITEM };
+  G.DuellKern = { befund, finde, roh, hex, ausHex, pvVon, lesen, besitzer, gehoert, spieler, auswahl, beutel, beutelGut, beutelFuer, nachruecken, gegner, gegnerGut, GEGEN, vereint, mischen, gemischt, trennen, geld, ergebnis, eintragen, ueberspringen, dran, setzen, U, K, L, MAX, NUMMERN, BEUTEL, SIEG, WAHL_FERTIG, WAHL_ITEM };
 })(typeof window === 'undefined' ? module.exports : window);
