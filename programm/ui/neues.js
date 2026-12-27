@@ -1,5 +1,6 @@
 // Was ist neu, neueste Version zuerst. Der Launcher zeigt die Punkte der Version, die er lädt.
 const NEUES = [
+  { version: '2.9.2', datum: '2026-12-27', titel: 'Leiseres Menü', punkte: ['Menümusik und Menütöne sind von Anfang an viel leiser.'] },
   { version: '2.9.1', datum: '2026-12-27', titel: 'Attacken-Hilfe', punkte: [
     'Attacken-Hilfe in Diamant, Perl und Platin: Im Kampf steht an jeder Attacke, wie gut sie gegen den Gegner wirkt.',
     'Sie rechnet mit den Typen aus dem laufenden Spiel, passt also auch beim Randomizer.',
