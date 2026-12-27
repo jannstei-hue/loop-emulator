@@ -19,7 +19,7 @@ addEventListener('drop', tu(async e => { e.preventDefault(); z = 0; document.bod
 
 // Nach der Spielwahl: alleine oder zusammen? Beide haben ihre eigenen Spielstände.
 function artWahl(g) { const d = $('#fenster'), n = l => { const k = l.filter(Boolean).length; return k ? `${k} von 6 Spielständen belegt.` : 'Noch kein Spielstand.'; }, karte = (t, u, v, f) => el('button', { onclick: f }, el('b', { textContent: t }), el('small', { textContent: u }), el('small', { textContent: v }));
-  d.className = ''; d.replaceChildren(kopfzeile(g.name, () => details(g, 'Spiel')), el('div', { className: 'seite' }, el('div', { className: 'artwahl' }, karte('Alleine', 'Du spielst für dich.', n(g.laeufe), () => details(g)), karte('Zusammen spielen', 'Online mit einem Freund. Mit eigenen Spielständen, getrennt von „Alleine“.', n(g.online), () => Online.lobby(g)))));
+  d.className = ''; d.replaceChildren(kopfzeile(g.name, () => details(g, 'Spiel')), el('div', { className: 'seite' }, el('div', { className: 'artwahl' }, karte('Alleine', 'Du spielst für dich.', n(g.laeufe), () => details(g)), karte('Zusammen spielen', 'Online mit bis zu drei Freunden. Mit eigenen Spielständen, getrennt von „Alleine“.', n(g.online), () => Online.lobby(g)))));
   const [ein, zu] = [d.querySelector('.kopf button'), el('button', { textContent: 'Schließen', onclick: () => d.close() })]; ein.textContent = 'Spiel verwalten'; ein.after(zu); d.onclose = () => { d.replaceChildren(); d.className = ''; laden(); }; if (!d.open) d.showModal(); d.scrollTop = 0; d.querySelector('.artwahl button').focus(); }
 function details(g, start = 'Spielstände') {
   const d = $('#fenster'), inhalt = el('div', { className: 'seite' }), speich = async neu => { Object.assign(g, neu); await box.aendern(g.id, neu); };

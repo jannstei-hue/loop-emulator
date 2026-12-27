@@ -1,11 +1,11 @@
 'use strict';
-// Online spielen: Der Host öffnet eine Lobby und bekommt einen 8-stelligen Code, der Freund gibt ihn ein.
-// Gedacht ist das für zwei, mit größerem PLAETZE gehen auch mehr.
+// Online spielen: Der Host öffnet eine Lobby und bekommt einen 8-stelligen Code, die Freunde geben ihn ein.
+// Bis zu vier spielen zusammen, siehe PLAETZE.
 // Sie treffen sich verschlüsselt über öffentliche MQTT-Server und bauen dann direkte Verbindungen auf (WebRTC).
 // Jeder Gast hängt nur am Host. Der Host führt die Spielerliste und reicht Nachrichten der Gäste an die anderen weiter.
 // Klappt die direkte nicht, laufen die wenigen Daten weiter verschlüsselt über den Treffpunkt.
 const crypto = require('crypto'), { EventEmitter } = require('events'), { Mqtt } = require('./mqtt');
-const VERSION = 3, PLAETZE = +process.env.MODULBOX_PLAETZE || 2, ZEICHEN = '23456789ABCDEFGHJKMNPQRSTUVWXYZ', MAX = 100000; // ohne 0/O, 1/I/L
+const VERSION = 3, PLAETZE = +process.env.MODULBOX_PLAETZE || 4, ZEICHEN = '23456789ABCDEFGHJKMNPQRSTUVWXYZ', MAX = 100000; // ohne 0/O, 1/I/L
 const SERVER = (process.env.MODULBOX_TREFFPUNKT || 'wss://broker.emqx.io:8084/mqtt,wss://broker.hivemq.com:8884/mqtt,wss://test.mosquitto.org:8081/mqtt').split(',');
 const neuerCode = () => Array.from({ length: 8 }, () => ZEICHEN[crypto.randomInt(ZEICHEN.length)]).join('');
 function codePruefen(c) { const s = String(c || '').toUpperCase().replace(/[\s-]/g, ''); if (s.length !== 8) throw new Error('Der Code hat 8 Zeichen.'); if ([...s].some(x => !ZEICHEN.includes(x))) throw new Error('Der Code stimmt nicht. 0, O, 1, I und L kommen darin nie vor.'); return s; }
@@ -60,7 +60,7 @@ class Netz extends EventEmitter { // Ereignisse: status(objekt), daten({ von, d 
   hallo() { this.funk({ t: 'hallo', v: VERSION, g: this.versuch, name: this.name, info: this.info }); }
   tick() {
     const j = Date.now(), z = this.st.zustand; if (this.mq.some(m => m.an)) { this.anSeit = j; if (z === 'offen' && this.st.hinweis) this.setz({ hinweis: '' }); } else if (j - this.anSeit > 12000 && z !== 'verbunden') this.setz({ hinweis: 'Keine Verbindung ins Internet. Ich versuche es weiter.' });
-    if (z === 'suche' || z === 'unterbrochen') { this.hallo(); if (z === 'suche' && j - this.beginn > 15000) this.setz({ hinweis: 'Unter diesem Code ist gerade keine Lobby offen. Stimmt er, und hostet dein Freund noch?' }); }
+    if (z === 'suche' || z === 'unterbrochen') { this.hallo(); if (z === 'suche' && j - this.beginn > 15000) this.setz({ hinweis: 'Unter diesem Code ist gerade keine Lobby offen. Stimmt er, und ist die Lobby noch offen?' }); }
     let anders = false; for (const s of this.str.values()) { if (s.da) { s.tick(j, this.host, this.puls); if (!s.da) { anders = true; if (!this.host) { this.versuch = zufall(4); this.setz({ zustand: 'unterbrochen' }); this.hallo(); } } } else if (this.host && j - s.zuletzt > this.puls * 60) { this.raus(s); anders = true; } }
     if (anders) this.verteilen();
   }

@@ -1,5 +1,11 @@
 // Was ist neu, neueste Version zuerst. Der Launcher zeigt die Punkte der Version, die er lädt.
 const NEUES = [
+  { version: '2.10.0', datum: '2026-12-27', titel: 'Zusammen spielen bis zu viert', punkte: [
+    'In eine Lobby passen jetzt bis zu vier Spieler. Alle brauchen dieselbe Version, alte Spielstände zu zweit laufen weiter.',
+    'Soul Link verbindet immer von selbst. Verpasst einer seinen Fang, ist der Ort für alle zu und die Pokémon von dort müssen weg.',
+    'Im Spielmenü steht jedes verbundene Pokémon in der Farbe des Spielers.',
+    'Beim Zusammenspielen wird ein neues Tempo angefragt und gilt erst, wenn alle annehmen: V oder R3 fragt an und nimmt an, F oder RT lehnt ab.',
+    'Neue Menümusik: ein längeres 8-Bit-Stück mit mehreren Teilen.'] },
   { version: '2.9.7', datum: '2026-12-27', titel: 'Startseite', punkte: [
     'Deine Figur auf der Startseite läuft jetzt hinter den Bäumen vorbei.'] },
   { version: '2.9.6', datum: '2026-12-27', titel: 'Automatische Sicherungen', punkte: [

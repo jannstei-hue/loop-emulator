@@ -10,9 +10,9 @@
     Challenge: [
       { h: 'Darauf achtet die App' },
       an('nuzlocke', 'Nuzlocke', 'Besiegte Pokémon gelten als tot. Bei allen DS-Editionen erkennt die App das selbst, sonst trägst du es ein.'),
-      an('soullink', 'Soul Link', 'Ihr spielt zu zweit. Was ihr am selben Ort fangt, ist verbunden: Stirbt eins, stirbt auch das andere.'),
+      an('soullink', 'Soul Link', 'Ihr spielt zu zweit, zu dritt oder zu viert. Was ihr am selben Ort fangt, ist verbunden: Stirbt eins, sterben alle davon.'),
       w('totArt', 'Tote Pokémon', 'Nach dem Kampf, ganz von selbst. Vorher wird gesichert. Beim Löschen verschwindet auch das Item, das sie tragen, im Friedhof kannst du sie zurückholen.', TOT, 'loeschen', { wenn: x => x.nuzlocke || x.soullink }),
-      an('abBaelle', 'Tode zählen erst ab den ersten Pokébällen', 'Vorher kannst du dein Team ja nicht ersetzen. Beim Soul Link gilt es, sobald ihr beide welche habt.', true, { wenn: x => x.nuzlocke || x.soullink }),
+      an('abBaelle', 'Tode zählen erst ab den ersten Pokébällen', 'Vorher kannst du dein Team ja nicht ersetzen. Beim Soul Link gilt es, sobald jeder von euch welche hat.', true, { wenn: x => x.nuzlocke || x.soullink }),
       an('einFang', 'Ein Fang pro Ort', 'Bei Diamant und Perl mit Nuzlocke geht das von selbst: Nur das erste wilde Pokémon eines Ortes lässt sich fangen, danach hast du dort im Kampf keine Bälle. Sonst trägst du es in einer Liste ein.'),
       an('cap', 'Level-Limit bis zur nächsten Arena', 'Die Limits kannst du unten ändern.'),
       an('keineSlots', 'Speicherslots sperren', 'Kein Zurückladen, nur normal im Spiel speichern.'),
@@ -89,7 +89,7 @@
     { id: 'nuzlocke', name: 'Nuzlocke', text: 'Besiegt heißt tot, ein Fang pro Ort, Level-Limit.', werte: N },
     { id: 'randomizer', name: 'Randomizer', text: 'Pokémon, Trainer und Items sind gemischt.', werte: R },
     { id: 'nuzrand', name: 'Nuzlocke Randomizer', text: 'Nuzlocke in einer gemischten Welt.', werte: { ...NR, ...N } },
-    { id: 'soullink', name: 'Soul Link', text: 'Zu zweit. Eure Fänge sind verbunden.', werte: S },
+    { id: 'soullink', name: 'Soul Link', text: 'Zu zweit bis zu viert. Eure Fänge sind verbunden.', werte: S },
     { id: 'soulrand', name: 'Soul Link Randomizer', text: 'Soul Link in einer gemischten Welt.', werte: { ...R, ...S } },
     { id: 'nuzsoulrand', name: 'Nuzlocke Randomizer Soul Link', text: 'Alles zusammen, für Profis.', werte: { ...NR, ...N, ...S } },
     { id: 'eigen', name: 'Selbst gebaut', text: 'Alles aus, du schaltest an, was du willst.', werte: {} }];

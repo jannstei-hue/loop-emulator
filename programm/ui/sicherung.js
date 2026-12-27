@@ -1,6 +1,6 @@
 // Legt beim Spielen alle 5 Minuten und beim Verlassen von selbst eine Sicherung an, siehe lib/sicherung.js. Der Spielstand des Spiels wird dabei nie überschrieben.
 // Hast du seit dem letzten Speichern weitergespielt, bietet die App die neueste beim nächsten Start an. Ohne strenge Regeln stehen auch die älteren im Menü.
-const Sicherung = { ALLE: 300, KURZ: 60, seit: 0, gespielt: 0, wechsel: -1e9, laedt: false, schreibt: null, wahl: null, zuletzt: 0,
+const Sicherung = { ALLE: 300, KURZ: 60, seit: 0, gespielt: 0, wechsel: -1e9, laedt: false, schreibt: null, wahl: null, zuletzt: 0, stand: null, absturz: false, // stand: Von wann ist das, womit es losgeht?
   // GB, SNES und andere schreiben ständig in ihren Speicher, dort heißt eine Änderung nicht, dass gespeichert wurde
   gespeichert() { if (['nds', 'gba'].includes(g.sys)) this.wechsel = this.gespielt; },
   geht() { return laeuft && !this.laedt && !this.schreibt && !C()?.verloren && !Seelen.laeuft && !(Fang.leihe && !Fang.k) && // Nach einem Kampf mit gesperrten Bällen erst, wenn sie wieder im Beutel sind
@@ -14,7 +14,7 @@ const Sicherung = { ALLE: 300, KURZ: 60, seit: 0, gespielt: 0, wechsel: -1e9, la
   async beenden() { if (!laeuft) return; if (this.schreibt) await this.schreibt.catch(() => {}); if (!this.laedt && this.gespielt >= this.KURZ && this.geht()) await this.anlegen(); await box.autoOffen(id, false); },
   uhr: z => { const d = new Date(z), h = new Date(), t = d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + ' Uhr'; return d.toDateString() === h.toDateString() ? 'heute, ' + t : d.toLocaleDateString('de-DE', { day: 'numeric', month: 'long' }) + ', ' + t; },
   // Vor dem Start: Gibt es etwas Neueres als den Spielstand?
-  async anbieten() { try { const l = await box.autoListe(id); if (l.neuer && !g.challenge?.verloren && await this.fragen(l)) this.wahl = await box.autoLesen(id, l.liste[0].zeit); } catch (e) { console.error(e); melde(`${e.message} Es geht mit deinem Spielstand weiter.`, true); } await box.autoOffen(id, true).catch(e => console.error(e)); return this.wahl; },
+  async anbieten() { try { const l = await box.autoListe(id); this.stand = l.sav; this.absturz = l.offen; if (l.neuer && !g.challenge?.verloren && await this.fragen(l)) { this.wahl = await box.autoLesen(id, l.liste[0].zeit); this.stand = l.liste[0].zeit; } } catch (e) { console.error(e); melde(`${e.message} Es geht mit deinem Spielstand weiter.`, true); } await box.autoOffen(id, true).catch(e => console.error(e)); return this.wahl; },
   fragen(l) { const s = l.liste[0]; return new Promise(r => { const zu = ja => () => { d.returnValue = ja ? 'ja' : 'nein'; d.close(); }, d = el('dialog', { id: 'frage', className: 'sicherung' }, el('h2', { textContent: 'Dort weiterspielen, wo du warst?' }), s.bild && el('img', { src: s.bild, alt: '' }),
       el('p', { textContent: `Automatische Sicherung von ${this.uhr(s.zeit)}. ${l.sav ? `Der Spielstand im Spiel ist älter, von ${this.uhr(l.sav)}.` : 'Im Spiel hast du noch nicht gespeichert.'}` }),
       el('div', { className: 'reihe' }, el('button', { textContent: l.sav ? 'Alten Spielstand laden' : 'Von vorn', onclick: zu(false) }), el('button', { className: 'haupt', textContent: 'Weiterspielen', autofocus: true, onclick: zu(true) })));

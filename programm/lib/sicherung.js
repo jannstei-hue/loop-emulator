@@ -16,7 +16,7 @@ module.exports = (h, { ordner, spiel, lauf, savPfad }) => {
   const alleWeg = l => { for (const s of von(l)) weg(s); fs.rmSync(offenPfad(l), { force: true }); };
   // Beim Batteriespeicher von Game Boy und Konsolen schreibt das Spiel ständig, dort sagt die Zeit der Datei nichts. Dann zählt, ob die App zuletzt richtig beendet wurde.
   h('autoListe', id => { const l = lauf(id), p = savPfad(id), sav = fs.existsSync(p) ? Math.round(fs.statSync(p).mtimeMs) : 0, liste = sichtbar(id).map(s => ({ zeit: s.zeit, kern: s.kern, bild: fs.existsSync(bildVon(s.pfad)) ? 'data:image/jpeg;base64,' + fs.readFileSync(bildVon(s.pfad)).toString('base64') : '' }));
-    const absturz = fs.existsSync(offenPfad(l)) && !['nds', 'gba'].includes(spiel(id).sys); return { streng: streng(id), liste, sav, neuer: !!liste.length && (liste[0].zeit > sav || absturz) }; });
+    const absturz = fs.existsSync(offenPfad(l)) && !['nds', 'gba'].includes(spiel(id).sys); return { streng: streng(id), liste, sav, offen: fs.existsSync(offenPfad(l)), neuer: !!liste.length && (liste[0].zeit > sav || absturz) }; });
   h('autoOffen', (id, an) => { const p = offenPfad(lauf(id)); if (an) fs.writeFileSync(p, ''); else fs.rmSync(p, { force: true }); });
   h('autoSchreiben', async (id, kern, state, sav, bild) => {
     const l = lauf(id); if (!/^[a-z0-9_]+$/.test(kern) || !state?.length || verloren(l)) return false; const k = Buffer.alloc(4); k.writeUInt32LE(sav?.length || 0);

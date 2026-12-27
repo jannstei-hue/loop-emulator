@@ -1,0 +1,9 @@
+/* Das Fenster des versteckten Testmodus */
+body.testmenue { overflow-y: auto; height: auto; min-height: 100vh; padding: 16px 18px 28px; box-sizing: border-box; }
+.testmenue header { display: grid; gap: 6px; } .testmenue h1 { margin: 0; font-size: 24px; } .testmenue p { margin: 0; }
+.testmenue nav { position: sticky; top: 0; z-index: 2; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 10px 0; background: #071a21; }
+.testmenue nav button { display: grid; gap: 2px; padding: 8px 6px; text-align: left; } .testmenue nav small { font-size: 12px; line-height: 1.2; }
+.testmenue section { display: grid; gap: 8px; padding: 14px 0; border-top: 1px solid #ffffff1f; } .testmenue h3 { margin: 0; font-size: 16px; }
+.testmenue .reihe { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; } .testmenue select { width: 100%; min-width: 0; }
+.testmenue .seiten { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 8px; align-items: center; } .testmenue .seiten .reihe { grid-column: 2 / -1; }
+.testmenue button[aria-pressed=true] { outline: 2px solid #ffd21f; outline-offset: -2px; } .testmenue button:disabled { opacity: .4; }

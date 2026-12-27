@@ -60,6 +60,8 @@ function umziehen() {
     delete g.challenge;
   }
   const genutzt = new Set(db.spiele.flatMap(alleLaeufe).map(l => l.link)); for (const id in db.links) if (!genutzt.has(id)) delete db.links[id];
+  // Bis 2.9 gab es nur einen Mitspieler, fern war seine Kennung. Jetzt steht dort zu jeder Seite eine.
+  for (const k of Object.values(db.links)) if (typeof k.fern === 'string') { const eigene = eigeneSeiten(k.id), s = ['A', 'B'].find(x => !eigene.includes(x)); if (s) k.fern = { [s]: k.fern }; else delete k.fern; }
 }
 async function importieren(pfade) {
   const erg = { neu: 0, meldungen: [] };
@@ -82,7 +84,7 @@ h('spiel', id => { const g = spiel(id), l = lauf(id); return { ...g, lauf: l, zu
 let wuerfelt = false;
 h('laufNeu', async (gid, n, e) => {
   const g = spiel(gid), [reihe, i] = platz(g, n); if (reihe[i]) throw new Error('Dieser Platz ist schon belegt.'); if (wuerfelt) throw new Error('Es wird gerade schon ein Spielstand erstellt.');
-  if (e.link && (!db.links[e.link] || !['A', 'B'].includes(e.seite))) throw new Error('Diese Soul-Link-Verbindung gibt es nicht mehr.');
+  if (e.link && (!db.links[e.link] || !SEITEN.includes(e.seite))) throw new Error('Diese Soul-Link-Verbindung gibt es nicht mehr.');
   if (e.link && linkFrei(e.link) !== e.seite) throw new Error('In dieser Soul-Link-Verbindung ist kein Platz mehr frei.');
   const l = { datei: crypto.randomBytes(8).toString('hex'), name: String(e.name || '').slice(0, 60) || 'Spielstand ' + (i + 1), vorlage: String(e.vorlage || ''), werte: e.werte || null, basis: e.basis || null, challenge: e.challenge || null, rand: null, link: e.link || null, seite: e.link ? e.seite : null, gem: gemOk(e.gem) ? { id: e.gem, fertig: [], fern: [] } : null, zeit: 0, neu: Date.now() };
   if (e.auftrag) { if (!g.gen) throw new Error('Der Randomizer geht nur bei Pokémon-Spielen der Generationen 1 bis 5.');
@@ -102,10 +104,10 @@ h('laufKopieren', async (id, n) => {
   const g = spiel(id), l = lauf(id), [reihe, i] = platz(g, n); if (reihe[i]) throw new Error('Dieser Platz ist schon belegt.');
   const neu = { ...structuredClone(l), gem: null, datei: crypto.randomBytes(8).toString('hex'), neu: Date.now() }, paare = [['saves', '.sav'], ['bilder', '-cover.png'], ...[1, 2, 3, 4, 5].flatMap(s => [['states', `-${s}.state`], ['states', `-${s}.jpg`]]), ...(l.rand ? [['roms', '.' + g.ext]] : [])];
   for (const [o, e] of paare) { const p = path.join(D(o), l.datei + e); if (fs.existsSync(p)) await fsp.copyFile(p, path.join(D(o), neu.datei + e)); }
-  if (l.link && db.links[l.link]) { const k = structuredClone(db.links[l.link]), a = l.seite === 'A' ? 'B' : 'A', lokal = db.spiele.flatMap(alleLaeufe).some(x => x !== l && x.link === l.link); k.id = neu.link = crypto.randomBytes(8).toString('hex'); if (lokal) { k.spieler[a] = { name: '', spielName: '', faenge: [], team: [] }; delete k.fern; } db.links[k.id] = k; }
+  if (l.link && db.links[l.link]) { const k = structuredClone(db.links[l.link]), fremd = eigeneSeiten(l.link).filter(s => s !== l.seite); k.id = neu.link = crypto.randomBytes(8).toString('hex'); for (const s of fremd) k.spieler[s] = leereSeite(); db.links[k.id] = k; }
   if (reihe[i]) throw new Error('Dieser Platz ist schon belegt.'); reihe[i] = neu; sichern(); return `${g.id}:${n}`;
 });
-// ---- Gemeinsamer Spielstand: Beide PCs haben ihre Hälfte unter derselben Kennung. fertig sind die Story-Szenen, die man selbst hinter sich hat, fern die des Freundes.
+// ---- Gemeinsamer Spielstand: Jeder PC hat seinen Teil unter derselben Kennung. fertig sind die Story-Szenen, die man selbst hinter sich hat, fern die, die mindestens ein Freund hinter sich hat.
 const gemOk = v => typeof v === 'string' && /^[0-9a-f]{16}$/.test(v);
 h('gemAnlegen', (id, gem) => { const g = spiel(id), l = lauf(id); if (!g.online.includes(l)) throw new Error('Das geht nur bei Spielständen für „Zusammen spielen“.'); if (gem === undefined ? !l.gem : gemOk(gem) && l.gem?.id !== gem) { l.gem = { id: gem || crypto.randomBytes(8).toString('hex'), fertig: [], fern: [] }; sichern(); } return l.gem; });
 h('figurBild', (id, frau) => { const g = spiel(id); return Bilder.figur(romPfad(g), g.profil, frau); });
@@ -114,16 +116,22 @@ h('trainerKlassen', id => { const g = spiel(id); return Orte.klassen(romPfad(g),
 h('monBild', (id, art, frau, schiller) => { const g = spiel(id); return Bilder.mon(romPfad(g), g.profil, art, frau, schiller); });
 h('wachstum', id => { const g = spiel(id), l = lauf(id); return Bilder.wachstum(laufRom(g, l), g.profil); });
 // ---- Soul Link: Jede Seite gehört genau einem Durchlauf oder einem Mitspieler von außen
-const linkFrei = id => { const k = db.links[id]; if (!k) return null; const eigene = db.spiele.flatMap(alleLaeufe).filter(l => l.link === id).map(l => l.seite); return ['A', 'B'].find(s => !eigene.includes(s) && !k.spieler[s].name && !k.spieler[s].faenge.length) || null; };
-h('linkNeu', () => { const id = crypto.randomBytes(8).toString('hex'), leer = () => ({ name: '', spielName: '', faenge: [], team: [] }); db.links[id] = { id, spieler: { A: leer(), B: leer() } }; sichern(); return id; });
+const SEITEN = ['A', 'B', 'C', 'D'], leereSeite = () => ({ name: '', spielName: '', faenge: [], team: [] });
+function eigeneSeiten(id) { return db.spiele.flatMap(alleLaeufe).filter(l => l.link === id).map(l => l.seite); }
+const linkFrei = id => { const k = db.links[id]; if (!k) return null; const eigene = eigeneSeiten(id); return SEITEN.find(s => !eigene.includes(s) && !k.fern?.[s] && !k.spieler[s]?.name && !k.spieler[s]?.faenge.length) || null; };
+h('linkNeu', () => { const id = crypto.randomBytes(8).toString('hex'); db.links[id] = { id, spieler: { A: leereSeite(), B: leereSeite() } }; sichern(); return id; });
 // Schaltet Soul Link für einen Spielstand ein, der ohne angelegt wurde
-h('linkAn', (id, spieler) => { const g = spiel(id), l = lauf(id); if (!l.link || !db.links[l.link]) { const k = crypto.randomBytes(8).toString('hex'), leer = () => ({ name: '', spielName: '', faenge: [], team: [] }); db.links[k] = { id: k, spieler: { A: { ...leer(), name: String(spieler || '').slice(0, 30), spielName: g.name }, B: leer() } }; l.link = k; l.seite = 'A'; sichern(); } return { link: l.link, seite: l.seite }; });
+h('linkAn', (id, spieler) => { const g = spiel(id), l = lauf(id); if (!l.link || !db.links[l.link]) { const k = crypto.randomBytes(8).toString('hex'); db.links[k] = { id: k, spieler: { A: { ...leereSeite(), name: String(spieler || '').slice(0, 30), spielName: g.name }, B: leereSeite() } }; l.link = k; l.seite = 'A'; sichern(); } return { link: l.link, seite: l.seite }; });
 h('linkLesen', id => db.links[id] || null);
-h('linkSeite', (id, s, d) => { const k = db.links[id]; if (!k || !['A', 'B'].includes(s) || !d || !Array.isArray(d.faenge)) throw new Error('Diese Soul-Link-Verbindung gibt es nicht mehr.'); k.spieler[s] = { name: String(d.name || ''), spielName: String(d.spielName || ''), faenge: d.faenge, team: Array.isArray(d.team) ? d.team : [], loescht: !!d.loescht, ohneBaelle: !!d.ohneBaelle }; sichern(); return k; });
-// Online: Der Mitspieler füllt die Seite, die auf diesem PC niemand spielt. fern merkt sich, zu welchem Spielstand beim Freund sie gehört.
-h('linkFern', (id, fern, d, trotzdem) => { const k = db.links[id]; if (!k || typeof fern !== 'string' || !d || !Array.isArray(d.faenge)) return { stand: 'weg' };
-  const eigene = db.spiele.flatMap(alleLaeufe).filter(l => l.link === id).map(l => l.seite), s = ['A', 'B'].find(x => !eigene.includes(x)); if (!s) return { stand: 'lokal' }; if (k.fern && k.fern !== fern && !trotzdem) return { stand: 'anders' };
-  k.fern = fern; k.spieler[s] = { name: d.name, spielName: d.spielName, faenge: d.faenge, team: d.team, loescht: !!d.loescht, ohneBaelle: !!d.ohneBaelle }; sichern(); return { stand: 'an' }; });
+h('linkSeite', (id, s, d) => { const k = db.links[id]; if (!k || !SEITEN.includes(s) || !d || !Array.isArray(d.faenge)) throw new Error('Diese Soul-Link-Verbindung gibt es nicht mehr.'); k.spieler[s] = { name: String(d.name || ''), spielName: String(d.spielName || ''), faenge: d.faenge, team: Array.isArray(d.team) ? d.team : [], loescht: !!d.loescht, ohneBaelle: !!d.ohneBaelle }; sichern(); return k; });
+// Online: Jeder Mitspieler füllt eine eigene Seite, die auf diesem PC niemand spielt. fern merkt sich, zu welchem Spielstand beim Freund sie gehört.
+// Nachfragen soll es nie geben: Hat jemand einen neuen Spielstand, ersetzt er seinen alten. Sind alle Plätze vergeben, weicht einer, der nicht da ist.
+// Verloren geht dabei nichts, denn jeder schickt seine Seite immer komplett. da: Kennungen der Spielstände, die gerade verbunden sind.
+h('linkFern', (id, fern, d, da) => { const k = db.links[id]; if (!k || typeof fern !== 'string' || !fern || fern === id || !d || !Array.isArray(d.faenge)) return { stand: 'weg' };
+  const eigene = eigeneSeiten(id), F = k.fern ||= {}, weg = Object.keys(F).filter(x => !eigene.includes(x) && !(da || []).includes(F[x])), s = SEITEN.find(x => F[x] === fern && !eigene.includes(x)) || weg.find(x => k.spieler[x]?.name === d.name) || linkFrei(id) || weg.at(-1); if (!s) return { stand: 'voll' };
+  const neu = F[s] !== fern; F[s] = fern; k.spieler[s] = { name: d.name, spielName: d.spielName, faenge: d.faenge, team: d.team, loescht: !!d.loescht, ohneBaelle: !!d.ohneBaelle }; sichern(); return { stand: 'an', seite: s, neu }; });
+// Nimmt einen Mitspieler aus der Verbindung, der nicht mehr dabei ist
+h('linkLos', (id, s) => { const k = db.links[id]; if (!k?.fern?.[s] || eigeneSeiten(id).includes(s)) return false; delete k.fern[s]; k.spieler[s] = leereSeite(); sichern(); return true; });
 h('links', () => Object.values(db.links).map(k => ({ ...k, frei: linkFrei(k.id) })).filter(k => k.frei && db.spiele.some(g => g.laeufe.some(l => l?.link === k.id))));
 // ---- Eigene Voreinstellungen
 h('vorlagen', () => db.vorlagen);
@@ -154,7 +162,7 @@ h('stateSchreiben', (id, s, b, bild) => { schreib(statePfad(id, s), Buffer.from(
 // Nach einer verlorenen Nuzlocke: derselbe Spielstand mit denselben Regeln noch einmal von vorn. Der alte bleibt als Sicherung liegen.
 h('vonVorn', async (id, challenge) => { const l = lauf(id), p = savPfad(id); Ruhm.eintragen(db, spiel(id), l); if (fs.existsSync(p)) { fs.copyFileSync(p, path.join(D('backups'), `vor-neuanfang-${l.datei}-${Date.now()}.sav`)); fs.writeFileSync(path.join(D('backups'), `vor-neuanfang-${l.datei}-${Date.now()}.json`), JSON.stringify(l.challenge)); await shell.trashItem(p).catch(() => fs.unlinkSync(p)); if (fs.existsSync(p)) fs.unlinkSync(p); }
   for (const s of [1, 2, 3, 4, 5]) for (const e of ['state', 'jpg']) { const q = path.join(D('states'), `${l.datei}-${s}.${e}`); if (fs.existsSync(q)) await shell.trashItem(q).catch(() => fs.unlinkSync(q)); }
-  Auto.alleWeg(l); l.challenge = challenge; l.zeit = 0; if (l.gem) Object.assign(l.gem, { fertig: [], fern: [] }); const k = db.links[l.link]; if (k?.spieler[l.seite]) Object.assign(k.spieler[l.seite], { faenge: [], team: [] }); sichern(); });
+  Auto.alleWeg(l); l.challenge = challenge; l.zeit = 0; if (l.gem) Object.assign(l.gem, { fertig: [], fern: [] }); const k = db.links[l.link]; for (const s of k ? [l.seite, ...Object.keys(k.fern || {})] : []) if (k.spieler[s]) Object.assign(k.spieler[s], { faenge: [], team: [] }); sichern(); });
 h('stateLesen', (id, s) => fs.readFileSync(statePfad(id, s)));
 h('cover', (id, b) => { if (typeof b === 'string' && b.startsWith('data:image/png;base64,') && b.length < 2e6) for (const d of new Set([spiel(id).id, lauf(id).datei])) schreib(bildPfad(d, 'cover'), Buffer.from(b.slice(22), 'base64')); });
 // ---- Ruhmeshalle und Erfolge, siehe lib/ruhm.js und ui/erfolge.js
@@ -174,10 +182,13 @@ h('vollbild', an => { win.setFullScreen(typeof an === 'boolean' ? an : !win.isFu
 h('beenden', () => app.quit());
 h('version', () => require('./package.json').version);
 // Dieselbe EXE ohne --spiel ist der Launcher. Er sucht beim Start nach Updates.
-h('launcher', () => { app.relaunch({ args: process.argv.slice(1).filter(a => !/^--(spiel|zeichen)=/.test(a)) }); app.quit(); });
+h('launcher', () => { if (test) throw new Error('Im Testmodus gibt es keine Updates. Schließ ihn dafür.'); app.relaunch({ args: process.argv.slice(1).filter(a => !/^--(spiel|zeichen)=/.test(a)) }); app.quit(); });
 h('einst', () => db.einstellungen || {});
 h('einstSetzen', e => { if (e && typeof e === 'object') { db.einstellungen = e; sichern(); } });
-const online = require('./lib/online')(h, () => win);
+const Test = require('./lib/testmodus'), testet = !!Test.stand(DIR), online = require('./lib/online')(h, () => win, testet && Test);
+// Versteckter Testmodus, siehe lib/testmodus.js. Er läuft als eigenes Programm mit eigenem Datenordner.
+const testFenster = () => { const f = new BrowserWindow({ width: 460, height: 860, minWidth: 380, minHeight: 400, backgroundColor: '#071a21', title: 'Testmenü', icon: path.join(__dirname, 'ui', process.platform === 'win32' ? 'icon.ico' : 'icon.png'), webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true, spellcheck: false, nodeIntegration: false, backgroundThrottling: false } }); f.webContents.setWindowOpenHandler(() => ({ action: 'deny' })); f.webContents.on('will-navigate', e => e.preventDefault()); f.loadURL('app://modulbox/ui/testmenue.html'); return f; };
+const test = testet ? Test.betreiben(h, { dir: DIR, netz: online.netz, fenster: () => win, oeffnen: testFenster, neustart: () => { app.relaunch(); app.exit(0); }, version: require('./package.json').version }) : void Test.anmelden(h, { dir: DIR, db: () => db, spiel, lauf });
 
 protocol.registerSchemesAsPrivileged([{ scheme: 'app', privileges: { standard: true, secure: true, supportFetchAPI: true, stream: true } }]);
 const MIME = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', json: 'application/json', wasm: 'application/wasm', woff2: 'font/woff2', svg: 'image/svg+xml', png: 'image/png' };
@@ -202,8 +213,8 @@ else {
     win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
     win.webContents.on('will-navigate', (e, url) => { if (!url.startsWith('app://modulbox/')) e.preventDefault(); });
     let fertig = false; win.on('close', e => { if (wuerfelt) { e.preventDefault(); return; } if (fertig || !win.webContents.getURL().includes('spielen.html')) return; e.preventDefault(); fertig = true; const zu = () => { if (win && !win.isDestroyed()) win.destroy(); }; ipcMain.once('gesichert', zu); win.webContents.send('schliessen'); setTimeout(zu, 4000); });
-    win.on('closed', () => { win = null; online.ende(); });
-    win.loadURL('app://modulbox/ui/index.html');
+    win.on('closed', () => { win = null; test?.ende(); online.ende(); });
+    win.loadURL('app://modulbox/ui/' + (test ? 'spielen.html?id=' + test.id : 'index.html')); if (test) win.webContents.once('did-finish-load', () => { test.tafelAuf(); test.los().catch(e => console.error('Testmodus:', e)); });
   });
   app.on('before-quit', () => online.ende()); app.on('window-all-closed', () => app.quit());
 }
