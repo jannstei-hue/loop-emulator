@@ -1,12 +1,13 @@
 {
  "format": 1,
- "version": "2.9.3",
+ "version": "2.9.4",
  "datum": "2026-12-27",
- "commit": "bc1516c0993a64abe45f9168b94a0b8b5c2de56f",
+ "commit": "2e3446267ec70ff6a1f0bffe86bd45085c3d203b",
  "neu": [
-  "Lauf-Rückblick: Spielzeit, Orden, Fänge und Tode. In Diamant und Perl steht dort auch, wer wen besiegt hat.",
-  "Beim Zusammenspielen siehst du rechts oben das Team deines Freundes mit Lebenspunkten.",
-  "Verlorene Nuzlocken werden gelöscht, sobald du sie verlässt. Eine Sicherung bleibt unter Daten/backups."
+  "Neues Hauptmenü mit einer Pixel-Landschaft, die sich mit der Tageszeit ändert. Die Jahreszeit stellst du unter Einstellungen, Grafik ein.",
+  "Die Startseite zeigt, was du zuletzt gespielt hast. Weiterspielen geht mit einem Klick.",
+  "„Spiele“ heißt jetzt „ROMs“, dazu gibt es eigene Seiten für Spielstände, Neues und Hilfe.",
+  "Dein Freund trägt jetzt Grün statt Rot, damit du ihn vom Rivalen im Spiel unterscheiden kannst."
  ],
  "dateien": {
   "lib/bilder.js": {
@@ -38,11 +39,11 @@
    "g": 3374
   },
   "main.js": {
-   "h": "7bbf61be9bcbab5918993cdd40234f6e206b6cc1c6ca93a51d23230098b4602f",
-   "g": 27773
+   "h": "877bab441749e01ec370e051c55d477d4dd32ee7c898ecbd93f72ac9b927ba32",
+   "g": 27820
   },
   "package.json": {
-   "h": "6d5650e4d77888185c83b3ba1b99dab7f2489191f29a99a083ee17a3ed75b843",
+   "h": "670a32181484ed9370173aa3d79604515d9b01a983b49ce92b57123e03d02c2d",
    "g": 181
   },
   "preload-netz.js": {
@@ -738,16 +739,16 @@
    "g": 10077
   },
   "ui/eingabe.js": {
-   "h": "c171d72d45bfadfcec734db59920e63c1097a6f1cbf12edad90e42b7d67f08ab",
-   "g": 19340
+   "h": "be7a4fab4702df2b2c3862d242bfcce6cb7ef9af92201602a8e97e59a818fccd",
+   "g": 19732
   },
   "ui/fangregel.js": {
    "h": "12d420eaedf08929e75a7471b40962897b27b547ff3bfb3359ab25a89386b8e7",
    "g": 13196
   },
   "ui/figuren.js": {
-   "h": "57904107650152db6bc737ec9ca171cb2ed7c414633f7121ce5d686ebd1ee69a",
-   "g": 2579
+   "h": "8d087c52d89674a375a3a7d2d7d30b4512cbceb9d72df91f303fc55f22ad20e4",
+   "g": 4816
   },
   "ui/freund.js": {
    "h": "b18d7cd97185a4579e08ead8eaceed4d7dcd408f32e9e6411c9029738ec28a73",
@@ -769,13 +770,49 @@
    "h": "7e8bb19381cc07e0d2dfb932e90313f1b393169d469d3ab419a217ccc10ebb77",
    "g": 20324
   },
+  "ui/g/k-gold.png": {
+   "h": "b4c0b4ec534dcd11779df08bb3d2308241d9bf3358c71ca32a1f6c644e2d5669",
+   "g": 5947
+  },
+  "ui/g/k-petrol.png": {
+   "h": "ba566d471d119048c3ad630b2ac5c5470f5c5a03178445ee9db705d1a24efc9d",
+   "g": 5951
+  },
+  "ui/g/k-petrol2.png": {
+   "h": "338e4ddd104e3fe13541b39111f4bb417aaf3453842fc13096cccce707173ba7",
+   "g": 5958
+  },
+  "ui/g/k-rot.png": {
+   "h": "2a19e4b8bd1797a1e56f1214e1bff7daea8ce91a04387f7a154833620bac1c3b",
+   "g": 5951
+  },
+  "ui/g/k-rot2.png": {
+   "h": "099f7c8ff5f938b1af9974d6d74884628282514735a3eba59415e67f8e6389e5",
+   "g": 5949
+  },
+  "ui/g/r-frei.png": {
+   "h": "89b569c97c0886a4a2c87e7bc41a43d0f76ee7f13922d1369a3f35c62d62bc87",
+   "g": 5923
+  },
+  "ui/g/r-gold.png": {
+   "h": "a36a852c4de6bcfb9d1d92a561c576efe991cf25bfc25633479e3e4012e213b8",
+   "g": 5948
+  },
+  "ui/g/r-karte.png": {
+   "h": "72131b429886574d9e29c6a3e859fa567b14115a818ca90eacdbdec5a46faaa2",
+   "g": 5945
+  },
+  "ui/g/r-tafel.png": {
+   "h": "f0cb53c01e40daf574bba26bdd524622029d5d65e276a11ca331f7f72f5479c3",
+   "g": 5943
+  },
   "ui/gemein.js": {
-   "h": "000d783b47e7a20a436efd9d3f1d7e40df05c2f745742aedea43aaf307670d4e",
-   "g": 3391
+   "h": "86f42ddaa2c6e98f95f09296cc80751f531187de2958d296cc960e7ef26db29c",
+   "g": 3977
   },
   "ui/gemeinsam.js": {
-   "h": "95f047562a70aa2b94ac41710ee211809f49c4d676385ed3a51c45c28a23ffdb",
-   "g": 9611
+   "h": "c4af7a0540444325d670fc3910780ee7e882de03e00621a0929d5619208b003a",
+   "g": 9609
   },
   "ui/icon.ico": {
    "h": "3a667e8cd3e128aff0039437dc7d3dd6ffd9b3525a1a85b5cbc0e395ffe16d7f",
@@ -786,12 +823,12 @@
    "g": 7060
   },
   "ui/index.html": {
-   "h": "d4230bb8845df0dddaf564696cbca5c641298b70909c53044b360fb8bb1f2ed7",
-   "g": 1691
+   "h": "b0711650bb80f71dba5680d9d64399c9145c7fe75c273fa52d54fcf7696ad1b1",
+   "g": 2142
   },
   "ui/index.js": {
-   "h": "6561f685d92559d1ad427436ccf6087eee296e2fa070c6a208079aa6b4ebcf0e",
-   "g": 12243
+   "h": "10dcc804878256994564a7d3d975fed3d62f019bd74a2e73624031aef7f1b634",
+   "g": 11727
   },
   "ui/klang.js": {
    "h": "f0c586a86a5cef088f0d04f8c431724978237115d4caa779fc6ffcc75dddaf97",
@@ -800,6 +837,10 @@
   "ui/laeufe.js": {
    "h": "cdab4c25010e0eb32fa547d093bb5013c227db5b589b99fb9ca3926ab079e63e",
    "g": 19284
+  },
+  "ui/landschaft.js": {
+   "h": "1bfe5a72589fa5a6aaa9be15f247b45e527c03b342d68c0d574e303335b32796",
+   "g": 22420
   },
   "ui/namen.js": {
    "h": "ce2fdbfee64f9dc6354fd8778dc3b1ca332e4feed5d93b2b7cf6200987edf4b5",
@@ -814,16 +855,20 @@
    "g": 2835
   },
   "ui/neues.js": {
-   "h": "2cbcc6de11bd26da6bb578319834ad9bd703610c3c24f9b71e925dc02e576545",
-   "g": 1559
+   "h": "4978d4dbf2c4c406569886699a4a98053dd6abc912bbe6ff05c334a5945f6f81",
+   "g": 5872
   },
   "ui/online.css": {
-   "h": "bc325f798c0dfbf910e1594c3f5c9db55a4f07c007389cf92bdbfe75f5399890",
-   "g": 4862
+   "h": "b7f9a4792194e273caa848fc7397d3d644602085a81e3b6657aeb23d6544748c",
+   "g": 4918
   },
   "ui/online.js": {
-   "h": "654c0a116d60fffa11bcc3da81195e572c7c122311b0a7c8369f3442000c20fc",
-   "g": 27878
+   "h": "5a5d02b9ee2f1830341d700b321448e6e7def9427612b44bc75b1107200984be",
+   "g": 27720
+  },
+  "ui/pixel.js": {
+   "h": "73680441365be55936d57430160f44e0f2cd73ac5bb3cea7f5dc931997523cb8",
+   "g": 10009
   },
   "ui/profile.js": {
    "h": "df8cd11570932aee221678db7dfbc58659aa8693200f79df8657d62aef050f20",
@@ -861,13 +906,21 @@
    "h": "4988aee6699978e020e0bf8766a072a1d4f9523e4a49fea9c599db6c1fd59952",
    "g": 33520
   },
+  "ui/start.css": {
+   "h": "995b90eef6a9a5100193f566fbdd766a25c0e416ee1cf6bde32f3aa32e18bbaf",
+   "g": 12565
+  },
+  "ui/start.js": {
+   "h": "6fef3e9cea4b01e9aa23165d79f28cdd72db6ce48c763de666cb0da705f4cafe",
+   "g": 17461
+  },
   "ui/stil.css": {
-   "h": "25a348077592f011602594e4e4d7b057e8728861ca1a79d89d695a22ef080030",
-   "g": 20854
+   "h": "958d3737762d787108dae6c37cf37db43e697714882db8b238a88eafc58d644a",
+   "g": 17900
   },
   "ui/story.js": {
-   "h": "9b88fb4d408f21db51ba53c17b06d82814e4a86589931147d14aee54426fe463",
-   "g": 11946
+   "h": "e807721e02736d8343d990ff7dd62d4cc8fe276fef6c736d51abb68e3464b0dc",
+   "g": 11964
   },
   "ui/strecker.js": {
    "h": "9593f75771b7c3312f8becf326efc9f81d7605fd491161e4efc16d97b43e81be",
