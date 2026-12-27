@@ -1,0 +1,24 @@
+// Ton im gemeinsamen Trainerkampf: Der Host nimmt den Ton des Spiels vor seinem eigenen Lautstärkeregler ab und schickt ihn klein gepackt (Opus) an den Gast, etwa 25 Pakete in der Sekunde.
+// Jedes Paket bringt die letzten Stücke noch einmal mit. Geht eins verloren, fehlt also nichts. Der Gast hört in seiner eigenen Lautstärke.
+const Fernton = { RATE: 48000, STUECK: 960, NEU: 2, ALT: 4, h: null, g: null,
+  codec() { return { codec: 'opus', sampleRate: this.RATE, numberOfChannels: 2 }; }, sag(e) { console.warn('Ton im gemeinsamen Kampf', e); Protokoll.sag('Zusammen kämpfen', 'kein Ton: ' + (e?.message || e)); },
+  // ---- Host. raus(n, l): n ist die Nummer des ersten Stücks in l
+  async senden(raus) { this.sendenAus(); const h = this.h = { n: 0, zeit: 0, l: [], neu: 0 }; try { if (!Ton.bereit) throw new Error('Tonausgabe fehlt'); const c = Ton.c, rate = c.sampleRate; if (typeof AudioEncoder === 'undefined') throw new Error('Opus fehlt'); await c.audioWorklet.addModule('fernwerk.js'); if (this.h !== h) return;
+      h.enc = new AudioEncoder({ error: e => { if (this.h === h) { this.sag(e); this.sendenAus(); } }, output: p => { if (this.h !== h) return; const u = new Uint8Array(p.byteLength); p.copyTo(u); h.l.push(btoa(String.fromCharCode(...u))); h.n++; if (h.l.length > this.NEU + this.ALT) h.l.shift(); if (++h.neu >= this.NEU) { h.neu = 0; raus(h.n - h.l.length, h.l); } } });
+      h.enc.configure({ codec: 'opus', sampleRate: rate, numberOfChannels: 2, bitrate: 64000, opus: { frameDuration: 20000 } });
+      const k = h.knoten = new AudioWorkletNode(c, 'lauscher', { channelCount: 2, channelCountMode: 'explicit', outputChannelCount: [2] }); k.connect(c.destination); // gibt selbst nur Stille aus, ohne Ausgang liefe er nicht
+      k.port.onmessage = e => { if (this.h !== h || h.enc.state !== 'configured') return; const { l, r } = e.data, n = l.length, d = new Float32Array(n * 2); d.set(l); d.set(r, n); const a = new AudioData({ format: 'f32-planar', sampleRate: rate, numberOfFrames: n, numberOfChannels: 2, timestamp: Math.round(h.zeit * 1e6 / rate), data: d }); h.zeit += n; h.enc.encode(a); a.close(); };
+      Ton.mithoeren(k); } catch (e) { if (this.h === h) { this.sag(e); this.sendenAus(); } } },
+  sendenAus() { const h = this.h; if (!h) return; this.h = null; Ton.mithoeren(null); h.knoten?.port.postMessage(0); h.knoten?.disconnect(); if (h.enc && h.enc.state !== 'closed') h.enc.close(); },
+  // ---- Gast
+  gut(n, l) { return Number.isInteger(n) && n >= 0 && Array.isArray(l) && l.length > 0 && l.length <= 8 && l.every(b => typeof b === 'string' && b.length < 3000 && /^[A-Za-z0-9+/=]+$/.test(b)); },
+  hoeren(n, l) { if (!this.gut(n, l)) return; const G = this.g ||= this.hoererNeu(); if (!G.bereit) return;
+    for (let i = 0; i < l.length; i++) { const nr = n + i; if (nr <= G.letzte) continue; const luecke = G.letzte < 0 ? 0 : nr - G.letzte - 1; G.letzte = nr; G.fehlt += luecke; G.luecken.push(Math.min(25, luecke)); G.dec.decode(new EncodedAudioChunk({ type: 'key', timestamp: nr * 20000, duration: 20000, data: Uint8Array.from(atob(l[i]), z => z.charCodeAt(0)) })); } },
+  hoererNeu() { const G = { letzte: -1, luecken: [], fehlt: 0 }; (async () => { try { if (typeof AudioDecoder === 'undefined') throw new Error('Opus fehlt'); const c = G.c = new AudioContext({ sampleRate: this.RATE }); await c.audioWorklet.addModule('fernwerk.js'); if (this.g !== G) return void c.close(); if (c.state === 'suspended') c.resume().catch(() => {});
+      G.regler = c.createGain(); G.regler.gain.value = EINST.ton / 100; G.regler.connect(c.destination); G.knoten = new AudioWorkletNode(c, 'hoerer', { numberOfInputs: 0, outputChannelCount: [2], processorOptions: { rate: this.RATE } }); G.knoten.connect(G.regler); G.knoten.port.onmessage = e => { G.lage = e.data; };
+      G.dec = new AudioDecoder({ error: e => { if (this.g === G) { this.sag(e); G.bereit = false; } }, output: a => { const n = a.numberOfFrames, l = new Float32Array(n), r = new Float32Array(n), kanal = k => ({ planeIndex: k, format: 'f32-planar' }); a.copyTo(l, kanal(0)); a.copyTo(r, kanal(a.numberOfChannels > 1 ? 1 : 0)); a.close(); if (this.g === G) G.knoten.port.postMessage({ l, r, luecke: (G.luecken.shift() || 0) * this.STUECK }, [l.buffer, r.buffer]); } });
+      G.dec.configure(this.codec()); G.bereit = true; } catch (e) { if (this.g === G) this.sag(e); } })(); return G; },
+  hoerenAus() { const G = this.g; if (!G) return; this.g = null; G.knoten?.port.postMessage({ aus: true }); if (G.dec && G.dec.state !== 'closed') G.dec.close(); if (G.lage) Protokoll.sag('Zusammen kämpfen', { ton: true, risse: G.lage.risse, verloren: G.fehlt, vorrat: Math.round(G.lage.ziel * 1000) }); if (G.knoten) setTimeout(() => G.c.close().catch(() => {}), 150); },
+  aus() { this.sendenAus(); this.hoerenAus(); }
+};
+addEventListener('einst', () => { const G = Fernton.g; if (G?.regler) G.regler.gain.value = EINST.ton / 100; });

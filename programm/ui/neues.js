@@ -1,5 +1,7 @@
 // Was ist neu, neueste Version zuerst. Der Launcher zeigt die Punkte der Version, die er lädt.
 const NEUES = [
+  { version: '2.12.1', datum: '2026-12-27', titel: 'Ton im gemeinsamen Trainerkampf', punkte: [
+    'Im gemeinsamen Trainerkampf hört ihr jetzt beide Musik und Geräusche, jeder in seiner eigenen Lautstärke.'] },
   { version: '2.12.0', datum: '2026-12-27', titel: 'Pokédex mit Fangrechner', punkte: [
     'Pokédex im Hauptmenü: alle Pokémon mit Bild, Typen, Werten, Attacken und Entwicklungen, direkt aus deiner ROM. Geht mit Diamant/Perl, Platin, HeartGold/SoulSilver, Schwarz/Weiß und Schwarz 2/Weiß 2.',
     'Fangrechner: Chance in Prozent für jeden Ball, mit Lebenspunkten, Status, Level und Runde.',
