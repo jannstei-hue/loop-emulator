@@ -1,12 +1,10 @@
 {
  "format": 1,
- "version": "2.13.0",
+ "version": "2.13.1",
  "datum": "2026-12-27",
- "commit": "9b8163a045c2158993b99e2cfb2c0d6107204edb",
+ "commit": "c17fd008d7dfae701173efcaf3ec27ce6597bc4e",
  "neu": [
-  "Ein Druck auf T oder den linken Stick lässt in Diamant, Perl und Platin den ganzen Dialog durchlaufen. Bei Fragen und Kämpfen hält es an.",
-  "Dein Freund läuft jetzt flüssig mit, auch bei höherem Tempo und wackliger Verbindung.",
-  "Klappt die direkte Verbindung zu deinem Freund nicht sofort, versucht das Programm es immer wieder."
+  "„Trainerkämpfe zusammen“ steht jetzt ganz oben in der Lobby. Voreingestellt sind Story-Kämpfe, alle Trainer kannst du dort dazunehmen."
  ],
  "dateien": {
   "lib/bilder.js": {
@@ -54,11 +52,11 @@
    "g": 35712
   },
   "main.js": {
-   "h": "f545944ead2f35dab3811ac89f34129ddc7d1521ec02eea71e435bdb4adcf603",
+   "h": "c5c7193c2306f0ac4c75d31fa4b85672f9638240545a508bf0978b1c6e8ec6dd",
    "g": 32641
   },
   "package.json": {
-   "h": "ba1c6ba0b1738a7a25b3e1e26be701dfdc7d1267f83a6e1735802b635281d7f3",
+   "h": "61e442bb134b800ae9710ad1b74f95bd2ba9b80e71a932a8d8ce76b490cf52cf",
    "g": 182
   },
   "preload-netz.js": {
@@ -846,8 +844,8 @@
    "g": 4132
   },
   "ui/gemeinsam.js": {
-   "h": "4ee520f909cf23ac7d865d6dbe15a58f1ca8f9062a0639b953928beaae00b49d",
-   "g": 9888
+   "h": "d421ea505e79981b8891245cb3ec4a3b7e41e9d2ecd9ab7370f005ec2e53a118",
+   "g": 9867
   },
   "ui/icon.ico": {
    "h": "3a667e8cd3e128aff0039437dc7d3dd6ffd9b3525a1a85b5cbc0e395ffe16d7f",
@@ -894,16 +892,16 @@
    "g": 2968
   },
   "ui/neues.js": {
-   "h": "d7bf7004ff191f470910335dd8090133a29edae683392d06455e7c5ac219102c",
-   "g": 10325
+   "h": "b6d4d5aa1aa146030f793b20a41309ea72ce437f50206a54dba73b9cec5d094f",
+   "g": 10568
   },
   "ui/online.css": {
    "h": "bb314a2e97bebda105bfb51d3074cfb388906b48c5974a69e1650e0d3183017c",
    "g": 7074
   },
   "ui/online.js": {
-   "h": "100919128d2f8b7f17fa02e8021e055c5be965da9b0e9330f879a6bbec2d2f5b",
-   "g": 35439
+   "h": "ceea8ff0241a60f9d95948f7cf3484b5fca2299ef7d54a1c09f0a8c1e66143b5",
+   "g": 35542
   },
   "ui/pixel.js": {
    "h": "73680441365be55936d57430160f44e0f2cd73ac5bb3cea7f5dc931997523cb8",
