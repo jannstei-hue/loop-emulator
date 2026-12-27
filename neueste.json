@@ -1,14 +1,12 @@
 {
  "format": 1,
- "version": "2.9.0",
+ "version": "2.9.1",
  "datum": "2026-12-27",
- "commit": "6dd246974dc77fc74a7a7fe2122f3e657bda7c3f",
+ "commit": "cef5815f7119c8da217336f25d80f7613391a249",
  "neu": [
-  "Der Launcher holt neue Versionen von selbst.",
-  "Deine Spielstände liegen jetzt an einem festen Platz und bleiben bei jedem Update.",
-  "Vor jedem Update entsteht eine Sicherung, die du im Launcher zurückholen kannst.",
-  "Die Lobby sagt euch, wer noch updaten muss.",
-  "Routen-Übersicht in Diamant und Perl: Im Menü siehst du, wo noch ein Fang frei ist."
+  "Attacken-Hilfe in Diamant, Perl und Platin: Im Kampf steht an jeder Attacke, wie gut sie gegen den Gegner wirkt.",
+  "Sie rechnet mit den Typen aus dem laufenden Spiel, passt also auch beim Randomizer.",
+  "Ausschalten kannst du sie unter Einstellungen, Grafik."
  ],
  "dateien": {
   "lib/bilder.js": {
@@ -44,7 +42,7 @@
    "g": 26803
   },
   "package.json": {
-   "h": "a165178712dbb56ae4cf502ea3e478c4ca9eaa52cc6534b812a55a2cef427f01",
+   "h": "c90c435586899780a9d2f11df047189b40f7801429b3267c37aed277c7af4f9f",
    "g": 181
   },
   "preload-netz.js": {
@@ -735,9 +733,13 @@
    "h": "45a2430034b41dab055fb7a95dfc3e6afa7b93a15fe0954d00e5fdd700f6d9f2",
    "g": 4454
   },
+  "ui/attacken.js": {
+   "h": "9c4058a196d90219f01f893f2fae647b882cf4577789ebe4884791954ace5f74",
+   "g": 10077
+  },
   "ui/eingabe.js": {
-   "h": "32883f16300c2705f65961dacc2c6ec62a5185822b9a628183e666ff299a7e69",
-   "g": 18716
+   "h": "abab28518e907344e36dee399335e2aed165b4a550b8b5094df724111380e111",
+   "g": 18946
   },
   "ui/fangregel.js": {
    "h": "12d420eaedf08929e75a7471b40962897b27b547ff3bfb3359ab25a89386b8e7",
@@ -808,8 +810,8 @@
    "g": 2835
   },
   "ui/neues.js": {
-   "h": "46ad734fe07e88e2d4d37fbfce4ac6d695525f51ed7bb8ede1b7a9cf587a680f",
-   "g": 641
+   "h": "f962c8eed633587634489b6e703e23943d2591156dfb2f2fa6ada57e8582000b",
+   "g": 995
   },
   "ui/online.css": {
    "h": "bc325f798c0dfbf910e1594c3f5c9db55a4f07c007389cf92bdbfe75f5399890",
@@ -832,8 +834,8 @@
    "g": 5707
   },
   "ui/schirm.js": {
-   "h": "f36c745124d40102a16dd0a3a5e248917befcb260029428b7141f81cdfa3c395",
-   "g": 23632
+   "h": "8e3d5cc087c91b40b46733f7ad5471d0cd8787e29453f80da4358781f9ad28ed",
+   "g": 23700
   },
   "ui/seelen.js": {
    "h": "e2e520d4c6eaf55bc6b9c69e6d53cac1995f8dff37c39f340fbd112c23a8308d",
@@ -844,8 +846,8 @@
    "g": 4995
   },
   "ui/spielen.html": {
-   "h": "82ce868334104115a3c67ac42234cbcb3d73ddcf7a353951dd2bd0e6461b1a72",
-   "g": 1224
+   "h": "683abe79fb970c48cd16c7394067547565570ce94750e1c46b5bccd47986e008",
+   "g": 1259
   },
   "ui/spielen.js": {
    "h": "6c044edfccf7a2f74cd28d20613cdcf7c24d30037bb67aa39160ccee9661d2d5",
