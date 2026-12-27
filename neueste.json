@@ -1,15 +1,11 @@
 {
  "format": 1,
- "version": "2.15.0",
+ "version": "2.16.0",
  "datum": "2026-12-27",
- "commit": "58c69132eba4c66cabf3223518c0c163c6c0c3bd",
+ "commit": "5c239f727a0c202650f41e98fd50ef4ae3bc9658",
  "neu": [
-  "Tagebuch im Esc-Menü: Fänge, Tode und Orden von euch allen in einer Zeitleiste, mit Bild vom Moment.",
-  "Friedhof im Esc-Menü: ein Grabstein für jedes gefallene Pokémon, verbundene liegen nebeneinander.",
-  "Nach einem Verbindungsabbruch oder Neustart findet ihr schneller wieder zusammen, ohne Doppelgänger in der Lobby.",
-  "Deine Freunde können jetzt auch einsteigen, wenn du die Lobby erst im Spiel öffnest.",
-  "Hat einer allein das Tempo erhöht, während ihr getrennt wart, gilt danach das langsamere.",
-  "Den Lobby-Code kannst du mitsamt der ganzen Nachricht einfügen."
+  "Nach einem Neustart bist du von selbst wieder in eurer Lobby, ohne Code.",
+  "Unter dem Namen deines Freundes steht, wo er ist und was er macht, zum Beispiel Route 203, im Trainerkampf."
  ],
  "dateien": {
   "lib/bilder.js": {
@@ -21,12 +17,12 @@
    "g": 3584
   },
   "lib/netz.js": {
-   "h": "5d7bcfe2057e038891631cafadd353d4a3c17009455f45904274b991aeebaca4",
-   "g": 17817
+   "h": "10423226610f8e8ef39d450edf6fb34a4dfad19a8d19f6bbe33c45821baf67a4",
+   "g": 18759
   },
   "lib/online.js": {
-   "h": "ca71e40eb27936bda19f17a65452c8fa9fd38cddcab40c738428b28ddb78232f",
-   "g": 2800
+   "h": "dccc3e456001ffbd43eb898ddd2579c965064d94ccee9f729fe06e85219f1bd6",
+   "g": 2843
   },
   "lib/orte.js": {
    "h": "a4fa7ca45d056fc99bfb3d602177eb08600ba5b5fe700bf1b01ccc292a18e376",
@@ -57,15 +53,15 @@
    "g": 4948
   },
   "lib/testmodus.js": {
-   "h": "b43810e518f3afe622787763566d26d0f8b594f0efe0245bc7574f531cdada9b",
-   "g": 35724
+   "h": "cdd9595df244eb758dd63ff9e53f2f6bd9de24bf68a1dd737cb769c87834e519",
+   "g": 35880
   },
   "main.js": {
    "h": "bcc6c011aaef2c7d43fc747de2f98d289ef4fbb7b243016c0d96f461ff208343",
    "g": 33080
   },
   "package.json": {
-   "h": "eac7817da298d628ae03adf2446adda76683ea795924f22cd2c43ee6d3dc0e69",
+   "h": "ebd7bd4684cb305d8398adb11e3a60d9e9540028559a8686aaffd2c5d40fa2b3",
    "g": 182
   },
   "preload-netz.js": {
@@ -793,8 +789,8 @@
    "g": 5439
   },
   "ui/freund.js": {
-   "h": "cfaefcbf8aa4bf72d5859ccc71c329cf6ab5412799cc8ee49c3aea485bea6288",
-   "g": 2965
+   "h": "3eba84508dc4911fcd30ce4b54054c2b957fd89838ccabf19780767a37f228c3",
+   "g": 3207
   },
   "ui/friedhof.js": {
    "h": "4caff34527ad2559a8d430b341d9bb570af5a2fbfa834f7754a8c92cf4871812",
@@ -869,8 +865,8 @@
    "g": 7060
   },
   "ui/index.html": {
-   "h": "6bfbdca4bfb1c428387154fa2b6d8d906d0257b61ab391183d2cc3b436b468b4",
-   "g": 2536
+   "h": "2a1c787a3556cc1efbaa201dff11620b809fe290fd42a7e2d2775b3b3368f68f",
+   "g": 2567
   },
   "ui/index.js": {
    "h": "0b0f03c562bbb5ce0bd2d38b9344103a230ce3941db2075d8b9bea44935dd13f",
@@ -883,6 +879,10 @@
   "ui/laeufe.js": {
    "h": "a673822324985e988f48ef2305003d284bb0759046b7cf59797332935ba7eb9d",
    "g": 19358
+  },
+  "ui/lage.js": {
+   "h": "432f8f795bc9bf8631b60c568aa72aff849309001a52326790b4b4d2caa231c7",
+   "g": 4706
   },
   "ui/landschaft.js": {
    "h": "69b03762baecd87ae053d607339316e7327f75b7c9f582ce24717354a84c7aea",
@@ -909,16 +909,16 @@
    "g": 2968
   },
   "ui/neues.js": {
-   "h": "524f0e0af1876fe7ad08dc068e4bed5d05b8d5ab6c083f07cefaa810d5382c66",
-   "g": 11533
+   "h": "bdc89fab8d2a731e77a4562c8b5ea433293900e23fa3ab4741cb3757512ac8ad",
+   "g": 11827
   },
   "ui/online.css": {
-   "h": "bb314a2e97bebda105bfb51d3074cfb388906b48c5974a69e1650e0d3183017c",
-   "g": 7074
+   "h": "4dd9590f955cd67857d740c517c78b62447fbdef3119c9c39038547bcbaa6382",
+   "g": 7219
   },
   "ui/online.js": {
-   "h": "5549924592fec377227659103b8f5f2461a1f4ad6f04bc6c4516b57d42d66825",
-   "g": 37353
+   "h": "b33b111f67c4f603ad3cce014338c45a5f0d5aeb1027442a154ca7c18078ae49",
+   "g": 40194
   },
   "ui/pixel.js": {
    "h": "73680441365be55936d57430160f44e0f2cd73ac5bb3cea7f5dc931997523cb8",
@@ -973,8 +973,8 @@
    "g": 6897
   },
   "ui/spielen.html": {
-   "h": "d50b1be3f7fef0373d94021aa79d6e9a69627cdbb38c5c8b4b21c0f484494c47",
-   "g": 2007
+   "h": "3a36114a8699e1e9a805a1ace9744465ced67e031ddb9971f9b8ae69a75e02da",
+   "g": 2038
   },
   "ui/spielen.js": {
    "h": "dcb146116842a14891b8c534e31bdfed79e75c676fc4bdd01b08d3fffc739777",
@@ -985,12 +985,12 @@
    "g": 12565
   },
   "ui/start.js": {
-   "h": "e563912428c1cbfcfbb32d04dcee459c016acf699ad46ffca7fa6111b733e53b",
-   "g": 17838
+   "h": "aa30414346175e1d3272598fb867212b63ae4391650801c0d872f92e94afcdd1",
+   "g": 17877
   },
   "ui/stil.css": {
-   "h": "8d82d68b97f774131c3c3dfbd39e2ff5b8da53058cc17e6911ff278bbe9eddf3",
-   "g": 19040
+   "h": "48978a70f9a4be6fdadd041c1ff83a45e2ad9270cfea52cd78b5840d65f70d7e",
+   "g": 19217
   },
   "ui/story.js": {
    "h": "819d8b2ab5d27ad71eb4bcde3e865907a1d0eb3d6f267e3be0ed1bba6ee68675",
