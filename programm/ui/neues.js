@@ -1,5 +1,9 @@
 // Was ist neu, neueste Version zuerst. Der Launcher zeigt die Punkte der Version, die er lädt.
 const NEUES = [
+  { version: '2.9.5', datum: '2026-12-27', titel: 'Ruhmeshalle und Erfolge', punkte: [
+    'Ruhmeshalle: Beendete Läufe bleiben mit Team, Orden, Toten und Spielzeit erhalten, auch die verlorenen.',
+    '19 Erfolge zum Freischalten, zum Beispiel für den ersten Orden ohne Toten.',
+    'Den Rückblick kannst du als Bild speichern oder kopieren und deinen Freunden schicken.'] },
   { version: '2.9.4', datum: '2026-12-27', titel: 'Neue Oberfläche', punkte: [
     'Neues Hauptmenü mit einer Pixel-Landschaft, die sich mit der Tageszeit ändert. Die Jahreszeit stellst du unter Einstellungen, Grafik ein.',
     'Die Startseite zeigt, was du zuletzt gespielt hast. Weiterspielen geht mit einem Klick.',

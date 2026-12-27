@@ -1,7 +1,7 @@
 'use strict';
-const { app, BrowserWindow, protocol, ipcMain, dialog, shell, Menu, session, nativeImage, nativeTheme } = require('electron');
+const { app, clipboard, ClipboardItem, BrowserWindow, protocol, ipcMain, dialog, shell, Menu, session, nativeImage, nativeTheme } = require('electron');
 const fs = require('fs'), fsp = fs.promises, path = require('path'), crypto = require('crypto'), { Readable } = require('stream');
-const Bilder = require('./lib/bilder'), Orte = require('./lib/orte'), { anwenden } = require('./lib/patch'), { wuerfeln } = require('./lib/randomizer'), { Profile } = require('./ui/profile');
+const Bilder = require('./lib/bilder'), Orte = require('./lib/orte'), Ruhm = require('./lib/ruhm'), { anwenden } = require('./lib/patch'), { wuerfeln } = require('./lib/randomizer'), { Profile } = require('./ui/profile');
 const SYS = { nds: 'nds', gba: 'gba', gb: 'gb', gbc: 'gb', sfc: 'snes', smc: 'snes', nes: 'nes', n64: 'n64', z64: 'n64', v64: 'n64' };
 const EXTS = Object.keys(SYS);
 
@@ -91,7 +91,7 @@ h('laufNeu', async (gid, n, e) => {
   reihe[i] = l; sichern(); return `${g.id}:${n}`;
 });
 // Verlorene Läufe verschwinden, sobald man sie verlassen hat. Vorher kommt der Spielstand samt allen Angaben zum Lauf nach backups.
-h('verloreneWeg', async () => { const weg = []; for (const g of db.spiele) for (const reihe of [g.laeufe, g.online]) for (const [i, l] of (reihe || []).entries()) { if (!l?.challenge?.verloren) continue; const ziel = path.join(D('backups'), `verloren-${l.datei}-${Date.now()}`), p = path.join(D('saves'), l.datei + '.sav');
+h('verloreneWeg', async () => { const weg = []; for (const g of db.spiele) for (const reihe of [g.laeufe, g.online]) for (const [i, l] of (reihe || []).entries()) { if (!l?.challenge?.verloren) continue; Ruhm.eintragen(db, g, l); const ziel = path.join(D('backups'), `verloren-${l.datei}-${Date.now()}`), p = path.join(D('saves'), l.datei + '.sav');
     try { if (fs.existsSync(p)) fs.copyFileSync(p, ziel + '.sav'); fs.writeFileSync(ziel + '.json', JSON.stringify({ spiel: g.name, ...l })); } catch (e) { console.error('Verlorener Lauf nicht gesichert, er bleibt:', e.message); continue; }
     await laufWeg(g, l).catch(e => console.error('Dateien des verlorenen Laufs:', e.message)); reihe[i] = null; weg.push(l.name); } if (weg.length) sichern(); return weg; });
 async function laufWeg(g, l) { for (const [o, f] of [['saves', l.datei + '.sav'], ...(l.rand ? [['roms', l.datei + '.' + g.ext]] : []), ...(l.datei !== g.id ? [['bilder', l.datei + '-cover.png']] : []), ...[1, 2, 3, 4, 5].flatMap(s => [['states', `${l.datei}-${s}.state`], ['states', `${l.datei}-${s}.jpg`]])]) { const p = path.join(D(o), f); if (fs.existsSync(p)) await shell.trashItem(p); }
@@ -152,11 +152,19 @@ h('romExport', async id => { const g = spiel(id); const r = await dialog.showSav
 h('states', id => [1, 2, 3, 4, 5].map(s => { const p = statePfad(id, s); if (!fs.existsSync(p)) return null; const j = statePfad(id, s, 'jpg'); return { zeit: fs.statSync(p).mtimeMs, bild: fs.existsSync(j) ? 'data:image/jpeg;base64,' + fs.readFileSync(j).toString('base64') : '' }; }));
 h('stateSchreiben', (id, s, b, bild) => { schreib(statePfad(id, s), Buffer.from(b)); if (typeof bild === 'string' && bild.startsWith('data:image/jpeg;base64,')) schreib(statePfad(id, s, 'jpg'), Buffer.from(bild.slice(23), 'base64')); });
 // Nach einer verlorenen Nuzlocke: derselbe Spielstand mit denselben Regeln noch einmal von vorn. Der alte bleibt als Sicherung liegen.
-h('vonVorn', async (id, challenge) => { const l = lauf(id), p = savPfad(id); if (fs.existsSync(p)) { fs.copyFileSync(p, path.join(D('backups'), `vor-neuanfang-${l.datei}-${Date.now()}.sav`)); fs.writeFileSync(path.join(D('backups'), `vor-neuanfang-${l.datei}-${Date.now()}.json`), JSON.stringify(l.challenge)); await shell.trashItem(p).catch(() => fs.unlinkSync(p)); if (fs.existsSync(p)) fs.unlinkSync(p); }
+h('vonVorn', async (id, challenge) => { const l = lauf(id), p = savPfad(id); Ruhm.eintragen(db, spiel(id), l); if (fs.existsSync(p)) { fs.copyFileSync(p, path.join(D('backups'), `vor-neuanfang-${l.datei}-${Date.now()}.sav`)); fs.writeFileSync(path.join(D('backups'), `vor-neuanfang-${l.datei}-${Date.now()}.json`), JSON.stringify(l.challenge)); await shell.trashItem(p).catch(() => fs.unlinkSync(p)); if (fs.existsSync(p)) fs.unlinkSync(p); }
   for (const s of [1, 2, 3, 4, 5]) for (const e of ['state', 'jpg']) { const q = path.join(D('states'), `${l.datei}-${s}.${e}`); if (fs.existsSync(q)) await shell.trashItem(q).catch(() => fs.unlinkSync(q)); }
   l.challenge = challenge; l.zeit = 0; if (l.gem) Object.assign(l.gem, { fertig: [], fern: [] }); const k = db.links[l.link]; if (k?.spieler[l.seite]) Object.assign(k.spieler[l.seite], { faenge: [], team: [] }); sichern(); });
 h('stateLesen', (id, s) => fs.readFileSync(statePfad(id, s)));
 h('cover', (id, b) => { if (typeof b === 'string' && b.startsWith('data:image/png;base64,') && b.length < 2e6) for (const d of new Set([spiel(id).id, lauf(id).datei])) schreib(bildPfad(d, 'cover'), Buffer.from(b.slice(22), 'base64')); });
+// ---- Ruhmeshalle und Erfolge, siehe lib/ruhm.js und ui/erfolge.js
+h('ruhm', () => ({ laeufe: db.ruhm || [], erfolge: db.erfolge || {} }));
+h('ruhmEintragen', (id, team) => { const e = Ruhm.eintragen(db, spiel(id), lauf(id), team); if (e) sichern(); return !!e; });
+h('ruhmWeg', id => { db.ruhm = (db.ruhm || []).filter(e => e.id !== id); sichern(); });
+h('erfolge', neu => { db.erfolge ||= {}; for (const [k, wo] of Array.isArray(neu) ? neu : []) if (/^[a-z]+\d*$/.test(k) && !Object.hasOwn(db.erfolge, k)) db.erfolge[k] = { am: Date.now(), wo: String(wo || '').slice(0, 120) }; sichern(); return db.erfolge; });
+h('bildTeilen', async (b, name, wohin) => { if (typeof b !== 'string' || !b.startsWith('data:image/png;base64,') || b.length > 4e7) throw new Error('Das Bild konnte nicht erstellt werden.'); const png = Buffer.from(b.slice(22), 'base64');
+  if (wohin === 'ablage') { await clipboard.write([new ClipboardItem({ 'image/png': new Blob([png], { type: 'image/png' }) })]); return true; }
+  const r = await dialog.showSaveDialog(win, { title: 'Bild speichern', defaultPath: path.join(app.getPath('pictures'), String(name).replace(/[\\/:*?"<>|\x00-\x1f]/g, '').trim().slice(0, 80) + '.png'), filters: [{ name: 'Bild', extensions: ['png'] }] }); if (r.canceled) return false; await fsp.writeFile(r.filePath, png); return true; });
 const PROTOKOLL = path.join(DIR, 'protokoll.txt');
 h('protokoll', l => { if (!Array.isArray(l) || !l.length) return; if (fs.existsSync(PROTOKOLL) && fs.statSync(PROTOKOLL).size > 2e6) { const t = fs.readFileSync(PROTOKOLL, 'utf8'); fs.writeFileSync(PROTOKOLL, t.slice(t.indexOf('\n', t.length - 1e6) + 1)); } fs.appendFileSync(PROTOKOLL, l.slice(0, 1000).map(z => String(z).replace(/[\r\n]+/g, ' ').slice(0, 1000)).join('\n') + '\n'); });
 h('protokollZeigen', () => { if (!fs.existsSync(PROTOKOLL)) throw new Error('Es gibt noch kein Protokoll. Spiel zuerst ein bisschen.'); shell.showItemInFolder(PROTOKOLL); });
@@ -188,7 +196,7 @@ if (!app.requestSingleInstanceLock()) app.quit();
 else {
   app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });
   app.whenReady().then(() => {
-    session.defaultSession.setSpellCheckerEnabled(false); umziehen(); for (const g of db.spiele) iconAnlegen(g); sichern(); protocol.handle('app', liefern); Menu.setApplicationMenu(null); nativeTheme.themeSource = 'dark';
+    session.defaultSession.setSpellCheckerEnabled(false); umziehen(); Ruhm.nachtragen(db, D('backups')); for (const g of db.spiele) iconAnlegen(g); sichern(); protocol.handle('app', liefern); Menu.setApplicationMenu(null); nativeTheme.themeSource = 'dark';
     win = new BrowserWindow({ width: 1280, height: 820, minWidth: 820, minHeight: 560, backgroundColor: '#071a21', title: 'Loop Emulator', icon: path.join(__dirname, 'ui', process.platform === 'win32' ? 'icon.ico' : 'icon.png'), webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true, spellcheck: false, nodeIntegration: false, backgroundThrottling: false } });
     win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
     win.webContents.on('will-navigate', (e, url) => { if (!url.startsWith('app://modulbox/')) e.preventDefault(); });
