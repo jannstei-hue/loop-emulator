@@ -1,5 +1,8 @@
 // Was ist neu, neueste Version zuerst. Der Launcher zeigt die Punkte der Version, die er lädt.
 const NEUES = [
+  { version: '2.10.1', datum: '2026-12-27', titel: 'Freunde wie echte Spielfiguren', punkte: [
+    'Dein Freund sieht neben dir jetzt aus wie eine echte Spielfigur: Er steht auf derselben Höhe, hat den Schatten aus dem Spiel und seine Schuhe behalten ihre Farbe.',
+    'Das Kampfmenü verdeckt die Textleiste und die Lebenspunkte des Gegners nicht mehr.'] },
   { version: '2.10.0', datum: '2026-12-27', titel: 'Zusammen spielen bis zu viert', punkte: [
     'In eine Lobby passen jetzt bis zu vier Spieler. Alle brauchen dieselbe Version, alte Spielstände zu zweit laufen weiter.',
     'Soul Link verbindet immer von selbst. Verpasst einer seinen Fang, ist der Ort für alle zu und die Pokémon von dort müssen weg.',

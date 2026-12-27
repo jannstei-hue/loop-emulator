@@ -82,8 +82,8 @@ class Schirm {
     if (EINST.breit !== 'zoom' || this.imKampf()) return false; if (!this.ds) return true; if (this.haupt === 'unten' || EINST.schirm === 'beide') return false; const u = this.auto.unten; return !!u && this.auto.naechstes(u.f)?.z === 'oben'; }
   // Im Kampf bleibt oben groß, und die Auswahl liegt darüber. Fragt das Spiel nach einem Namen, geht der untere Bildschirm vor.
   imKampf() { return !!this.kampf.an && !this.auto.zwang; }
-  // Links verdeckt das Menü nur das eigene Pokémon von hinten: Die KP des Gegners stehen oben links, die eigenen rechts
-  tafel(m) { const { W, H } = this, p = Math.round(H * .016), rechts = EINST.kampf === 'rechts', w = Math.round(Math.min(H * .8, m.x + m.w * .49 - 2 * p)), h = Math.round(w * .75); return { x: rechts ? W - w - 2 * p : 2 * p, y: H - h - 2 * p, w, h, a: this.menue ? 1 : 0 }; }
+  // Das Menü liegt zwischen der KP-Anzeige des Gegners (oben, bis etwa Zeile 50 von 192) und der Textleiste (ab Zeile 144). Links verdeckt es so nur das eigene Pokémon von hinten.
+  tafel(m) { const { W, H } = this, p = Math.round(H * .016), rand = 2 * Math.max(3, Math.round(H / 240)), rechts = EINST.kampf === 'rechts', unten = Math.floor(m.y + m.h * 143 / 192) - rand, oben = Math.ceil(m.y + m.h * 50 / 192) + rand, w = Math.round(Math.min((unten - oben) * 4 / 3, m.x + m.w * .49 - 2 * p)), h = Math.round(w * .75); return { x: rechts ? W - w - 2 * p : 2 * p, y: unten - h, w, h, a: this.menue ? 1 : 0 }; }
   layout() { const { W, H } = this, a = this.asp, voll = EINST.breit === 'gefuellt'; let mw = Math.min(W, H * a), mh = mw / a; const beide = this.ds && (EINST.schirm === 'beide' || this.haupt === 'unten');
     if (voll) { mw = W; mh = H; } const zoom = !voll && W / H > a && this.welt(); if (zoom) { mw = W; mh = W / a; }
     // Beim Stehen rutscht das Bild nach oben, damit Textboxen unten sichtbar sind
