@@ -1,12 +1,12 @@
 {
  "format": 1,
- "version": "2.12.2",
+ "version": "2.13.0",
  "datum": "2026-12-27",
- "commit": "95e2f9f601012fa5a5bd53d9c01b910fd7bc42ef",
+ "commit": "9b8163a045c2158993b99e2cfb2c0d6107204edb",
  "neu": [
-  "Wer zuerst bei einem Trainer ist, wartet jetzt sichtbar auf den anderen. „Allein kämpfen“ geht jederzeit.",
-  "Eingestellt sind jetzt alle Trainer. Wolltest du nur Story-Kämpfe, stell es in der Lobby einmal neu ein.",
-  "Kämpft ihr doch allein, sagt dir die App meistens, warum."
+  "Ein Druck auf T oder den linken Stick lässt in Diamant, Perl und Platin den ganzen Dialog durchlaufen. Bei Fragen und Kämpfen hält es an.",
+  "Dein Freund läuft jetzt flüssig mit, auch bei höherem Tempo und wackliger Verbindung.",
+  "Klappt die direkte Verbindung zu deinem Freund nicht sofort, versucht das Programm es immer wieder."
  ],
  "dateien": {
   "lib/bilder.js": {
@@ -18,8 +18,8 @@
    "g": 3157
   },
   "lib/netz.js": {
-   "h": "007341f4b432c8249659c67988724a1bb391633c9ddbbf84ea2b6ac4e95fb95f",
-   "g": 15621
+   "h": "48fb4b2f22bc056abf28006c37e9acfd7374c1ce5c2a61b28ad1a68e7ffee8e2",
+   "g": 15820
   },
   "lib/online.js": {
    "h": "ca71e40eb27936bda19f17a65452c8fa9fd38cddcab40c738428b28ddb78232f",
@@ -50,15 +50,15 @@
    "g": 4449
   },
   "lib/testmodus.js": {
-   "h": "2b8dfe2b1883b208b2ba8622f0e2698d8daf772d144ea701c7a33ea060a04c07",
-   "g": 35305
+   "h": "56e167c041288edbf6c3a7f693068adce53086021ea6b096b03a42736356ac15",
+   "g": 35712
   },
   "main.js": {
    "h": "f545944ead2f35dab3811ac89f34129ddc7d1521ec02eea71e435bdb4adcf603",
    "g": 32641
   },
   "package.json": {
-   "h": "730931840911a5b4603252c0cb159e00ea5b66a98c4b7db91b300b4b5d376631",
+   "h": "ba1c6ba0b1738a7a25b3e1e26be701dfdc7d1267f83a6e1735802b635281d7f3",
    "g": 182
   },
   "preload-netz.js": {
@@ -746,8 +746,8 @@
    "g": 1575956
   },
   "ui/abgleich.js": {
-   "h": "45a2430034b41dab055fb7a95dfc3e6afa7b93a15fe0954d00e5fdd700f6d9f2",
-   "g": 4454
+   "h": "0ca1fa6589d64d7ad87134c154cb81e0c4eed3d4c8c7777eef8050e298a8ab4f",
+   "g": 6878
   },
   "ui/attacken.js": {
    "h": "9c4058a196d90219f01f893f2fae647b882cf4577789ebe4884791954ace5f74",
@@ -762,8 +762,8 @@
    "g": 15079
   },
   "ui/eingabe.js": {
-   "h": "b0becb696eae877657d640b9ec7f617abf12b5603fa174570de4c56475f2af69",
-   "g": 20678
+   "h": "da530ee60f4759bd57f597ca198b68f991bbe651d932484adecab3b121b65e76",
+   "g": 21865
   },
   "ui/erfolge.js": {
    "h": "36a7ce4637f755e70550d8c2e4c2be345d4f561e682d19e5a407ed24e78b21bf",
@@ -894,16 +894,16 @@
    "g": 2968
   },
   "ui/neues.js": {
-   "h": "23efe437c6559e44149e3953722c2a2d6b3747046dc8af51fcafeb7ace61b077",
-   "g": 9885
+   "h": "d7bf7004ff191f470910335dd8090133a29edae683392d06455e7c5ac219102c",
+   "g": 10325
   },
   "ui/online.css": {
    "h": "bb314a2e97bebda105bfb51d3074cfb388906b48c5974a69e1650e0d3183017c",
    "g": 7074
   },
   "ui/online.js": {
-   "h": "4c4d076796e033d4de48addc8bd4af89a9336d0cc53c1b68662a484e91806501",
-   "g": 33014
+   "h": "100919128d2f8b7f17fa02e8021e055c5be965da9b0e9330f879a6bbec2d2f5b",
+   "g": 35439
   },
   "ui/pixel.js": {
    "h": "73680441365be55936d57430160f44e0f2cd73ac5bb3cea7f5dc931997523cb8",
@@ -958,20 +958,20 @@
    "g": 6897
   },
   "ui/spielen.html": {
-   "h": "b191a66830ed046487625032ceac98fb51c18e8005de9fd8e6eb247b223c6c9d",
-   "g": 1822
+   "h": "7491d861e74a6690a54a740b0376c31647055551ec65967d8b12a37e1314ccd2",
+   "g": 1862
   },
   "ui/spielen.js": {
-   "h": "175add3d8bd46a3e408dd41a97b7b25f3ab2776376c9281c416d8683b0548a73",
-   "g": 35872
+   "h": "c18b4da6b2c44aa6a28fcbd98ad10c41bec80a6ff8aaf5dd31a10f62be04290c",
+   "g": 36373
   },
   "ui/start.css": {
    "h": "995b90eef6a9a5100193f566fbdd766a25c0e416ee1cf6bde32f3aa32e18bbaf",
    "g": 12565
   },
   "ui/start.js": {
-   "h": "73dff413f3740d0b1e14d12322bf7c3ff2a69f47245ebd66fff23a0f82aa838f",
-   "g": 17830
+   "h": "e563912428c1cbfcfbb32d04dcee459c016acf699ad46ffca7fa6111b733e53b",
+   "g": 17838
   },
   "ui/stil.css": {
    "h": "8d82d68b97f774131c3c3dfbd39e2ff5b8da53058cc17e6911ff278bbe9eddf3",
@@ -1021,6 +1021,10 @@
    "h": "3566e7e402818da13e4f544611dedf92a9190a72271361b7a98c8316e9cc7604",
    "g": 3405
   },
+  "ui/ueberspringen.js": {
+   "h": "d6b0b05f022dba636d368ccc2c429902f7f2986baf0fde4ff2de87f5bfb0b8ca",
+   "g": 7019
+  },
   "ui/verloren.js": {
    "h": "09dc583fbb11d0f9d1ed6b521d9652a448ca221b6a4cc3d896863c95d10f8661",
    "g": 7450
@@ -1034,8 +1038,8 @@
    "g": 20338
   },
   "ui/welt.js": {
-   "h": "1e3fb2d49758a4a2fa7e44b6bbf63d105205c323fa30ca517d4e196b4516a9c8",
-   "g": 23712
+   "h": "23995c683e101fff5ec122291761d3105dc7c3b53e645c3bb7e28d0458d6f75b",
+   "g": 28077
   },
   "ui/zugriff.js": {
    "h": "4b953a93f2479f2200bfdbdd28228e56564a6409396fffba2029fa63252b0bba",
