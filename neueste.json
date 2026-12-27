@@ -1,11 +1,12 @@
 {
  "format": 1,
- "version": "2.16.0",
+ "version": "2.16.1",
  "datum": "2026-12-27",
- "commit": "5c239f727a0c202650f41e98fd50ef4ae3bc9658",
+ "commit": "9fb98238bc5525be79d3d089809a0f003892f141",
  "neu": [
-  "Nach einem Neustart bist du von selbst wieder in eurer Lobby, ohne Code.",
-  "Unter dem Namen deines Freundes steht, wo er ist und was er macht, zum Beispiel Route 203, im Trainerkampf."
+  "Speicherst du im Spiel und verlässt es oder startest es sofort neu, ist der Stand jetzt immer da.",
+  "Mit höherer 3D-Auflösung startet das Spiel nicht mehr von vorn und überschreibt deinen Spielstand nicht mehr.",
+  "Verlässt du das Spiel gleich nach dem Speichern, geht es beim nächsten Start genau dort weiter, ohne Titelbildschirm."
  ],
  "dateien": {
   "lib/bilder.js": {
@@ -57,11 +58,11 @@
    "g": 35880
   },
   "main.js": {
-   "h": "bcc6c011aaef2c7d43fc747de2f98d289ef4fbb7b243016c0d96f461ff208343",
-   "g": 33080
+   "h": "ae3a4dd2d495af9a9021035fdeb06187b7cb1ac64fcc9308159c8669a732c380",
+   "g": 33781
   },
   "package.json": {
-   "h": "ebd7bd4684cb305d8398adb11e3a60d9e9540028559a8686aaffd2c5d40fa2b3",
+   "h": "392d452800cad9e3ae548949263b8f34de6f1019df427013c0034647dfe21699",
    "g": 182
   },
   "preload-netz.js": {
@@ -909,8 +910,8 @@
    "g": 2968
   },
   "ui/neues.js": {
-   "h": "bdc89fab8d2a731e77a4562c8b5ea433293900e23fa3ab4741cb3757512ac8ad",
-   "g": 11827
+   "h": "12c7884f7b5789110ecc673ac215e4f10b8aef1d285e370034d0e7f878733cb7",
+   "g": 12286
   },
   "ui/online.css": {
    "h": "4dd9590f955cd67857d740c517c78b62447fbdef3119c9c39038547bcbaa6382",
@@ -965,8 +966,8 @@
    "g": 23991
   },
   "ui/sicherung.js": {
-   "h": "1237d4cfa08d4f44afa5fe60698a45ca56cb3af31b8a000409d02b7a62915bff",
-   "g": 8111
+   "h": "2f21bf79e9ce7ecdc81c6a5b110b4de5cd44fb5d68e6733cfeb8d67debbf2808",
+   "g": 8701
   },
   "ui/soullink.js": {
    "h": "4f52f11536b8272c40a928c3a8b840d5080b7f7ad0d8e1f9ded9b2f84835c638",
@@ -977,8 +978,8 @@
    "g": 2038
   },
   "ui/spielen.js": {
-   "h": "dcb146116842a14891b8c534e31bdfed79e75c676fc4bdd01b08d3fffc739777",
-   "g": 36910
+   "h": "a959282304f9ef88f2887886ec5ff087e2c5a8fd554406a24ee4ca555b554f21",
+   "g": 40647
   },
   "ui/start.css": {
    "h": "995b90eef6a9a5100193f566fbdd766a25c0e416ee1cf6bde32f3aa32e18bbaf",
@@ -1037,8 +1038,8 @@
    "g": 4845
   },
   "ui/testspiel.js": {
-   "h": "2e948b74ae28088226f175653ba7ba988d8306677e93a86dd7cd247215b5a760",
-   "g": 13830
+   "h": "5cd32c3ae6c8be1a0572ba38e088e2732932c292b2033937e4548e0afaf4f73b",
+   "g": 13846
   },
   "ui/ton.js": {
    "h": "3566e7e402818da13e4f544611dedf92a9190a72271361b7a98c8316e9cc7604",
