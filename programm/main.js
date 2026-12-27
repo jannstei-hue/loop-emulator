@@ -16,8 +16,10 @@ app.setPath('userData', D('intern'));
 app.commandLine.appendSwitch('disable-component-update'); app.commandLine.appendSwitch('disable-features', 'WebRtcHideLocalIpsWithMdns'); // sonst finden sich PCs mit IPv6 oder im selben WLAN oft nicht direkt
 
 const DB = D('bibliothek.json'); let db = { spiele: [] };
-try { db = JSON.parse(fs.readFileSync(DB, 'utf8')); } catch (e) { if (fs.existsSync(DB)) fs.copyFileSync(DB, DB + '.defekt-' + Date.now()); }
-function schreib(ziel, daten) { const t = ziel + '.tmp'; fs.writeFileSync(t, daten); fs.renameSync(t, ziel); }
+// DB2 ist der Stand vom letzten gelungenen Start. Ist die Bibliothek nach einem Absturz unlesbar, geht es damit weiter, sonst wären alle Spielstände aus der Liste verschwunden.
+const DB2 = D('bibliothek-letzter-start.json'), dbLesen = p => { const d = JSON.parse(fs.readFileSync(p, 'utf8')); if (!Array.isArray(d?.spiele)) throw new Error('Keine Bibliothek'); return d; };
+try { db = dbLesen(DB); fs.copyFileSync(DB, DB2); } catch (e) { if (fs.existsSync(DB)) fs.copyFileSync(DB, DB + '.defekt-' + Date.now()); try { db = dbLesen(DB2); } catch {} }
+function schreib(ziel, daten) { const t = ziel + '.tmp', fd = fs.openSync(t, 'w'); try { fs.writeFileSync(fd, daten); fs.fsyncSync(fd); } finally { fs.closeSync(fd); } fs.renameSync(t, ziel); } // fsync: Sonst kann nach einem Stromausfall eine leere Datei dastehen
 const sichern = () => schreib(DB, JSON.stringify(db, null, 1));
 const spiel = id => { const g = db.spiele.find(x => x.id === String(id).split(':')[0]); if (!g) throw new Error('Spiel nicht gefunden.'); return g; };
 // Jedes Spiel hat 6 Plätze für „Alleine“ (g.laeufe) und 6 eigene für „Zusammen spielen“ (g.online).
@@ -154,7 +156,7 @@ h('patch', async id => { const g = spiel(id); const r = await dialog.showOpenDia
   return patchen(g, r.filePaths[0]); });
 async function patchen(g, p) { const out = anwenden(await fsp.readFile(romPfad(g)), await fsp.readFile(p)); const n = await neuesSpiel(out, g.ext, `${g.name} + ${path.basename(p, path.extname(p))}`, { basis: g.name }); if (n.doppelt) throw new Error(`Diese Version hast du schon: „${n.doppelt}“.`); return n.spiel; }
 h('savLesen', id => { const p = savPfad(id); return fs.existsSync(p) ? fs.readFileSync(p) : null; });
-h('savSchreiben', (id, b) => { if (!b || !b.length) return false; schreib(savPfad(id), Buffer.from(b)); return true; });
+h('savSchreiben', (id, b) => { const n = Buffer.from(b || []), p = savPfad(id); if (!n.length || (n[0] === 0 || n[0] === 255) && n.every(x => x === n[0])) return false; schreib(p, n); return true; }); // Ein leerer Speicherchip ersetzt nie einen Spielstand
 function backup(id) { const p = savPfad(id), d = lauf(id).datei; if (!fs.existsSync(p)) return; const o = D('backups'); fs.copyFileSync(p, path.join(o, `${d}-${Date.now()}.sav`)); const a = fs.readdirSync(o).filter(f => f.startsWith(d + '-')).sort(); for (const f of a.slice(0, -10)) fs.unlinkSync(path.join(o, f)); }
 h('backup', backup);
 // Eigene Reihe von Sicherungen, damit normale Starts sie nicht verdrängen
@@ -220,7 +222,7 @@ else {
     win = new BrowserWindow({ width: 1280, height: 820, minWidth: 820, minHeight: 560, backgroundColor: '#071a21', title: 'Loop Emulator', icon: path.join(__dirname, 'ui', process.platform === 'win32' ? 'icon.ico' : 'icon.png'), webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true, spellcheck: false, nodeIntegration: false, backgroundThrottling: false } });
     win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
     win.webContents.on('will-navigate', (e, url) => { if (!url.startsWith('app://modulbox/')) e.preventDefault(); });
-    let fertig = false; win.on('close', e => { if (wuerfelt) { e.preventDefault(); return; } if (fertig || !win.webContents.getURL().includes('spielen.html')) return; e.preventDefault(); fertig = true; const zu = () => { if (win && !win.isDestroyed()) win.destroy(); }; ipcMain.once('gesichert', zu); win.webContents.send('schliessen'); setTimeout(zu, 4000); });
+    let fertig = false; win.on('close', e => { if (wuerfelt) { e.preventDefault(); return; } if (fertig || !win.webContents.getURL().includes('spielen.html')) return; e.preventDefault(); fertig = true; const zu = () => { if (win && !win.isDestroyed()) win.destroy(); }; ipcMain.once('gesichert', zu); win.webContents.send('schliessen'); setTimeout(zu, 12000); });
     win.on('closed', () => { win = null; test?.ende(); online.ende(); });
     win.loadURL('app://modulbox/ui/' + (test ? 'spielen.html?id=' + test.id : 'index.html')); if (test) win.webContents.once('did-finish-load', () => { test.tafelAuf(); test.los().catch(e => console.error('Testmodus:', e)); });
   });
