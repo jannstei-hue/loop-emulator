@@ -1,5 +1,10 @@
 // Was ist neu, neueste Version zuerst. Der Launcher zeigt die Punkte der Version, die er lädt.
 const NEUES = [
+  { version: '2.9.6', datum: '2026-12-27', titel: 'Automatische Sicherungen', punkte: [
+    'Alle 5 Minuten und beim Verlassen sichert die App den genauen Moment.',
+    'Nach einem Absturz oder ohne Speichern fragt sie beim nächsten Start, ob du dort weiterspielen willst.',
+    'Die letzten 10 Sicherungen stehen im Spiel im Menü unter „Sicherungen“. Dein Spielstand im Spiel bleibt unberührt.',
+    'Bei Nuzlocke, Soul Link und beim Zusammenspielen gibt es nur die neueste und nur beim Start.'] },
   { version: '2.9.5', datum: '2026-12-27', titel: 'Ruhmeshalle und Erfolge', punkte: [
     'Ruhmeshalle: Beendete Läufe bleiben mit Team, Orden, Toten und Spielzeit erhalten, auch die verlorenen.',
     '19 Erfolge zum Freischalten, zum Beispiel für den ersten Orden ohne Toten.',
