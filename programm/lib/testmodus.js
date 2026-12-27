@@ -1,5 +1,5 @@
 'use strict';
-// Testmodus: Zusammenspielen allein ausprobieren, mit bis zu drei simulierten Freunden. Er läuft als zweites Fenster mit einem eigenen Datenordner, der bei jedem Start neu entsteht.
+// Testmodus: Zusammenspielen allein ausprobieren, mit bis zu drei simulierten Freunden. Er läuft als zweites Fenster mit einem eigenen Datenordner. Der bleibt liegen, damit man beim nächsten Mal dort weitertesten kann, erst ein neuer Test ersetzt ihn.
 // Dort liegt eine Kopie des gewählten Spielstands. Echte Spielstände, Ruhmeshalle und Erfolge liegen in einem anderen Ordner und bleiben unberührt.
 // Die Freunde benutzen dasselbe lib/netz.js wie ein echter Mitspieler, samt Lobby, Code und Verschlüsselung. Nur Treffpunkt und direkte Verbindung gibt es ausschließlich in diesem Programm,
 // deshalb kommt niemand von außen hinein und der Testmodus erreicht auch keine echte Lobby.
@@ -20,21 +20,41 @@ async function anlegen(dir, db, { g, l, regeln, freunde, name }) {
   // ROMs sind groß und werden nie verändert, ein harter Link reicht
   const rom = async (a, b) => { try { await fsp.link(a, b); } catch { await fsp.copyFile(a, b); } }, kopie = async (a, b) => { if (!da(a)) return; await fsp.copyFile(a, b); const s = await fsp.stat(a); await fsp.utimes(b, s.atime, s.mtime); };
   await rom(P('roms', `${g.id}.${g.ext}`), Z('roms', `${g.id}.${g.ext}`)); await kopie(P('bilder', g.id + '-icon.png'), Z('bilder', g.id + '-icon.png'));
-  if (l) { if (l.rand) await rom(P('roms', `${l.datei}.${g.ext}`), Z('roms', `${datei}.${g.ext}`)); await kopie(P('saves', l.datei + '.sav'), Z('saves', datei + '.sav'));
-    if (!l.challenge?.verloren && da(P('auto'))) { const s = fs.readdirSync(P('auto')).filter(n => n.startsWith(l.datei + '-') && n.endsWith('.auto')).sort().at(-1); if (s) for (const n of [s, s.replace(/\.auto$/, '.jpg')]) await kopie(P('auto', n), Z('auto', datei + n.slice(l.datei.length))); } }
+  let neuer = false, letzte = null; if (l) { if (l.rand) await rom(P('roms', `${l.datei}.${g.ext}`), Z('roms', `${datei}.${g.ext}`)); await kopie(P('saves', l.datei + '.sav'), Z('saves', datei + '.sav'));
+    letzte = letzteSicherung(dir, l); if (letzte) for (const n of [letzte.name, letzte.name.replace(/\.auto$/, '.jpg')]) await kopie(P('auto', n), Z('auto', datei + n.slice(l.datei.length))); neuer = !!letzte && letzte.zeit > savZeit(dir, l); }
   const werte = { ...Vorlagen.werteVon(Vorlagen.VORLAGEN[0]), ...(REGELN[regeln] || REGELN.nuzsoul), abBaelle: false }, challenge = Vorlagen.challenge(werte, []), leer = () => ({ name: '', spielName: '', faenge: [], team: [] });
   const lauf = { datei, name: 'Testlauf', vorlage: '', werte, basis: null, challenge, rand: l?.rand || null, link: challenge.soullink ? link : null, seite: challenge.soullink ? 'A' : null, gem: { id: kennung(8), fertig: [...(l?.gem?.fertig || [])], fern: [] }, zeit: 0, neu: Date.now() };
   const spiel = { ...g, zeit: 0, cheats: [], laeufe: Array(6).fill(null), online: [lauf, null, null, null, null, null] }, neu = { spiele: [spiel], links: challenge.soullink ? { [link]: { id: link, spieler: { A: { ...leer(), name, spielName: g.name }, B: leer() } } } : {}, vorlagen: [], ruhm: [], erfolge: {}, einstellungen: { ...db.einstellungen, vollbild: false, hinterPause: false } };
-  await fsp.writeFile(Z('bibliothek.json'), JSON.stringify(neu)); for (const o of ANFANG) await fsp.cp(Z(o), Z('anfang', o), { recursive: true, preserveTimestamps: true }); await fsp.writeFile(Z(MARKE), JSON.stringify({ id: `${g.id}:o0`, name, freunde })); return z;
+  await fsp.writeFile(Z('bibliothek.json'), JSON.stringify(neu)); punktAnlegen(z, { spiele: [spiel], links: neu.links }, null, 'Anfang', 'anfang', neuer || !letzte);
+  if (letzte && !neuer) { punktAnlegen(z, { spiele: [spiel], links: neu.links }, null, 'Letzte Sicherung', kennung(4), true); for (const n of fs.readdirSync(Z('auto'))) fs.rmSync(Z('auto', n)); } // Im Spiel wurde danach noch gespeichert, das gilt
+  await fsp.writeFile(Z(MARKE), JSON.stringify({ id: `${g.id}:o0`, name, freunde, regeln, spiel: g.name, lauf: l?.name || '' })); return z;
 }
-// Bringt den Teststand auf den Anfang zurück, dafür liegt neben ihm eine Kopie
-const ANFANG = ['bibliothek.json', 'saves', 'auto'];
-function zurueck(z) { for (const o of [...ANFANG, 'states']) fs.rmSync(path.join(z, o), { recursive: true, force: true }); for (const o of ANFANG) fs.cpSync(path.join(z, 'anfang', o), path.join(z, o), { recursive: true, preserveTimestamps: true }); fs.mkdirSync(path.join(z, 'states'), { recursive: true }); }
+// Womit geht ein echter Spielstand weiter? Mit der letzten automatischen Sicherung oder, wenn danach noch im Spiel gespeichert wurde, mit dem Spielstand
+const savZeit = (dir, l) => { try { return Math.round(fs.statSync(path.join(dir, 'saves', l.datei + '.sav')).mtimeMs); } catch { return 0; } };
+function letzteSicherung(dir, l) { let n; try { n = fs.readdirSync(path.join(dir, 'auto')).filter(n => n.startsWith(l.datei + '-') && n.endsWith('.auto')).sort().at(-1); } catch {} return !n || l.challenge?.verloren ? null : { name: n, zeit: +n.slice(l.datei.length + 1).split('.')[0] }; }
+const bildVon = p => { try { return 'data:image/jpeg;base64,' + fs.readFileSync(p).toString('base64'); } catch { return ''; } };
+
+// ---- Testpunkte: Momente, an die man zurückspringen kann. Dazu gehört alles, was sich beim Spielen ändert: Speicherabbild, Spielstand, Fänge, Tode und was die Freunde haben.
+const PUNKT = /^[0-9a-f]{8}$|^anfang$/, imPunkt = (z, id, ...t) => { if (!PUNKT.test(id)) throw new Error('Diesen Testpunkt gibt es nicht.'); return path.join(z, 'punkte', id, ...t); };
+// abbild: Geht es mit der letzten Sicherung weiter? Sonst mit dem Spielstand
+function punktAnlegen(z, db, freunde, name, id = kennung(4), abbild = true) { const l = db.spiele[0].online[0], p = imPunkt(z, id), s = abbild ? letzteSicherung(z, l) : null; fs.mkdirSync(p, { recursive: true }); const nimm = (a, b) => { if (fs.existsSync(a)) fs.copyFileSync(a, path.join(p, b)); };
+  nimm(path.join(z, 'saves', l.datei + '.sav'), 'stand.sav'); if (s) { nimm(path.join(z, 'auto', s.name), 'stand.auto'); nimm(path.join(z, 'auto', s.name.replace(/\.auto$/, '.jpg')), 'stand.jpg'); }
+  fs.writeFileSync(path.join(p, 'punkt.json'), JSON.stringify({ name, zeit: id === 'anfang' ? 0 : Date.now(), kern: s ? s.name.split('.')[1] : '', spiele: db.spiele, links: db.links, freunde })); }
+const punktLesen = (z, id) => { try { return JSON.parse(fs.readFileSync(imPunkt(z, id, 'punkt.json'), 'utf8')); } catch { throw new Error('Diesen Testpunkt gibt es nicht mehr.'); } };
+function punkte(z) { let l = []; try { l = fs.readdirSync(path.join(z, 'punkte')).filter(n => PUNKT.test(n) && n !== 'anfang'); } catch {} return l.flatMap(id => { try { const p = punktLesen(z, id); return [{ id, name: p.name, zeit: p.zeit, bild: bildVon(imPunkt(z, id, 'stand.jpg')) }]; } catch { return []; } }).sort((a, b) => b.zeit - a.zeit); }
+// Legt die Dateien zurück und liefert, was sonst noch zum Punkt gehört. Das Abbild bekommt die Zeit von jetzt, damit es als neuer gilt als der Spielstand.
+function punktHolen(z, id) { const p = punktLesen(z, id), l = p.spiele[0].online[0]; for (const o of ['saves', 'auto', 'states']) { fs.rmSync(path.join(z, o), { recursive: true, force: true }); fs.mkdirSync(path.join(z, o)); } const sav = path.join(z, 'saves', l.datei + '.sav'), vor = new Date(Date.now() - 60000);
+  if (fs.existsSync(imPunkt(z, id, 'stand.sav'))) { fs.copyFileSync(imPunkt(z, id, 'stand.sav'), sav); fs.utimesSync(sav, vor, vor); } if (p.kern) { const n = path.join(z, 'auto', `${l.datei}-${Date.now()}.${p.kern}`); fs.copyFileSync(imPunkt(z, id, 'stand.auto'), n + '.auto'); if (fs.existsSync(imPunkt(z, id, 'stand.jpg'))) fs.copyFileSync(imPunkt(z, id, 'stand.jpg'), n + '.jpg'); } return p; }
+
 let kind = null;
 function starten(z) { return new Promise((ja, nein) => { const k = spawn(process.execPath, process.argv.slice(1).filter(a => !a.startsWith('--zeichen=')), { detached: true, stdio: 'ignore', env: { ...process.env, MODULBOX_DATEN: z } }); k.on('error', nein); k.on('spawn', () => { k.unref(); ja(); }); k.on('exit', () => { if (kind === k) kind = null; }); kind ||= k; }); }
-function anmelden(h, { dir, db, spiel, lauf }) { weg(dir).catch(e => console.error('Alter Teststand:', e.message));
+// Der Test vom letzten Mal, wenn man dort weitermachen kann. Teststände von vor 2.12 haben keine Testpunkte und werden ersetzt.
+function letzterTest(z) { const S = stand(z); if (!S || !fs.existsSync(path.join(z, 'punkte', 'anfang'))) return null; try { const l = JSON.parse(fs.readFileSync(path.join(z, 'bibliothek.json'), 'utf8')).spiele[0].online[0], s = letzteSicherung(z, l); return { name: S.spiel, lauf: S.lauf, regeln: S.regeln, zeit: s?.zeit || l.zuletzt || savZeit(z, l) || l.neu, bild: s ? bildVon(path.join(z, 'auto', s.name.replace(/\.auto$/, '.jpg'))) : '', verloren: !!l.challenge?.verloren, punkte: punkte(z).length }; } catch { return null; } }
+function anmelden(h, { dir, db, spiel, lauf }) { const alt = stand(ordner(dir)); if (alt && !db().spiele.some(g => g.id === alt.id.split(':')[0])) weg(dir).catch(e => console.error('Alter Teststand:', e.message)); // Das Spiel dazu ist gelöscht
+  // Womit kann ein Test beginnen? Auch Stände, die noch nie im Spiel gespeichert wurden, haben meist eine Sicherung
+  h('testStaende', () => ({ laeuft: !!kind || !!stand(ordner(dir)) && gesperrt(ordner(dir)), letzter: letzterTest(ordner(dir)), staende: db().spiele.flatMap(g => [...g.laeufe, ...g.online].map((l, i) => { if (!l || l.challenge?.verloren) return null; const s = letzteSicherung(dir, l), v = savZeit(dir, l), auto = !!s && s.zeit > v; return s || v ? { id: `${g.id}:${i < 6 ? i : 'o' + (i - 6)}`, auto, zeit: auto ? s.zeit : v, bild: s ? bildVon(path.join(dir, 'auto', s.name.replace(/\.auto$/, '.jpg'))) : '' } : null; })).filter(Boolean) }));
   h('testInfo', () => ({ an: false }));
-  h('testStarten', async o => { const z = ordner(dir); if (kind || stand(z) && gesperrt(z)) { await starten(z); return 'laeuft'; } // Der zweite Start holt nur das offene Fenster nach vorne
+  h('testStarten', async o => { const z = ordner(dir); if (kind || stand(z) && gesperrt(z)) { await starten(z); return 'laeuft'; } if (o.weiter) { if (!letzterTest(z)) throw new Error('Den letzten Test gibt es nicht mehr.'); await starten(z); return 'neu'; } // Der zweite Start holt nur das offene Fenster nach vorne
     const g = spiel(o.id), l = String(o.id).includes(':') ? lauf(o.id) : null; await starten(await anlegen(dir, db(), { g, l, regeln: o.regeln, freunde: Math.max(1, Math.min(3, o.freunde | 0)), name: String(o.name || '').trim().slice(0, 14) || 'Du' })); return 'neu'; }); }
 
 // ---- Im Testfenster: Der Treffpunkt im Speicher, er versteht so viel MQTT, wie lib/mqtt.js braucht
@@ -63,8 +83,11 @@ const NAMEN = ['Max', 'Lena', 'Tom'], ARTEN = [[390, 'Panflam'], [393, 'Plinfa']
 class Freund {
   constructor(nr, umfeld) { Object.assign(this, { nr, umfeld, name: NAMEN[nr], frau: nr === 1, link: kennung(8), tot: false, drin: false, spur: [], modus: 'folgen', mit: true, winkel: 0, antwort: 'ja', anfrage: null }); this.leeren(0);
     const L = this.L = leitung(() => this.tot); this.netz = L.netz = new Netz(L.rtc, { WS: treffpunkt(() => this.tot), server: ['test'] }); this.netz.on('daten', e => this.hoert(e.von, e.d)); this.netz.on('status', () => this.angleichen()); }
-  leeren(anlauf) { Object.assign(this, { anlauf, faenge: [], andere: new Map(), tempo: { n: 1, z: 0 }, szene: { w: null, f: new Set(), aus: false }, verloren: '', wartetUser: null, kampf: null }); this.team = [this.mon(8 + this.nr)]; this.faenge.push(this.eintrag('Starter', 0, false, this.team[0], 5)); }
-  mon(lv) { const [art, name] = ARTEN[crypto.randomInt(ARTEN.length)], max = 12 + lv * 2; return { key: kennung(4) + '-1', art, name, lv, hp: max, max }; }
+  leeren(anlauf) { Object.assign(this, { anlauf, faenge: [], andere: new Map(), tempo: { n: 1, z: 0 }, szene: { w: null, f: new Set(), aus: false }, verloren: '', wartetUser: null, kampf: null, team: [] }); } // Ohne Pokémon, seine bekommt er, wenn du deine bekommst
+  // Was zu einem Testpunkt gehört und was beim nächsten Mal wieder da sein soll
+  sichern() { const { link, gem, anlauf, faenge, team, verloren, werVerlor, modus, mit, antwort } = this; return { link, gem, anlauf, faenge, team, verloren, werVerlor, modus, mit, antwort, tempo: { ...this.tempo }, f: [...this.szene.f], aus: this.szene.aus, drin: this.netz.st.zustand !== 'aus' }; }
+  setzen(s) { clearInterval(this.waehlt); this.waehlt = null; this.leeren(0); this.spur = []; if (!s) { this.link = kennung(8); this.gem = ''; } else { const { f, aus, drin, ...r } = structuredClone(s); Object.assign(this, r); this.szene = { w: null, f: new Set(f), aus }; } this.info = ''; }
+  mon(lv, starter) { const [art, name] = ARTEN[crypto.randomInt(starter ? 3 : ARTEN.length)], max = 12 + lv * 2; return { key: kennung(4) + '-1', art, name, lv, hp: max, max }; }
   eintrag(ort, nr, geschenk, m, lv, n) { return { id: kennung(5), ortId: SoulLink.kennung(ort, nr, n, geschenk), ort, nr: nr || undefined, n: n > 1 ? n : undefined, geschenk: geschenk || undefined, key: m?.key || '', name: m?.name || '', art: m?.art || 0, lv: m ? lv : 0, status: m ? 'lebt' : 'verpasst', zeit: Date.now() }; }
   get chef() { return this.netz.status().spieler.find(p => p.host); } get da() { return this.netz.st.zustand === 'verbunden'; }
   sende(d, kanal = 'sicher') { if (this.da) this.netz.senden(kanal, d); }
@@ -87,6 +110,7 @@ class Freund {
   verlorenSagen(w) { this.verloren = w; this.sende({ t: 'verloren', w, n: this.anlauf, g: this.gem, wer: this.werVerlor || '', r: { orden: 1, faenge: this.faenge.filter(f => f.status !== 'verpasst').length, tote: this.faenge.filter(f => f.status === 'tot').map(f => ({ name: f.name, lv: f.lv, art: f.art, text: 'gefangen: ' + f.ort })) } }); }
   hoert(von, d) { const user = this.chef?.id === von;
     if (d.t === 'sl' && Array.isArray(d.d?.faenge)) { if (user && d.n > this.anlauf) { this.leeren(d.n); this.alles(); } if (d.n === this.anlauf) { this.andere.set(von, d.d.faenge); this.abgleichen(user); } return; } if (d.t === 'tempofrage') return this.tempoHoert(von, d); if (d.t === 'tempo') { if (d.z > this.tempo.z) Object.assign(this.tempo, { z: d.z, n: d.n }); return; } if (!user) return;
+    if (d.t === 'team' && Array.isArray(d.m)) return this.teamHoert(d.m);
     if (d.t === 'duell') return this.duellHoert(d);
     if (d.t === 'hier') { if (Array.isArray(d.p)) { const a = this.spur.at(-1); if (a && (a.k !== d.k || a.z !== d.z && !(a.o && d.o))) this.spur = []; if (!a || a.p.join() !== d.p.join() || a.d !== d.d || !this.spur.length) this.spur.push(d); if (this.spur.length > 200) this.spur.shift(); } }
     else if (d.t === 'frage') this.alles();
@@ -100,11 +124,16 @@ class Freund {
   duellBeiIhm(erg) { const d = this.kampf.da; this.duell({ a: 'los', nr: d.nr }); this.kampf.art = 'beiihm'; setTimeout(() => this.duell({ a: 'ende', nr: d.nr, erg, geld: erg === 1 ? 500 : -500, mons: d.mons, b: d.b }), 3000); }
   duellTaste() { const nr = this.kampf?.nr; this.duell({ a: 'taste', nr, i: 8, v: 1 }); setTimeout(() => this.duell({ a: 'taste', nr, i: 8, v: 0 }), 120); }
   // Was beim echten Freund die App tut: Stirbt ein verbundenes Pokémon oder hat jemand den Ort verpasst, stirbt auch seins. Neue Fänge von dir bekommen ihr Gegenstück.
-  abgleichen(user) { let neu = false; const l = [...this.andere.values()], link = { spieler: { A: { faenge: this.faenge }, ...Object.fromEntries(l.map((f, i) => ['BCD'[i], { faenge: f }])) } };
-    for (const p of SoulLink.mitgerissen(link, 'A')) { SoulLink.tod(link, 'A', p.A.id); this.team = this.team.filter(m => m.key !== p.A.key); neu = true; }
-    if (user && this.mit) for (const f of this.andere.get(this.chef.id)) if (f.status === 'lebt' && !this.faenge.some(x => x.ortId === f.ortId)) { this.dazu(f); neu = true; } if (!this.team.length) this.nachruecken(); if (neu) { this.sl(); this.teamSagen(); } }
-  dazu(f) { const m = this.mon(Math.max(2, Math.min(100, f.lv || 5))); this.faenge.push(this.eintrag(f.ort, f.nr || 0, !!f.geschenk, m, m.lv, f.n)); if (this.team.length < 6) this.team.push(m); }
-  nachruecken() { this.team.push(this.mon(5)); }
+  // Verschwindet ein Fang bei dir wieder, zum Beispiel nach einem Absturz, verschwindet auch das Gegenstück, das er dafür bekommen hat.
+  abgleichen(user) { let neu = false; const meine = user && this.andere.get(this.chef.id); if (meine) { const da = new Set(meine.map(f => f.ortId)), w = this.faenge.filter(f => f.von && !da.has(f.ortId)); if (w.length) { this.faenge = this.faenge.filter(f => !w.includes(f)); this.team = this.team.filter(m => !w.some(f => f.key === m.key)); neu = true; } }
+    if (meine && this.mit) for (const f of meine) if (f.status === 'lebt' && !this.faenge.some(x => x.ortId === f.ortId)) { this.dazu(f, true); neu = true; }
+    const l = [...this.andere.values()], link = { spieler: { A: { faenge: this.faenge }, ...Object.fromEntries(l.map((f, i) => ['BCD'[i], { faenge: f }])) } };
+    for (const p of SoulLink.mitgerissen(link, 'A')) { SoulLink.tod(link, 'A', p.A.id); neu = true; } if (neu) { this.toteWeg(); this.sl(); this.teamSagen(); } }
+  // Tote verlassen das Team. Hat er sonst keins mehr, bleibt das letzte besiegt darin, wie bei dir.
+  toteWeg() { const lebt = this.team.filter(m => !this.istTot(m)); if (lebt.length || !this.team.length) this.team = lebt; else { this.team = this.team.slice(0, 1); this.team[0].hp = 0; } }
+  // Ohne Soul Link gibt es keine Liste der Fänge, dann zählt, wie viele Pokémon du im Team hast
+  teamHoert(m) { if (!this.umfeld.ohne() || !this.mit) return; const l = m.filter(x => !x.e); let neu = false; while (this.team.length < Math.min(6, l.length)) { this.team.push(this.mon(l[this.team.length].l)); neu = true; } if (neu) this.teamSagen(); }
+  dazu(f, von) { const m = this.mon(Math.max(2, Math.min(100, f.lv || 5)), f.ortId === 'starter'); this.faenge.push({ ...this.eintrag(f.ort, f.nr || 0, !!f.geschenk, m, m.lv, f.n), von: von || undefined }); if (this.team.length < 6) this.team.push(m); this.toteWeg(); }
   // Seine Figur, zehnmal pro Sekunde wie im echten Spiel. Ein Feld ist 16 Einheiten groß.
   laufen() { const ich = this.spur.at(-1); if (!this.da || !ich) return; if (this.modus === 'kampf') return this.sende({ t: 'hier', w: null }, 'schnell'); const seite = [[16, 0], [-16, 0], [0, 16]][this.nr]; let p = [ich.p[0] + seite[0], ich.p[1], ich.p[2] + seite[1]], d = ich.d;
     if (this.modus === 'steht') { this.halt ||= { ...ich, p }; return this.sende({ ...this.halt, g: +this.frau }, 'schnell'); } this.halt = null;
@@ -116,7 +145,7 @@ class Freund {
     if (was === 'rein') return this.rein(); if (was === 'raus') return this.raus(); if (was === 'abbruch') { this.tot = !!w; return; } if (was === 'mit') { this.mit = !!w; return; } brauchtDa();
     if (was === 'modus') this.modus = w;
     else if (was === 'fang' || was === 'verpasst') { const ort = String(w?.ort || '').trim(), nr = w?.nr | 0; if (!ort) throw new Error('Wähl zuerst einen Ort.'); const k = SoulLink.kennung(ort, nr); if (this.faenge.some(f => f.ortId === k)) throw new Error(`${this.name} hat in „${ort}“ schon einen Eintrag.`); if (was === 'fang') this.dazu({ ort, nr, lv: 5 }); else this.faenge.push(this.eintrag(ort, nr)); this.sl(); this.teamSagen(); this.abgleichen(false); }
-    else if (was === 'tod') { const f = this.faenge.find(f => f.id === w && f.status === 'lebt'); if (!f) throw new Error('Wähl zuerst ein lebendes Pokémon.'); const m = this.team.find(m => m.key === f.key); if (m) { m.hp = 0; } f.status = 'tot'; f.zeit2 = Date.now(); this.teamSagen(); this.sl(); setTimeout(() => { this.team = this.team.filter(x => x !== m); if (!this.team.length) this.nachruecken(); this.teamSagen(); this.sl(); }, 6000); }
+    else if (was === 'tod') { const f = this.faenge.find(f => f.id === w && f.status === 'lebt'); if (!f) throw new Error('Wähl zuerst ein lebendes Pokémon.'); const m = this.team.find(m => m.key === f.key); if (m) { m.hp = 0; } f.status = 'tot'; f.zeit2 = Date.now(); this.teamSagen(); this.sl(); setTimeout(() => { if (this.verloren || f.status !== 'tot') return; this.toteWeg(); this.teamSagen(); this.sl(); }, 6000); }
     else if (was === 'schaden') { for (const m of this.team) if (m.hp > 1) m.hp = Math.max(1, m.hp - Math.ceil(m.max * .35)); this.teamSagen(); } else if (was === 'heilen') { for (const m of this.team) if (!this.istTot(m)) m.hp = m.max; this.teamSagen(); }
     else if (was === 'verloren') { for (const f of this.faenge) if (this.team.some(m => m.key === f.key) && f.status === 'lebt') f.status = 'tot'; for (const m of this.team) m.hp = 0; this.werVerlor = ''; this.teamSagen(); this.sl(); this.verlorenSagen('tot'); } else if (was === 'neu') { if (!this.verloren) throw new Error('Das geht erst, wenn der Lauf verloren ist.'); this.verlorenSagen('neu'); }
     else if (was === 'szeneMit') { if (!this.wartetUser) throw new Error('Du wartest gerade bei keiner Szene.'); S.w = this.wartetUser; this.szeneSagen({ neu: true }); } else if (was === 'szeneWartet') { S.w = `${this.spur.at(-1)?.z || 1}.${1000 + crypto.randomInt(900)}`; this.szeneSagen({ neu: true }); } else if (was === 'szeneWeg') { S.w = null; this.szeneSagen(); }
@@ -127,14 +156,20 @@ class Freund {
 }
 
 // Verbindet alles im Testfenster. h: Anmeldung der Befehle, fenster: das Spielfenster
-function betreiben(h, { dir, netz, fenster, oeffnen, neustart, version }) { const S = stand(dir), umfeld = { netz, version }, leute = NAMEN.map((_, i) => new Freund(i, umfeld)), uhr = setInterval(() => { for (const f of leute) try { f.laufen(); } catch (e) { console.error(e); } }, 100); let spiel = null, tafel = null;
+function betreiben(h, { dir, db, netz, fenster, oeffnen, neustart, version }) { const S = stand(dir), umfeld = { netz, version, ohne: () => spiel?.laeuft && !spiel.soullink }, leute = NAMEN.map((_, i) => new Freund(i, umfeld)), GEMERKT = path.join(dir, 'freunde.json'), ABSTURZ = path.join(dir, 'absturz'); let spiel = null, tafel = null, gemerkt = '', holt = false, abgestuerzt = fs.existsSync(ABSTURZ); fs.rmSync(ABSTURZ, { force: true });
+  try { const l = JSON.parse(gemerkt = fs.readFileSync(GEMERKT, 'utf8')); leute.forEach((f, i) => f.setzen(l[i])); } catch { gemerkt = ''; } const drin = gemerkt ? JSON.parse(gemerkt).map(f => !!f?.drin) : leute.map((_, i) => i < S.freunde);
+  const uhr = setInterval(() => { for (const f of leute) try { f.laufen(); } catch (e) { console.error(e); } }, 100), freundeStand = () => leute.map(f => f.sichern()), merken = () => { if (holt || netz.st.zustand === 'aus') return; const t = JSON.stringify(freundeStand()); if (t !== gemerkt) { fs.writeFileSync(GEMERKT + '.tmp', gemerkt = t); fs.renameSync(GEMERKT + '.tmp', GEMERKT); } }, merkUhr = setInterval(() => { try { merken(); } catch (e) { console.error(e); } }, 1000);
+  // Springt zu einem Testpunkt. Die alte Seite muss vorher weg sein, sonst schreibt sie noch etwas vom alten Stand dazwischen.
+  async function holen(id) { const w = fenster(); if (!w || holt) return; punktLesen(dir, id); holt = true; try { await w.loadURL('about:blank'); spiel = null; const p = punktHolen(dir, id), D = db(); D.spiele = p.spiele; D.links = p.links; fs.writeFileSync(path.join(dir, 'bibliothek.json'), JSON.stringify(D)); abgestuerzt = false;
+      leute.forEach((f, i) => { f.setzen(p.freunde?.[i]); f.angleichen(); }); if (netz.st.zustand !== 'aus') for (const [i, f] of leute.entries()) if (p.freunde ? p.freunde[i].drin : i < S.freunde) await f.rein(); else f.raus(); } finally { holt = false; await w.loadURL('app://modulbox/ui/spielen.html?id=' + S.id); } }
   const tafelAuf = () => { if (tafel && !tafel.isDestroyed()) return tafel.focus(); tafel = oeffnen(); };
-  h('testInfo', () => ({ an: true, id: S.id, name: S.name })); h('testLage', () => ({ spiel, umweg, lobby: netz.st.zustand, leute: leute.map(f => f.zeigen()) })); h('testFenster', tafelAuf);
+  h('testInfo', () => { const absturz = abgestuerzt; abgestuerzt = false; return { an: true, id: S.id, name: S.name, absturz }; }); h('testStaende', () => null); h('testPunkte', () => punkte(dir)); h('testLage', () => ({ spiel, umweg, lobby: netz.st.zustand, leute: leute.map(f => f.zeigen()) })); h('testFenster', tafelAuf);
   h('testMeldet', s => { spiel = s && typeof s === 'object' ? s : null; });
   h('testTun', async (wer, was, wert) => { const w = fenster(); if (wer === 'ich') { if (!w || !spiel) throw new Error('Das Spiel läuft gerade nicht.'); w.webContents.send('test', { was, wert }); }
-    else if (wer === 'app') { if (was === 'zurueck') zurueck(dir); neustart(); } // ohne sich abzumelden, wie bei einem Absturz
+    else if (wer === 'app') { if (was === 'zurueck') await holen('anfang'); else if (was === 'punkt') punktAnlegen(dir, db(), freundeStand(), String(wert || '').trim().slice(0, 40) || 'Testpunkt'); else if (was === 'holen') await holen(String(wert)); else if (was === 'punktWeg') { if (wert !== 'anfang') fs.rmSync(imPunkt(dir, String(wert)), { recursive: true, force: true }); }
+      else if (was === 'absturz') { merken(); fs.writeFileSync(ABSTURZ, ''); neustart(); } else throw new Error('Unbekannter Test.'); } // ohne sich abzumelden, wie bei einem echten Absturz
     else if (wer === 'netz') { if (was === 'umweg') { umweg = !!wert; if (umweg) for (const L of leitungen) for (const id of [...L.offen]) L.zu(id); } else if (was === 'lobby' && netz.st.zustand === 'aus') await oeffneLobby(); }
     else { const f = leute[wer]; if (!f) throw new Error('Diesen Freund gibt es nicht.'); await f.tun(was, wert); } });
-  async function oeffneLobby() { await netz.hosten(S.name); netz.startSetzen(true); await Promise.all(leute.slice(0, S.freunde).map(f => f.rein())); }
-  return { id: S.id, tafelAuf, los: () => oeffneLobby(), ende() { clearInterval(uhr); for (const f of leute) f.raus(); if (tafel && !tafel.isDestroyed()) tafel.destroy(); } }; }
+  async function oeffneLobby() { holt = true; try { await netz.hosten(S.name); netz.startSetzen(true); await Promise.all(leute.filter((_, i) => drin[i]).map(f => f.rein())); } finally { holt = false; } }
+  return { id: S.id, tafelAuf, los: () => oeffneLobby(), ende() { clearInterval(uhr); clearInterval(merkUhr); try { merken(); } catch (e) { console.error(e); } for (const f of leute) f.raus(); if (tafel && !tafel.isDestroyed()) tafel.destroy(); } }; }
 module.exports = { stand, ordner, anmelden, anlegen, betreiben, leitung: appLeitung, WS: appWS };

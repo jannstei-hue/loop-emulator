@@ -1,5 +1,12 @@
 // Was ist neu, neueste Version zuerst. Der Launcher zeigt die Punkte der Version, die er lädt.
 const NEUES = [
+  { version: '2.12.0', datum: '2026-12-27', titel: 'Pokédex mit Fangrechner', punkte: [
+    'Pokédex im Hauptmenü: alle Pokémon mit Bild, Typen, Werten, Attacken und Entwicklungen, direkt aus deiner ROM. Geht mit Diamant/Perl, Platin, HeartGold/SoulSilver, Schwarz/Weiß und Schwarz 2/Weiß 2.',
+    'Fangrechner: Chance in Prozent für jeden Ball, mit Lebenspunkten, Status, Level und Runde.',
+    'Den Pokédex gibt es auch im Spiel unter Esc.',
+    'Testmodus: Du machst dort weiter, wo du aufgehört hast, und kannst dir Testpunkte merken.',
+    'Dein Freund und sein Schatten sind wieder so scharf wie das Spiel.',
+    'Bei gemeinsamen Trainerkämpfen wartest du nicht mehr unnötig, wenn dein Freund schon allein gegen einen Trainer kämpft.'] },
   { version: '2.11.0', datum: '2026-12-27', titel: 'Trainerkämpfe zusammen', punkte: [
     'Zu zweit tretet ihr in Diamant und Perl gemeinsam im Doppelkampf an, jeder mit eigenem Team und eigenem Beutel. Der Gegner hat dafür doppelt so viele Pokémon.',
     'In der Lobby stellst du ein: aus, Story-Kämpfe oder alle Trainer.',

@@ -1,11 +1,12 @@
 'use strict';
 // Liest Spielfiguren und Pokémon-Bilder aus der eigenen ROM. Es liegen keine Bilder in der App.
-// Geht bei Diamant/Perl, Platin, Schwarz/Weiß und Schwarz 2/Weiß 2. Passt etwas nicht, kommt null zurück und die App zeigt ihre eigene Figur.
+// Geht bei Diamant/Perl, Platin, Schwarz/Weiß und Schwarz 2/Weiß 2, bei HeartGold/SoulSilver nur die Pokémon. Passt etwas nicht, kommt null zurück und die App zeigt ihre eigene Figur.
 // Ein Bild ist { b, h, px }, px sind Farben in RGBA.
 const fs = require('fs');
 const LAGE = { // figuren: Archiv der Texturen. schalter: Liste, die sagt, welche Textur zu welcher Figur gehört
   diamantperl: { gen: 4, mon: 'poketool/pokegra/pokegra.narc', rueckwaerts: true, figuren: 'data/mmodel/mmodel.narc', namen: ['hero', 'heroine'] },
   platin: { gen: 4, mon: 'poketool/pokegra/pl_pokegra.narc', figuren: 'data/mmodel/mmodel.narc', namen: ['pl_boy01c', 'pl_girl01c'] },
+  hgss: { gen: 4, mon: 'a/0/0/4' }, // nur Pokémon, wo die Spielfiguren liegen, ist nicht bekannt
   schwarzweiss: { gen: 5, mon: 'a/0/0/4', liste: 'a/0/4/8', figuren: 'a/0/4/9' },
   schwarzweiss2: { gen: 5, mon: 'a/0/0/4', liste: 'a/0/4/7', figuren: 'a/0/4/8' } };
 
@@ -36,7 +37,7 @@ function streifen(b, T, l) { const g = 32, r = bild(g * l.length, g), pal = T.pa
   let voll = 0; for (let q = 3; q < r.px.length; q += 4) voll += r.px[q] > 0; const anteil = voll / (r.px.length / 4); return anteil > .08 && anteil < .9 ? r : null; }
 
 // 16 Bilder: für oben, unten, links, rechts jeweils stehen, Schritt, stehen, Schritt
-function figur(rom, L, frau) {
+function figur(rom, L, frau) { if (!L.figuren) return null;
   if (L.gen === 4) { const n = L.namen[frau ? 1 : 0], passt = b => { const T = texturen(b); if (!T?.tex.length || !T.pal.length) return null; const k = T.tex.map(t => ({ t, m: new RegExp(`^${n}(?:\\.?(\\d+))?$`).exec(t.name) })); return k.every(x => x.m) ? { b, T, l: k.sort((a, b) => (a.m[1] | 0) - (b.m[1] | 0)).flatMap(({ t }) => Array.from({ length: t.h >> 5 }, (_, i) => [t, 0, i * 32])) } : null; };
     const z = rom.narc(L.figuren).zahl; for (const i of [90 + (frau ? 1 : 0), ...Array(z).keys()]) { const f = passt(rom.teil(L.figuren, i)); if (f && f.l.length >= 16) return streifen(f.b, f.T, f.l.slice(0, 16)); } return null; }
   const liste = rom.teil(L.liste, 0), code = frau ? 4 : 1; let e = 4 + code * 0x1C; if (liste.readUInt16LE(e) !== code) for (e = 4; e + 0x1C <= liste.length && liste.readUInt16LE(e) !== code; e += 0x1C); if (e + 0x1C > liste.length || liste[e + 7] !== 0) return null;

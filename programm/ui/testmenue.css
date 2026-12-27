@@ -7,3 +7,5 @@ body.testmenue { overflow-y: auto; height: auto; min-height: 100vh; padding: 16p
 .testmenue .reihe { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; } .testmenue select { width: 100%; min-width: 0; }
 .testmenue .seiten { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 8px; align-items: center; } .testmenue .seiten .reihe { grid-column: 2 / -1; }
 .testmenue button[aria-pressed=true] { outline: 2px solid #ffd21f; outline-offset: -2px; } .testmenue button:disabled { opacity: .4; }
+.testmenue .merken { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; } .testmenue .punkt { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto auto; gap: 8px; align-items: center; }
+.testmenue .punkt img, .testmenue .punkt i { width: 72px; aspect-ratio: 4 / 3; object-fit: cover; background: #16404a; } .testmenue .punkt div { display: grid; min-width: 0; } .testmenue .punkt b { overflow-wrap: anywhere; line-height: 1.2; } .testmenue .punkt small { font-size: 13px; }

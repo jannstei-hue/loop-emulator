@@ -66,3 +66,4 @@ body.kampfmenue:not(.rechts) #tempo{bottom:auto;left:auto;right:14px;top:14px}bo
 #alarm.ende,#alarm.gewonnen{font-size:22px;gap:16px;overflow:auto;align-content:safe center;padding-block:5vh}#alarm.ende h1,#alarm.gewonnen h1{font-size:min(9vw,15vh)}#alarm.gewonnen{background:#1f7a45}#alarm .rueckblick{width:min(1000px,82vw)}#alarm .rueckblick li{background:var(--tinte)}
 /* Marke im versteckten Testmodus */
 #testmarke { position: fixed; left: 50%; top: 6px; transform: translateX(-50%); z-index: 30; padding: 3px 10px; font-size: 13px; background: #ffd21f; color: #14121f; border: 0; }
+.testbild{display:flex;gap:14px;align-items:center}.testbild img{width:160px;aspect-ratio:4/3;object-fit:cover}.testbild p{margin:0}

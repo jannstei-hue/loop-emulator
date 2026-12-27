@@ -1,7 +1,7 @@
 'use strict';
 const { app, clipboard, ClipboardItem, BrowserWindow, protocol, ipcMain, dialog, shell, Menu, session, nativeImage, nativeTheme } = require('electron');
 const fs = require('fs'), fsp = fs.promises, path = require('path'), crypto = require('crypto'), { Readable } = require('stream');
-const Bilder = require('./lib/bilder'), Orte = require('./lib/orte'), Ruhm = require('./lib/ruhm'), { anwenden } = require('./lib/patch'), { wuerfeln } = require('./lib/randomizer'), { Profile } = require('./ui/profile');
+const Bilder = require('./lib/bilder'), Orte = require('./lib/orte'), Dex = require('./lib/pokedex'), Ruhm = require('./lib/ruhm'), { anwenden } = require('./lib/patch'), { wuerfeln } = require('./lib/randomizer'), { Profile } = require('./ui/profile');
 const SYS = { nds: 'nds', gba: 'gba', gb: 'gb', gbc: 'gb', sfc: 'snes', smc: 'snes', nes: 'nes', n64: 'n64', z64: 'n64', v64: 'n64' };
 const EXTS = Object.keys(SYS);
 
@@ -75,7 +75,9 @@ async function importieren(pfade) {
   return erg;
 }
 let win;
-const h = (n, f) => ipcMain.handle(n, async (ev, ...a) => { if (!ev.senderFrame || !ev.senderFrame.url.startsWith('app://modulbox/')) throw new Error('Nicht erlaubt'); try { return { ok: await f(...a) }; } catch (e) { return { fehler: e.message }; } });
+// Beim Seitenwechsel läuft die alte Seite manchmal noch einen Moment weiter. Springt der Testmodus zu einem Testpunkt, darf sie nichts mehr schreiben.
+const veraltet = ev => { const f = ev.senderFrame, m = ev.sender.mainFrame; return f.detached || f.processId !== m.processId || f.routingId !== m.routingId; };
+const h = (n, f) => ipcMain.handle(n, async (ev, ...a) => { if (!ev.senderFrame || !ev.senderFrame.url.startsWith('app://modulbox/')) throw new Error('Nicht erlaubt'); if (testet && veraltet(ev)) throw new Error('Diese Seite ist schon weg.'); try { return { ok: await f(...a) }; } catch (e) { return { fehler: e.message }; } });
 const bildZeit = id => fs.existsSync(bildPfad(id, 'cover')) ? Math.round(fs.statSync(bildPfad(id, 'cover')).mtimeMs) : 0;
 const laufInfo = l => l && { ...l, hatSave: fs.existsSync(path.join(D('saves'), l.datei + '.sav')), cover: bildZeit(l.datei) };
 h('liste', () => db.spiele.map(g => ({ ...g, cover: bildZeit(g.id), laeufe: g.laeufe.map(laufInfo), online: g.online.map(laufInfo) })));
@@ -114,6 +116,8 @@ h('figurBild', (id, frau) => { const g = spiel(id); return Bilder.figur(romPfad(
 h('ortsNamen', id => { const g = spiel(id); return Orte.orte(romPfad(g), g.profil); });
 h('trainerKlassen', id => { const g = spiel(id); return Orte.klassen(romPfad(g), g.profil); });
 h('monBild', (id, art, frau, schiller) => { const g = spiel(id); return Bilder.mon(romPfad(g), g.profil, art, frau, schiller); });
+// Mit einer Spielnummer das Original, mit einem Spielstand dessen eigene, gemischte Fassung
+h('pokedex', id => { const g = spiel(id); return Dex.pokedex(String(id).includes(':') ? laufRom(g, lauf(id)) : romPfad(g), g.profil); });
 h('wachstum', id => { const g = spiel(id), l = lauf(id); return Bilder.wachstum(laufRom(g, l), g.profil); });
 // ---- Soul Link: Jede Seite gehört genau einem Durchlauf oder einem Mitspieler von außen
 const SEITEN = ['A', 'B', 'C', 'D'], leereSeite = () => ({ name: '', spielName: '', faenge: [], team: [] });
@@ -188,7 +192,7 @@ h('einstSetzen', e => { if (e && typeof e === 'object') { db.einstellungen = e; 
 const Test = require('./lib/testmodus'), testet = !!Test.stand(DIR), online = require('./lib/online')(h, () => win, testet && Test);
 // Versteckter Testmodus, siehe lib/testmodus.js. Er läuft als eigenes Programm mit eigenem Datenordner.
 const testFenster = () => { const f = new BrowserWindow({ width: 460, height: 860, minWidth: 380, minHeight: 400, backgroundColor: '#071a21', title: 'Testmenü', icon: path.join(__dirname, 'ui', process.platform === 'win32' ? 'icon.ico' : 'icon.png'), webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true, spellcheck: false, nodeIntegration: false, backgroundThrottling: false } }); f.webContents.setWindowOpenHandler(() => ({ action: 'deny' })); f.webContents.on('will-navigate', e => e.preventDefault()); f.loadURL('app://modulbox/ui/testmenue.html'); return f; };
-const test = testet ? Test.betreiben(h, { dir: DIR, netz: online.netz, fenster: () => win, oeffnen: testFenster, neustart: () => { app.relaunch(); app.exit(0); }, version: require('./package.json').version }) : void Test.anmelden(h, { dir: DIR, db: () => db, spiel, lauf });
+const test = testet ? Test.betreiben(h, { dir: DIR, db: () => db, netz: online.netz, fenster: () => win, oeffnen: testFenster, neustart: () => { app.relaunch(); app.exit(0); }, version: require('./package.json').version }) : void Test.anmelden(h, { dir: DIR, db: () => db, spiel, lauf });
 
 protocol.registerSchemesAsPrivileged([{ scheme: 'app', privileges: { standard: true, secure: true, supportFetchAPI: true, stream: true } }]);
 const MIME = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', json: 'application/json', wasm: 'application/wasm', woff2: 'font/woff2', svg: 'image/svg+xml', png: 'image/png' };
