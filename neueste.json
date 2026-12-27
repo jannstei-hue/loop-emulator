@@ -1,15 +1,10 @@
 {
  "format": 1,
- "version": "2.12.0",
+ "version": "2.12.1",
  "datum": "2026-12-27",
- "commit": "96583f1db98889ee4f2714ceb091415fd8fa3af7",
+ "commit": "66588458d80f1e2b5ce3963dddc98a813b7dc1ab",
  "neu": [
-  "Pokédex im Hauptmenü: alle Pokémon mit Bild, Typen, Werten, Attacken und Entwicklungen, direkt aus deiner ROM. Geht mit Diamant/Perl, Platin, HeartGold/SoulSilver, Schwarz/Weiß und Schwarz 2/Weiß 2.",
-  "Fangrechner: Chance in Prozent für jeden Ball, mit Lebenspunkten, Status, Level und Runde.",
-  "Den Pokédex gibt es auch im Spiel unter Esc.",
-  "Testmodus: Du machst dort weiter, wo du aufgehört hast, und kannst dir Testpunkte merken.",
-  "Dein Freund und sein Schatten sind wieder so scharf wie das Spiel.",
-  "Bei gemeinsamen Trainerkämpfen wartest du nicht mehr unnötig, wenn dein Freund schon allein gegen einen Trainer kämpft."
+  "Im gemeinsamen Trainerkampf hört ihr jetzt beide Musik und Geräusche, jeder in seiner eigenen Lautstärke."
  ],
  "dateien": {
   "lib/bilder.js": {
@@ -61,7 +56,7 @@
    "g": 32605
   },
   "package.json": {
-   "h": "2f5a24442baade0cd3e732cc90155f2d5be426b77ead40a7a282f10f31ae52ea",
+   "h": "4b38ad16960403ed3dd76e96548dcde35ec1cd07c206a780bd67f7fa7ac658f0",
    "g": 182
   },
   "preload-netz.js": {
@@ -757,8 +752,8 @@
    "g": 10077
   },
   "ui/duell.js": {
-   "h": "120f97b81d0557c02bba65c1ff2b730afc20843c329633f1460921615483eb99",
-   "g": 21386
+   "h": "5595fd404fd65999d675d4ca3942820833b346394f689db79f5e9565c5abc9e5",
+   "g": 21668
   },
   "ui/duellkern.js": {
    "h": "b02d56075c73f983c3cfcb9e537ef7e1b21b531d9322c42a2840196c6f94f792",
@@ -775,6 +770,14 @@
   "ui/fangregel.js": {
    "h": "d46dc102c4e189629157d0603bfded504d264700eb128e4b37e4c97e8e2d22d8",
    "g": 15689
+  },
+  "ui/fernton.js": {
+   "h": "c072bc09bff95773fbe3a9744ea9134c72ff42209711f517aae6c178a7508a03",
+   "g": 4939
+  },
+  "ui/fernwerk.js": {
+   "h": "248183d415b3d0212fc5c5b4929b01ce25b95528606ec7692196c9e19c8f222c",
+   "g": 3910
   },
   "ui/figuren.js": {
    "h": "29dcf96eb7ac6291145717c9d7cc5e06add896411dc59656f8271faf14705185",
@@ -885,12 +888,12 @@
    "g": 131
   },
   "ui/netz.js": {
-   "h": "d782de551cbbe0038babeda5c41f1f03e7d036ecff4f6da2dc4f0344323fb646",
-   "g": 2835
+   "h": "383d5b858ea3d91439c435cd563388d17fb03c7d46b346f04b065dc5f2079376",
+   "g": 2968
   },
   "ui/neues.js": {
-   "h": "f7c83fa2cd38b1e55ab70bc17982e5c52e901a68bd49976c5580a074eda01ccb",
-   "g": 9282
+   "h": "2b61ec1d629c353c1a10c5d80481f596a8d6b9686199d3598e53e8588e4b5014",
+   "g": 9497
   },
   "ui/online.css": {
    "h": "6663d74255e42778a0e853539e62a3e1f8039bfc709a7094cc224af1d62861c4",
@@ -953,8 +956,8 @@
    "g": 6897
   },
   "ui/spielen.html": {
-   "h": "99498c7bfd84afcb193d466fa7c59e0713910664df0a321d571283def7e01973",
-   "g": 1788
+   "h": "b191a66830ed046487625032ceac98fb51c18e8005de9fd8e6eb247b223c6c9d",
+   "g": 1822
   },
   "ui/spielen.js": {
    "h": "175add3d8bd46a3e408dd41a97b7b25f3ab2776376c9281c416d8683b0548a73",
@@ -1013,8 +1016,8 @@
    "g": 13830
   },
   "ui/ton.js": {
-   "h": "1d4f7adb27182e6a149039f920d963308ca2f55b079257cc25756cde9181190f",
-   "g": 2660
+   "h": "3566e7e402818da13e4f544611dedf92a9190a72271361b7a98c8316e9cc7604",
+   "g": 3405
   },
   "ui/verloren.js": {
    "h": "09dc583fbb11d0f9d1ed6b521d9652a448ca221b6a4cc3d896863c95d10f8661",
