@@ -1,5 +1,9 @@
 // Was ist neu, neueste Version zuerst. Der Launcher zeigt die Punkte der Version, die er lädt.
 const NEUES = [
+  { version: '2.16.1', datum: '2026-12-27', titel: 'Spielstände gehen nicht mehr verloren', punkte: [
+    'Speicherst du im Spiel und verlässt es oder startest es sofort neu, ist der Stand jetzt immer da.',
+    'Mit höherer 3D-Auflösung startet das Spiel nicht mehr von vorn und überschreibt deinen Spielstand nicht mehr.',
+    'Verlässt du das Spiel gleich nach dem Speichern, geht es beim nächsten Start genau dort weiter, ohne Titelbildschirm.'] },
   { version: '2.16.0', datum: '2026-12-27', titel: 'Von selbst zurück in die Lobby', punkte: [
     'Nach einem Neustart bist du von selbst wieder in eurer Lobby, ohne Code.',
     'Unter dem Namen deines Freundes steht, wo er ist und was er macht, zum Beispiel Route 203, im Trainerkampf.'] },
