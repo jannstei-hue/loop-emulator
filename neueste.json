@@ -1,10 +1,12 @@
 {
  "format": 1,
- "version": "2.12.1",
+ "version": "2.12.2",
  "datum": "2026-12-27",
- "commit": "66588458d80f1e2b5ce3963dddc98a813b7dc1ab",
+ "commit": "95e2f9f601012fa5a5bd53d9c01b910fd7bc42ef",
  "neu": [
-  "Im gemeinsamen Trainerkampf hört ihr jetzt beide Musik und Geräusche, jeder in seiner eigenen Lautstärke."
+  "Wer zuerst bei einem Trainer ist, wartet jetzt sichtbar auf den anderen. „Allein kämpfen“ geht jederzeit.",
+  "Eingestellt sind jetzt alle Trainer. Wolltest du nur Story-Kämpfe, stell es in der Lobby einmal neu ein.",
+  "Kämpft ihr doch allein, sagt dir die App meistens, warum."
  ],
  "dateien": {
   "lib/bilder.js": {
@@ -52,11 +54,11 @@
    "g": 35305
   },
   "main.js": {
-   "h": "2615e755fe4fbe5609ec42b9273321da6546c0749d950758898a9ed20fe271b7",
-   "g": 32605
+   "h": "f545944ead2f35dab3811ac89f34129ddc7d1521ec02eea71e435bdb4adcf603",
+   "g": 32641
   },
   "package.json": {
-   "h": "4b38ad16960403ed3dd76e96548dcde35ec1cd07c206a780bd67f7fa7ac658f0",
+   "h": "730931840911a5b4603252c0cb159e00ea5b66a98c4b7db91b300b4b5d376631",
    "g": 182
   },
   "preload-netz.js": {
@@ -752,12 +754,12 @@
    "g": 10077
   },
   "ui/duell.js": {
-   "h": "5595fd404fd65999d675d4ca3942820833b346394f689db79f5e9565c5abc9e5",
-   "g": 21668
+   "h": "5dffd6f4600331642810fcc1b34409844842e70e2926610b1ab40cc5bd63ce53",
+   "g": 24005
   },
   "ui/duellkern.js": {
-   "h": "b02d56075c73f983c3cfcb9e537ef7e1b21b531d9322c42a2840196c6f94f792",
-   "g": 14391
+   "h": "5b7397d93241ab9b23b72b1a6ff0c871044b6142adbc000c1d6e1a1b0ffdbd93",
+   "g": 15079
   },
   "ui/eingabe.js": {
    "h": "b0becb696eae877657d640b9ec7f617abf12b5603fa174570de4c56475f2af69",
@@ -892,16 +894,16 @@
    "g": 2968
   },
   "ui/neues.js": {
-   "h": "2b61ec1d629c353c1a10c5d80481f596a8d6b9686199d3598e53e8588e4b5014",
-   "g": 9497
+   "h": "23efe437c6559e44149e3953722c2a2d6b3747046dc8af51fcafeb7ace61b077",
+   "g": 9885
   },
   "ui/online.css": {
-   "h": "6663d74255e42778a0e853539e62a3e1f8039bfc709a7094cc224af1d62861c4",
-   "g": 7064
+   "h": "bb314a2e97bebda105bfb51d3074cfb388906b48c5974a69e1650e0d3183017c",
+   "g": 7074
   },
   "ui/online.js": {
-   "h": "df6773dadbb5625071b60a0ba779cf5cdbdd9ec208c5a7454ee7258fbe020321",
-   "g": 32665
+   "h": "4c4d076796e033d4de48addc8bd4af89a9336d0cc53c1b68662a484e91806501",
+   "g": 33014
   },
   "ui/pixel.js": {
    "h": "73680441365be55936d57430160f44e0f2cd73ac5bb3cea7f5dc931997523cb8",
