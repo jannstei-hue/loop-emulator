@@ -1,10 +1,12 @@
 {
  "format": 1,
- "version": "2.10.2",
+ "version": "2.11.0",
  "datum": "2026-12-27",
- "commit": "86eab3fdcc5e471276cd7d9937fec6c639d0bbef",
+ "commit": "71dbe7cbe73556ccb79a2f8dc348e659f93bb240",
  "neu": [
-  "Der Schatten deines Freundes hat jetzt dieselbe Farbe wie der im Spiel."
+  "Zu zweit tretet ihr in Diamant und Perl gemeinsam im Doppelkampf an, jeder mit eigenem Team und eigenem Beutel. Der Gegner hat dafür doppelt so viele Pokémon.",
+  "In der Lobby stellst du ein: aus, Story-Kämpfe oder alle Trainer.",
+  "Allein ausprobieren kannst du es im Testmodus: Strg+Umschalt+T im Hauptmenü."
  ],
  "dateien": {
   "lib/bilder.js": {
@@ -16,8 +18,8 @@
    "g": 3157
   },
   "lib/netz.js": {
-   "h": "bb3b653673f1ca43203cc5b97aad9787dd898a2fe2779b76d4154edcbae7b046",
-   "g": 15564
+   "h": "007341f4b432c8249659c67988724a1bb391633c9ddbbf84ea2b6ac4e95fb95f",
+   "g": 15621
   },
   "lib/online.js": {
    "h": "ca71e40eb27936bda19f17a65452c8fa9fd38cddcab40c738428b28ddb78232f",
@@ -44,15 +46,15 @@
    "g": 4449
   },
   "lib/testmodus.js": {
-   "h": "9ad7ef7f0e7a3046b994fd1bd1135963b2ec0fb026eaa6a3c2561d7478615d4b",
-   "g": 23106
+   "h": "969b6177da891fa280cfb2bb34622be76619ad9245117c67e27627d6f19f028c",
+   "g": 26482
   },
   "main.js": {
-   "h": "fad21800a95ab047847e0c20abb452bebf8eaefbf08fc32e0d4a957f01f2d2c0",
-   "g": 31831
+   "h": "5eb5e6444457df3f5455f29ccec6843713f825c635a3346d7b83e3d3056a9936",
+   "g": 31940
   },
   "package.json": {
-   "h": "f5ea0a4284dbc61d3d5b9ebcbcbf5939540925804abfe3d17c5d8e994d6b8150",
+   "h": "49a27aa9a082b559efb9fd80cb7dccd469f90cdfa7894e751c88dde586594164",
    "g": 182
   },
   "preload-netz.js": {
@@ -747,6 +749,14 @@
    "h": "9c4058a196d90219f01f893f2fae647b882cf4577789ebe4884791954ace5f74",
    "g": 10077
   },
+  "ui/duell.js": {
+   "h": "e2bc8409b7f728e57a399a40067c478db8f7b99f67d11f63b811cc642ee257d5",
+   "g": 20851
+  },
+  "ui/duellkern.js": {
+   "h": "b02d56075c73f983c3cfcb9e537ef7e1b21b531d9322c42a2840196c6f94f792",
+   "g": 14391
+  },
   "ui/eingabe.js": {
    "h": "b0becb696eae877657d640b9ec7f617abf12b5603fa174570de4c56475f2af69",
    "g": 20678
@@ -824,8 +834,8 @@
    "g": 4132
   },
   "ui/gemeinsam.js": {
-   "h": "d421ea505e79981b8891245cb3ec4a3b7e41e9d2ecd9ab7370f005ec2e53a118",
-   "g": 9867
+   "h": "4ee520f909cf23ac7d865d6dbe15a58f1ca8f9062a0639b953928beaae00b49d",
+   "g": 9888
   },
   "ui/icon.ico": {
    "h": "3a667e8cd3e128aff0039437dc7d3dd6ffd9b3525a1a85b5cbc0e395ffe16d7f",
@@ -872,16 +882,16 @@
    "g": 2835
   },
   "ui/neues.js": {
-   "h": "bbf4dffd88278c91e36c6cba537fc0fb572b26d74930328d27bd619ecd4fb82b",
-   "g": 8107
+   "h": "9b9e6fdf5619513a8ccecc1ae59d19f0b7e8fe01b4c9d8c9b9c65fa351054a5e",
+   "g": 8525
   },
   "ui/online.css": {
-   "h": "bd0be74430ecc857e88446d8c46d2ec5ffaa6794afde64bacac4770359088976",
-   "g": 5645
+   "h": "6663d74255e42778a0e853539e62a3e1f8039bfc709a7094cc224af1d62861c4",
+   "g": 7064
   },
   "ui/online.js": {
-   "h": "8f8984b24982d9c44e40878fc778ca4bf019467c5026cedf798aac107c48a61e",
-   "g": 30189
+   "h": "867c95991eb8b8f2dbc1ca5a703928a3b6bda9fbcb8be7285ed2b539ddd4249d",
+   "g": 32562
   },
   "ui/pixel.js": {
    "h": "73680441365be55936d57430160f44e0f2cd73ac5bb3cea7f5dc931997523cb8",
@@ -920,20 +930,20 @@
    "g": 23961
   },
   "ui/sicherung.js": {
-   "h": "dcecad720fac216b6c387a2f06ec669eba05ddace51579a1443af72e8c1ce1b5",
-   "g": 8092
+   "h": "1237d4cfa08d4f44afa5fe60698a45ca56cb3af31b8a000409d02b7a62915bff",
+   "g": 8111
   },
   "ui/soullink.js": {
    "h": "4f52f11536b8272c40a928c3a8b840d5080b7f7ad0d8e1f9ded9b2f84835c638",
    "g": 6897
   },
   "ui/spielen.html": {
-   "h": "0fe59bcb6d3eb09ae207b4fb84154dcb63e00245632589e654235ad1e7e4b29f",
-   "g": 1644
+   "h": "cedd4bd44163b82973e5163b7693f2968d4c141b5fc2194745674e816a65a866",
+   "g": 1712
   },
   "ui/spielen.js": {
-   "h": "178c1790fbe073eaee4e76531c7b8d030694ffdfe55d450253f8e41d7a2df497",
-   "g": 35571
+   "h": "da8d08f0ac110ff9403aca7802aa36c543118031f02f06d11f411ad81afd9c3a",
+   "g": 35816
   },
   "ui/start.css": {
    "h": "995b90eef6a9a5100193f566fbdd766a25c0e416ee1cf6bde32f3aa32e18bbaf",
@@ -948,8 +958,8 @@
    "g": 18907
   },
   "ui/story.js": {
-   "h": "25e49d89da81a357bfdc0f2103f7ecef926c5305d42d16e0db4f9ca15a2f6dd9",
-   "g": 14893
+   "h": "819d8b2ab5d27ad71eb4bcde3e865907a1d0eb3d6f267e3be0ed1bba6ee68675",
+   "g": 14910
   },
   "ui/strecker.js": {
    "h": "9593f75771b7c3312f8becf326efc9f81d7605fd491161e4efc16d97b43e81be",
@@ -976,16 +986,16 @@
    "g": 293
   },
   "ui/testmenue.js": {
-   "h": "560c28f65e0b9df901f8b7712aada7cf01e646d849f82faf61bcde227c86da38",
-   "g": 8034
+   "h": "966031585374043cfe3a33491f6af1cc67319ab86fcbece7862f3cb6570ddd24",
+   "g": 9061
   },
   "ui/testmodus.js": {
    "h": "8506be5aa3f4d52729d3a54eb94b6023458e28fbecb89ca762cb827ea6cc7b14",
    "g": 3010
   },
   "ui/testspiel.js": {
-   "h": "5da818dd19a75c013729f7f9f6b91668f33459957889c3bb646b4ef428976283",
-   "g": 7899
+   "h": "b767d509196818a2beffbb708728ec9f65115ecd235ab311e342ee519dfeb138",
+   "g": 7926
   },
   "ui/ton.js": {
    "h": "1d4f7adb27182e6a149039f920d963308ca2f55b079257cc25756cde9181190f",
@@ -1004,8 +1014,8 @@
    "g": 20338
   },
   "ui/welt.js": {
-   "h": "0b5a896fb33701af5b46d25f2fcdddb5740df5ecb74167067c6a1dc45143d249",
-   "g": 22474
+   "h": "e893618bb81ec0371d9a1100ca0fd8f0a35756bc2fd1f0e0fac36bb981d48f80",
+   "g": 22671
   },
   "ui/zugriff.js": {
    "h": "4b953a93f2479f2200bfdbdd28228e56564a6409396fffba2029fa63252b0bba",
