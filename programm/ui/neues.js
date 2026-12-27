@@ -1,5 +1,10 @@
 // Was ist neu, neueste Version zuerst. Der Launcher zeigt die Punkte der Version, die er lädt.
 const NEUES = [
+  { version: '2.9.4', datum: '2026-12-27', titel: 'Neue Oberfläche', punkte: [
+    'Neues Hauptmenü mit einer Pixel-Landschaft, die sich mit der Tageszeit ändert. Die Jahreszeit stellst du unter Einstellungen, Grafik ein.',
+    'Die Startseite zeigt, was du zuletzt gespielt hast. Weiterspielen geht mit einem Klick.',
+    '„Spiele“ heißt jetzt „ROMs“, dazu gibt es eigene Seiten für Spielstände, Neues und Hilfe.',
+    'Dein Freund trägt jetzt Grün statt Rot, damit du ihn vom Rivalen im Spiel unterscheiden kannst.'] },
   { version: '2.9.3', datum: '2026-12-27', titel: 'Rückblick und Team des Freundes', punkte: [
     'Lauf-Rückblick: Spielzeit, Orden, Fänge und Tode. In Diamant und Perl steht dort auch, wer wen besiegt hat.',
     'Beim Zusammenspielen siehst du rechts oben das Team deines Freundes mit Lebenspunkten.',
@@ -15,5 +20,49 @@ const NEUES = [
     'Vor jedem Update entsteht eine Sicherung, die du im Launcher zurückholen kannst.',
     'Die Lobby sagt euch, wer noch updaten muss.',
     'Routen-Übersicht in Diamant und Perl: Im Menü siehst du, wo noch ein Fang frei ist.'] },
+  // Vor dem Launcher, nachgetragen aus den Anleitungen und Paketen von damals
+  { version: '2.8.3', datum: '2026-12-26', titel: 'Fangregel und Pokémon-Bilder', punkte: [
+    'Nuzlocke-Fangregel in Diamant und Perl: Nur das erste wilde Pokémon eines Ortes darfst du fangen, danach sind dort deine Bälle weg.',
+    'Die Teamanzeige zeigt Bilder deiner Pokémon aus deiner ROM.',
+    'Tote Pokémon werden auch beim Alleinspielen aus Team und Box gelöscht. Vorher entsteht eine Sicherung.',
+    'Ist das ganze Team besiegt, ist der Lauf vorbei und du kannst nur neu anfangen.'] },
+  { version: '2.8.2', datum: '2026-12-26', titel: 'Team wird besser erkannt', punkte: [
+    'Die App findet dein Team in Diamant, Perl und Platin auch dann, wenn sie die Spielwelt noch nicht erkannt hat.',
+    'Fehlt die Teamanzeige, steht dort jetzt der Grund.'] },
+  { version: '2.8.1', datum: '2026-12-26', titel: 'Aus Modulbox wird Loop Emulator', punkte: [
+    'Das Programm hat einen neuen Namen und ein eigenes Icon.',
+    'Die Teamanzeige erscheint auch ohne Challenge und im Fenster.',
+    'Bei Nuzlocke und Soul Link zählen Tode erst ab den ersten Pokébällen.'] },
+  { version: '2.8.0', datum: '2026-12-26', titel: 'Kampfmenü als Overlay', punkte: [
+    'Im Kampf bleibt die Kampfszene groß, Attacken und Beutel liegen darüber.',
+    'Die Lebenspunkte ändern sich auch im Kampf, darunter steht die Erfahrung bis zum nächsten Level.',
+    'Tempo und Turbo gelten beim Zusammenspielen für beide.',
+    'Beim Randomizer wird jede Hälfte eines neuen gemeinsamen Spielstands eigen gemischt.',
+    'Soul Link trägt Starter und Fänge selbst ein und verbindet sie.'] },
+  { version: '2.7.0', datum: '2026-12-26', titel: 'Gemeinsame Story', punkte: [
+    'Bei Story-Szenen wartet das Spiel auf deinen Freund, dann geht es nach 3 Sekunden für beide weiter.',
+    'Der Host wählt einen Spielstand für euch beide, dein Freund bekommt seine Hälfte von selbst.',
+    'In der Spielwelt seht ihr euch mit den echten Figuren aus eurer ROM.'] },
+  { version: '2.6.0', datum: '2026-12-26', titel: 'Soul Link im Spiel', punkte: [
+    'In der Team-Liste des Spiels steht an jedem Pokémon, mit wem es verbunden ist.',
+    'Stirbt ein verbundenes Pokémon, wird es bei euch beiden gelöscht. Vorher entsteht eine Sicherung.'] },
+  { version: '2.5.0', datum: '2026-12-26', titel: 'Lobby', punkte: [
+    'Nach der Spielauswahl entscheidest du dich für „Alleine“ oder „Zusammen spielen“.',
+    'In der Lobby siehst du den Code und wer da ist.',
+    '„Zusammen spielen“ hat eigene Spielstände, getrennt von „Alleine“.'] },
+  { version: '2.4.0', datum: '2026-12-26', titel: 'Musik, Namen und Bildschirmwechsel', punkte: [
+    'Die Musik läuft bei höherem Tempo ohne Aussetzer und in normaler Tonhöhe.',
+    'In den DS-Pokémon-Spielen tippst du Namen direkt auf der Tastatur.',
+    'Bei der Namenseingabe kommt der untere Bildschirm immer nach vorne.'] },
+  { version: '2.3.0', datum: '2026-12-26', titel: 'Zusammen spielen', punkte: [
+    'Du kannst dich mit einem Freund über einen Code mit 8 Zeichen verbinden.',
+    'Ihr seht euch gegenseitig mit Namen in der Spielwelt.',
+    'Soul Link gleicht sich online ab.'] },
+  { version: '2.2.0', datum: '2026-12-26', titel: 'Spielstände und Challenges', punkte: [
+    'Jedes Spiel hat sechs Spielstände.',
+    'Beim Erstellen wählst du eine Challenge, zum Beispiel Nuzlocke, Randomizer oder Soul Link, und passt die Regeln an.',
+    'Jeder Randomizer-Spielstand bekommt seine eigene gemischte ROM, das Original bleibt.'] },
+  { version: '2.1.0', datum: '2026-12-26', titel: 'Modulbox', punkte: [
+    'Mit diesem Stand hat das Projekt hier angefangen: ROM ins Fenster ziehen und mit Tastatur oder Controller spielen.'] },
 ];
 if (typeof module !== 'undefined') module.exports = { NEUES };

@@ -1,5 +1,5 @@
 'use strict';
-const { app, BrowserWindow, protocol, ipcMain, dialog, shell, Menu, session, nativeImage } = require('electron');
+const { app, BrowserWindow, protocol, ipcMain, dialog, shell, Menu, session, nativeImage, nativeTheme } = require('electron');
 const fs = require('fs'), fsp = fs.promises, path = require('path'), crypto = require('crypto'), { Readable } = require('stream');
 const Bilder = require('./lib/bilder'), Orte = require('./lib/orte'), { anwenden } = require('./lib/patch'), { wuerfeln } = require('./lib/randomizer'), { Profile } = require('./ui/profile');
 const SYS = { nds: 'nds', gba: 'gba', gb: 'gb', gbc: 'gb', sfc: 'snes', smc: 'snes', nes: 'nes', n64: 'n64', z64: 'n64', v64: 'n64' };
@@ -188,8 +188,8 @@ if (!app.requestSingleInstanceLock()) app.quit();
 else {
   app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });
   app.whenReady().then(() => {
-    session.defaultSession.setSpellCheckerEnabled(false); umziehen(); for (const g of db.spiele) iconAnlegen(g); sichern(); protocol.handle('app', liefern); Menu.setApplicationMenu(null);
-    win = new BrowserWindow({ width: 1280, height: 820, minWidth: 820, minHeight: 560, backgroundColor: '#14121f', title: 'Loop Emulator', icon: path.join(__dirname, 'ui', process.platform === 'win32' ? 'icon.ico' : 'icon.png'), webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true, spellcheck: false, nodeIntegration: false, backgroundThrottling: false } });
+    session.defaultSession.setSpellCheckerEnabled(false); umziehen(); for (const g of db.spiele) iconAnlegen(g); sichern(); protocol.handle('app', liefern); Menu.setApplicationMenu(null); nativeTheme.themeSource = 'dark';
+    win = new BrowserWindow({ width: 1280, height: 820, minWidth: 820, minHeight: 560, backgroundColor: '#071a21', title: 'Loop Emulator', icon: path.join(__dirname, 'ui', process.platform === 'win32' ? 'icon.ico' : 'icon.png'), webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true, spellcheck: false, nodeIntegration: false, backgroundThrottling: false } });
     win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
     win.webContents.on('will-navigate', (e, url) => { if (!url.startsWith('app://modulbox/')) e.preventDefault(); });
     let fertig = false; win.on('close', e => { if (wuerfelt) { e.preventDefault(); return; } if (fertig || !win.webContents.getURL().includes('spielen.html')) return; e.preventDefault(); fertig = true; const zu = () => { if (win && !win.isDestroyed()) win.destroy(); }; ipcMain.once('gesichert', zu); win.webContents.send('schliessen'); setTimeout(zu, 4000); });

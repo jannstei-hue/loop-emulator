@@ -7,8 +7,10 @@ function dauer(s) { const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60;
 const kannTeam = g => !!Profile.von(g)?.team; // Erkennt die App Team und besiegte Pokémon selbst?
 
 const FARBE = { nds: ['#c9d2e0', '#8794ab'], gba: ['#6a4be0', '#4a2fb0'], gb: ['#8fa81e', '#66790f'], snes: ['#e8752a', '#b05010'], nes: ['#d62f3f', '#981c2a'], n64: ['#0e9c84', '#076a59'] };
-// Ohne Standbild bekommt das Modul ein festes Treppenmuster in der Farbe der Konsole
-function muster(g) { const c = document.createElement('canvas'), x = c.getContext('2d'), [a, b] = FARBE[g.sys] || FARBE.nds; c.width = 64; c.height = 48; let h = parseInt(g.id.slice(0, 7), 16); const n = 5 + h % 4, d = 3 + (h >> 4) % 4; for (let y = 0; y < 48; y += 4) for (let i = 0; i < 64; i += 4) { x.fillStyle = Math.floor((i / 4 + y / 4 * (h & 64 ? 1 : -1) + 64) / d) % n < n / 2 ? a : b; x.fillRect(i, y, 4, 4); } return c.toDataURL(); }
+// Ohne Standbild bekommt das Modul im Hauptmenü eine eigene kleine Landschaft, sonst ein festes Treppenmuster in der Farbe der Konsole
+const musterLager = new Map();
+function muster(g) { if (typeof Landschaft !== 'undefined') { let u = musterLager.get(g.id); if (!u) { const k = parseInt(g.id.slice(0, 7), 16), c = document.createElement('canvas'), S = Landschaft.bauen(144, 108, { keim: k % 9973, zeit: ['tag', 'abend', 'nacht', 'morgen'][k % 4], jahr: ['fruehling', 'sommer', 'herbst'][(k >> 3) % 3], mond: .2 + (k >> 5) % 6 / 10, dorf: [.34, .9] }); c.width = 144; c.height = 108; Landschaft.malen(c.getContext('2d'), S, k % 20); musterLager.set(g.id, u = c.toDataURL()); } return u; }
+  const c = document.createElement('canvas'), x = c.getContext('2d'), [a, b] = FARBE[g.sys] || FARBE.nds; c.width = 64; c.height = 48; let h = parseInt(g.id.slice(0, 7), 16); const n = 5 + h % 4, d = 3 + (h >> 4) % 4; for (let y = 0; y < 48; y += 4) for (let i = 0; i < 64; i += 4) { x.fillStyle = Math.floor((i / 4 + y / 4 * (h & 64 ? 1 : -1) + 64) / d) % n < n / 2 ? a : b; x.fillRect(i, y, 4, 4); } return c.toDataURL(); }
 const coverUrl = g => g.cover ? `/bild/${g.id}-cover.png?${g.cover}` : muster(g);
 const cover = (g, k = '') => el('div', { className: 'cover ' + k, style: `background-image:url("${coverUrl(g)}")` });
 const icon = g => g.icon ? el('img', { className: 'icon', src: `/bild/${g.id}-icon.png`, alt: '' }) : null;
